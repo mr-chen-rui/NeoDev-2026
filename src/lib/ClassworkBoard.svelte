@@ -42,19 +42,19 @@
 	<div class="mb-4 flex flex-wrap items-end justify-between gap-3">
 		<div>
 			<p
-				class="mb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7b8981]"
+				class="mb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted"
 			>
 				Materials and assignments
 			</p>
 			<h2
 				id="classwork-heading"
-				class="display-font text-[21px] font-bold text-[#28352f]"
+				class="display-font text-[21px] font-bold text-ink-strong"
 			>
 				Classwork
 			</h2>
 		</div>
 		<button
-			class="inline-flex items-center gap-2 rounded-full bg-[#286c5d] px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-[#205b4f]"
+			class="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-brand-hover"
 			onclick={() => (creating = !creating)}
 		>
 			<span class="text-base leading-none" aria-hidden="true">
@@ -65,62 +65,62 @@
 
 	{#if creating}
 		<form
-			class="mb-4 rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
+			class="mb-4 rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
 			onsubmit={submit}
 		>
 			<div class="grid gap-3 sm:grid-cols-2">
 				<label
-					class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7d8983] sm:col-span-2"
+					class="text-[10px] font-bold uppercase tracking-[0.08em] text-ink-muted sm:col-span-2"
 				>
 					Title<input
 						bind:value={title}
 						required
 						maxlength="90"
 						placeholder="Name this assignment or resource"
-						class="mt-1.5 block w-full rounded-md border border-[#dfe5e0] bg-white px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-[#34433c] outline-none focus:border-[#57927e]"
+						class="mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					/>
 				</label>
 				<label
-					class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7d8983]"
+					class="text-[10px] font-bold uppercase tracking-[0.08em] text-ink-muted"
 				>
 					Topic<input
 						bind:value={topic}
 						maxlength="40"
 						placeholder="e.g. Week 4"
-						class="mt-1.5 block w-full rounded-md border border-[#dfe5e0] bg-white px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-[#34433c] outline-none focus:border-[#57927e]"
+						class="mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					/>
 				</label>
 				<label
-					class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7d8983]"
+					class="text-[10px] font-bold uppercase tracking-[0.08em] text-ink-muted"
 				>
 					Due date<input
 						bind:value={dueDate}
 						type="date"
-						class="mt-1.5 block w-full rounded-md border border-[#dfe5e0] bg-white px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-[#34433c] outline-none focus:border-[#57927e]"
+						class="mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					/>
 				</label>
 				<label
-					class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7d8983] sm:col-span-2"
+					class="text-[10px] font-bold uppercase tracking-[0.08em] text-ink-muted sm:col-span-2"
 				>
 					Instructions<textarea
 						bind:value={description}
 						rows="3"
 						placeholder="Add details for your class…"
-						class="mt-1.5 block w-full resize-y rounded-md border border-[#dfe5e0] bg-white px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-[#34433c] outline-none focus:border-[#57927e]"
+						class="mt-1.5 block w-full resize-y rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					></textarea>
 				</label>
 			</div>
 			<div class="mt-3 flex justify-end gap-2">
 				<button
 					type="button"
-					class="rounded-full px-4 py-2 text-[11px] font-semibold text-[#66736d] hover:bg-[#f1f3f2]"
+					class="rounded-full px-4 py-2 text-[11px] font-semibold text-ink-muted hover:bg-surface-muted"
 					onclick={() => (creating = false)}
 				>
 					Cancel
 				</button>
 				<button
 					type="submit"
-					class="rounded-full bg-[#286c5d] px-4 py-2 text-[11px] font-bold text-white hover:bg-[#205b4f]"
+					class="rounded-full bg-brand px-4 py-2 text-[11px] font-bold text-white hover:bg-brand-hover"
 				>
 					Publish
 				</button>
@@ -131,7 +131,7 @@
 	<div class="space-y-2">
 		{#each items as item (item.id)}
 			<article
-				class="flex items-start gap-3 rounded-[11px] border border-[#dfe4e1] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.04)] sm:items-center"
+				class="flex items-start gap-3 rounded-[11px] border border-line bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.04)] sm:items-center"
 			>
 				<span
 					class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e8f1ed] text-[16px] text-[#347360]"
@@ -141,7 +141,7 @@
 				</span>
 				<div class="min-w-0 flex-1">
 					<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-						<h3 class="text-[12px] font-semibold text-[#34413b]">
+						<h3 class="text-[12px] font-semibold text-ink">
 							{item.title}
 						</h3>
 						<span
@@ -166,9 +166,9 @@
 			</article>
 		{:else}
 			<div
-				class="rounded-[12px] border border-dashed border-[#d7dfda] bg-white px-5 py-12 text-center"
+				class="rounded-[12px] border border-dashed border-line bg-surface px-5 py-12 text-center"
 			>
-				<div class="text-[13px] font-semibold text-[#526159]">
+				<div class="text-[13px] font-semibold text-ink">
 					No classwork yet
 				</div>
 				<p class="mt-1 text-[11px] text-[#8b9690]">

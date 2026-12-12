@@ -149,7 +149,7 @@
     />
 </svelte:head>
 
-<div class="min-h-screen bg-[#f7f8f7] lg:flex">
+<div class="min-h-screen bg-canvas lg:flex">
     <ClassroomSidebar
         {classrooms}
         {activeClassroomId}
@@ -162,22 +162,22 @@
             class="mx-auto max-w-[1420px] px-4 pb-10 pt-5 sm:px-7 sm:pt-7 xl:px-10"
         >
             <header
-                class="mb-7 flex min-h-10 items-center justify-between gap-4 border-b border-[#e1e5e3] pb-4"
+                class="mb-7 flex min-h-10 items-center justify-between gap-4 border-b border-line pb-4"
             >
                 <div
-                    class="flex items-center gap-2 text-[11px] font-medium text-[#75817a]"
+                    class="flex items-center gap-2 text-[11px] font-medium text-ink-muted"
                 >
-                    <span>Classes</span><span class="text-[#bbc3be]">/</span>
-                    <span class="font-semibold text-[#35433c]">
+                    <span>Classes</span><span class="text-ink-muted">/</span>
+                    <span class="font-semibold text-ink">
                         {isHome ? "Home" : activeClassroom?.name}
                     </span>
                 </div>
                 <div
-                    class="flex items-center gap-2 text-[11px] font-medium text-[#7b8780]"
+                    class="flex items-center gap-2 text-[11px] font-medium text-ink-muted"
                 >
                     <span class="hidden sm:inline">Fall 2026</span>
                     <span
-                        class="grid h-8 w-8 place-items-center rounded-full bg-[#dce9e1] text-[10px] font-bold text-[#3d6854]"
+                        class="grid h-8 w-8 place-items-center rounded-full bg-brand-soft text-[10px] font-bold text-brand-ink"
                         aria-label="Classroom account"
                     >
                         DW
@@ -191,20 +191,20 @@
                 >
                     <div>
                         <p
-                            class="mb-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-[#78867e]"
+                            class="mb-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-ink-muted"
                         >
                             Your learning space
                         </p>
                         <h1
-                            class="display-font text-[27px] font-bold leading-tight text-[#26342d] sm:text-[31px]"
+                            class="display-font text-[27px] font-bold leading-tight text-ink-strong sm:text-[31px]"
                         >
                             Classes
                         </h1>
-                        <p class="mt-1.5 text-[12px] text-[#7b8780]">
+                        <p class="mt-1.5 text-[12px] text-ink-muted">
                             Pick up where your classes are happening.
                         </p>
                     </div>
-                    <div class="text-[11px] font-medium text-[#87918b]">
+                    <div class="text-[11px] font-medium text-ink-muted">
                         {classrooms.length} enrolled {classrooms.length === 1
                             ? "class"
                             : "classes"}
@@ -218,7 +218,7 @@
                         <div class="mb-3 flex items-center justify-between">
                             <h2
                                 id="your-classes-heading"
-                                class="text-[13px] font-semibold text-[#46544c]"
+                                class="text-[13px] font-semibold text-ink"
                             >
                                 Enrolled classes
                             </h2>
@@ -235,14 +235,12 @@
                         </div>
                         {#if classrooms.length === 0}
                             <div
-                                class="rounded-[12px] border border-dashed border-[#d6ded9] bg-white px-6 py-14 text-center"
+                                class="rounded-[12px] border border-dashed border-line bg-surface px-6 py-14 text-center"
                             >
-                                <p
-                                    class="text-[13px] font-semibold text-[#4c5a52]"
-                                >
+                                <p class="text-[13px] font-semibold text-ink">
                                     No classes yet
                                 </p>
-                                <p class="mt-1 text-[11px] text-[#86918b]">
+                                <p class="mt-1 text-[11px] text-ink-muted">
                                     Create a class from the sidebar to get
                                     started.
                                 </p>
@@ -251,24 +249,24 @@
                     </section>
 
                     <aside
-                        class="rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+                        class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
                         aria-labelledby="home-upcoming-heading"
                     >
                         <div
-                            class="flex items-center justify-between gap-2 border-b border-[#edf0ed] pb-3"
+                            class="flex items-center justify-between gap-2 border-b border-line-soft pb-3"
                         >
                             <h2
                                 id="home-upcoming-heading"
-                                class="text-[13px] font-semibold text-[#34413b]"
+                                class="text-[13px] font-semibold text-ink"
                             >
                                 Upcoming
                             </h2>
-                            <span class="text-[10px] text-[#87918b]">
+                            <span class="text-[10px] text-ink-muted">
                                 Next 7 days
                             </span>
                         </div>
                         {#if allUpcoming.length}
-                            <div class="divide-y divide-[#edf0ed]">
+                            <div class="divide-y divide-line-soft">
                                 {#each allUpcoming.slice(0, 6) as row (`${row.classroom.id}-${row.item.id}`)}
                                     <button
                                         class="flex w-full items-start gap-3 py-3 text-left transition hover:bg-[#fafbfa]"
@@ -397,7 +395,7 @@
                 {/if}
             {:else}
                 <div
-                    class="rounded-[12px] border border-dashed border-[#d6ded9] bg-white px-6 py-14 text-center"
+                    class="rounded-[12px] border border-dashed border-line bg-surface px-6 py-14 text-center"
                 >
                     <p class="text-[13px] font-semibold text-[#4c5a52]">
                         Class not found
@@ -407,8 +405,8 @@
                         been removed.
                     </p>
                     <a
-                        href="/"
-                        class="mt-4 inline-flex rounded-full bg-[#e6f4ea] px-4 py-2 text-[11px] font-semibold text-[#1f513f] no-underline hover:bg-[#d9efdf]"
+                        href="/class/"
+                        class="mt-4 inline-flex rounded-full bg-brand-soft px-4 py-2 text-[11px] font-semibold text-brand-ink no-underline hover:bg-[#d9efdf]"
                     >
                         Back to home
                     </a>
@@ -416,9 +414,14 @@
             {/if}
 
             <footer
-                class="mt-9 border-t border-[#e1e5e3] pt-4 text-[10px] font-medium text-[#9aa39e]"
+                class="mt-9 border-t border-[#e1e5e3] pt-4 text-[10px] font-medium text-[#9aa39e] flex justify-between"
             >
-                NEOLEARN classroom workspace
+                <p>NEOLEARN is licensed under the MIT license.</p>
+                <p>
+                    <a href="https://github.com/mr-chen-rui/NeoDev-2026">
+                        github ➚
+                    </a>
+                </p>
             </footer>
         </div>
     </main>

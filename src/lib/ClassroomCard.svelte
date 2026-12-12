@@ -18,7 +18,7 @@
 
 <a
     href={`/class/${encodeURIComponent(classroom.id)}`}
-    class="group block overflow-hidden rounded-[12px] border border-[#dfe4e1] bg-white text-left text-inherit no-underline shadow-[0_1px_2px_rgba(27,39,33,0.06)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_18px_rgba(27,39,33,0.11)]"
+    class="group block overflow-hidden rounded-[12px] border border-line bg-surface text-left text-inherit no-underline shadow-[0_1px_2px_rgba(27,39,33,0.06)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_18px_rgba(27,39,33,0.11)]"
 >
     <div
         class="relative h-[120px] overflow-hidden px-5 py-4 text-white"
@@ -46,17 +46,17 @@
     </div>
     <div class="min-h-[108px] px-5 py-4">
         <p
-            class="line-clamp-2 min-h-[34px] text-[11px] leading-5 text-[#76827b]"
+            class="line-clamp-2 min-h-[34px] text-[11px] leading-5 text-ink-muted"
         >
             {classroom.posts[0]?.body ??
                 "Your class stream is ready for updates."}
         </p>
         <div
-            class="mt-3 flex items-center justify-between border-t border-[#edf0ed] pt-3 text-[10px] font-semibold text-[#65726b]"
+            class="mt-3 flex items-center justify-between border-t border-line-soft pt-3 text-[10px] font-semibold text-ink-muted"
         >
             <span>{classroom.people.length} people</span>
             {#if nextItem?.dueDate}
-                <span class="text-[#4d7665]">
+                <span class="text-brand">
                     Due {formatDate(nextItem.dueDate)}
                 </span>
             {:else}
