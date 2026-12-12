@@ -1,4 +1,5 @@
 <script lang="ts">
+
 	let { onLogin }: { onLogin: (email: string, password: string) => Promise<void> } = $props();
 	let email = $state('');
 	let password = $state('');
@@ -22,7 +23,7 @@
 <main class="grid min-h-screen place-items-center bg-[#f7f8f7] px-4 py-10">
 	<section class="w-full max-w-[420px] rounded-[16px] border border-[#e1e7e2] bg-white p-7 shadow-sm sm:p-9">
 		<div class="mb-7 flex items-center gap-3">
-			<span class="grid h-10 w-10 place-items-center rounded-[11px] bg-[#286c5d] text-[16px] font-bold text-white">n.</span>
+			<img src="/icon.png" alt="" class="h-9 w-9 object-contain" />
 			<span class="display-font text-[15px] font-extrabold tracking-[0.04em] text-[#24312d]">NEOLEARN</span>
 		</div>
 		<p class="mb-1 text-[10px] font-bold uppercase tracking-[0.13em] text-[#78867e]">Welcome back</p>

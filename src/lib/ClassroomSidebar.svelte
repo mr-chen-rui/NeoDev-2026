@@ -32,11 +32,7 @@
             class="flex items-center gap-3 no-underline"
             aria-label="NEOLEARN home"
         >
-            <span
-                class="grid h-9 w-9 place-items-center rounded-[11px] bg-[#286c5d] text-[16px] font-bold text-white"
-            >
-                n.
-            </span>
+            <img src="/icon.png" alt="" class="h-9 w-9 object-contain" />
             <span
                 class="display-font text-[15px] font-extrabold tracking-[0.04em] text-[#24312d]"
             >
