@@ -4,9 +4,14 @@
     type Props = {
         people: ClassroomPerson[];
         joinCode?: string | null;
+        showClassCode?: boolean;
     };
 
-    let { people, joinCode = null }: Props = $props();
+    let {
+        people,
+        joinCode = null,
+        showClassCode = false,
+    }: Props = $props();
     let teachers = $derived(
         people.filter((person) => person.role === "teacher"),
     );
@@ -43,11 +48,15 @@
             <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-palette-7b8981)]">
                 Class code
             </p>
-            <p class="mt-1 font-mono text-[20px] font-bold tracking-[0.12em] text-[var(--color-ink)]">
-                {joinCode}
-            </p>
+            {#if showClassCode}
+                <p class="mt-1 font-mono text-[20px] font-bold tracking-[0.12em] text-[var(--color-ink)]">
+                    {joinCode}
+                </p>
+            {/if}
             <p class="mt-1 text-[11px] text-[var(--color-ink-muted)]">
-                Share this code with students so they can join this class.
+                {showClassCode
+                    ? "Share this code with students so they can join this class."
+                    : "Use Show in the class header to reveal the code."}
             </p>
         </section>
     {/if}

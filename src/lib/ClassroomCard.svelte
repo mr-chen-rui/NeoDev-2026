@@ -4,9 +4,16 @@
     type Props = {
         classroom: Classroom;
         nextItem: ClassworkItem | null;
+        average?: number | null;
+        gradedCount?: number;
     };
 
-    let { classroom, nextItem }: Props = $props();
+    let {
+        classroom,
+        nextItem,
+        average = null,
+        gradedCount = 0,
+    }: Props = $props();
 
     function formatDate(value: string) {
         return new Intl.DateTimeFormat("en", {
@@ -52,7 +59,13 @@
         <div
             class="mt-3 flex items-center justify-between border-t border-line-soft pt-3 text-[10px] font-semibold text-ink-muted"
         >
-            <span>{classroom.people.length} people</span>
+            <span>
+                {#if average !== null}
+                    Course average <span class="ml-1 text-brand">{average.toFixed(1)}%</span>
+                {:else}
+                    {gradedCount === 0 ? "No grades yet" : `${gradedCount} graded`}
+                {/if}
+            </span>
             {#if nextItem?.dueDate}
                 <span class="text-brand">
                     Due {formatDate(nextItem.dueDate)}

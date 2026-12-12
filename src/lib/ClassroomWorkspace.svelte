@@ -31,7 +31,12 @@
     let joinCode = $state("");
     let joinBusy = $state(false);
     let joinSuccess = $state("");
+    let showClassCode = $state(false);
     let activeClassroomId = $derived(classroomId ?? "");
+    $effect(() => {
+        activeClassroomId;
+        showClassCode = false;
+    });
     let isHome = $derived(classroomId === null);
     let activeTab = $state<ViewTab>("stream");
     let today = $derived(new Date().toISOString().slice(0, 10));
@@ -40,27 +45,6 @@
             null,
     );
     let allUpcoming = $derived(upcomingClasswork(classrooms, today));
-    let gradedItems = $derived(
-        classrooms.flatMap((classroom) =>
-            classroom.classwork
-                .filter(
-                    (item) =>
-                        typeof item.score === "number" &&
-                        Number.isFinite(item.score),
-                )
-                .map((item) => ({
-                    classroom,
-                    item,
-                    score: item.score as number,
-                })),
-        ),
-    );
-    let overallAverage = $derived(
-        gradedItems.length
-            ? gradedItems.reduce((sum, entry) => sum + entry.score, 0) /
-                  gradedItems.length
-            : null,
-    );
     let courseAverages = $derived(
         classrooms.map((classroom) => {
             const scores = classroom.classwork
@@ -78,6 +62,11 @@
                 gradedCount: scores.length,
             };
         }),
+    );
+    let activeCourseAverage = $derived(
+        courseAverages.find(
+            (entry) => entry.classroom.id === activeClassroomId,
+        ) ?? null,
     );
     let currentUpcoming = $derived(
         activeClassroom
@@ -599,7 +588,18 @@
                                                 row.classroom.id ===
                                                 classroom.id,
                                         )?.item ?? null}
-                                    <ClassroomCard {classroom} {nextItem} />
+                                    {@const courseAverage =
+                                        courseAverages.find(
+                                            (entry) =>
+                                                entry.classroom.id ===
+                                                classroom.id,
+                                        )}
+                                    <ClassroomCard
+                                        {classroom}
+                                        {nextItem}
+                                        average={courseAverage?.average ?? null}
+                                        gradedCount={courseAverage?.gradedCount ?? 0}
+                                    />
                                 {/each}
                             </div>
                             {#if classrooms.length === 0}
@@ -635,20 +635,13 @@
                                             id="home-average-heading"
                                             class="text-[13px] font-semibold text-ink"
                                         >
-                                            Course average
+                                            Course averages
                                         </h2>
                                         <p
                                             class="mt-1 text-[10px] text-ink-muted"
                                         >
-                                            Across graded work
+                                            Calculated per course
                                         </p>
-                                    </div>
-                                    <div
-                                        class="display-font text-[24px] font-bold leading-none text-brand"
-                                    >
-                                        {overallAverage === null
-                                            ? "—"
-                                            : `${overallAverage.toFixed(1)}%`}
                                     </div>
                                 </div>
                                 {#if courseAverages.some((entry) => entry.gradedCount > 0)}
@@ -800,21 +793,44 @@
                                     {activeClassroom.room}
                                 </div>
                                 <div class="flex items-end gap-4">
+                                    {#if activeCourseAverage?.average !== null && activeCourseAverage?.average !== undefined}
+                                        <div class="rounded-md bg-black/10 px-3 py-1.5 text-right">
+                                            <span class="block text-[9px] font-bold uppercase tracking-[0.12em] text-white/75">
+                                                Course average
+                                            </span>
+                                            <span class="font-mono text-[14px] font-bold text-white">
+                                                {activeCourseAverage.average.toFixed(1)}%
+                                            </span>
+                                        </div>
+                                    {/if}
                                     {#if activeClassroom.joinCode && account?.role !== "student"}
-                                        <div
-                                            class="rounded-md bg-black/10 px-3 py-1.5"
+                                        <button
+                                            type="button"
+                                            class="rounded-md bg-black/10 px-3 py-1.5 text-left transition hover:bg-black/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                            aria-label={showClassCode
+                                                ? "Hide class code"
+                                                : "Show class code"}
+                                            aria-pressed={showClassCode}
+                                            aria-controls={`class-code-${activeClassroom.id}`}
+                                            onclick={() =>
+                                                (showClassCode = !showClassCode)}
                                         >
-                                            <p
+                                            <span
                                                 class="text-[9px] font-bold uppercase tracking-[0.12em] text-white/75"
                                             >
-                                                Class code
-                                            </p>
-                                            <p
+                                                Class code · {showClassCode
+                                                    ? "Hide"
+                                                    : "Show"}
+                                            </span>
+                                            <span
+                                                id={`class-code-${activeClassroom.id}`}
                                                 class="font-mono text-[14px] font-bold tracking-[0.1em] text-white"
                                             >
-                                                {activeClassroom.joinCode}
-                                            </p>
-                                        </div>
+                                                {showClassCode
+                                                    ? activeClassroom.joinCode
+                                                    : ""}
+                                            </span>
+                                        </button>
                                     {/if}
                                     <div
                                         class="hidden text-right text-[11px] font-medium text-white/85 sm:block"
@@ -866,6 +882,7 @@
                             joinCode={account?.role === "student"
                                 ? null
                                 : activeClassroom.joinCode}
+                            showClassCode={showClassCode}
                         />
                     {/if}
                 {:else}

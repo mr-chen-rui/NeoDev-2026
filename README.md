@@ -38,9 +38,10 @@ be at least 12 characters and no more than 72 UTF-8 bytes. Password hashes are
 never returned by the API.
 
 Every class automatically gets a unique class code when created. Teachers can
-find and share it in the class People section, and students can enter it from
-their Classes home screen to enroll. Teachers and students can complete these
-tasks in the app without manually calling API endpoints.
+reveal or hide it from the class header and share it in the class People
+section. Students can enter it from their Classes home screen to enroll.
+Teachers and students can complete these tasks in the app without manually
+calling API endpoints.
 
 ## Authentication
 

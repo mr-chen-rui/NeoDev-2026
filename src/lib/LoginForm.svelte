@@ -38,9 +38,39 @@
 				<input bind:value={password} placeholder="Password" type="password" autocomplete="current-password" required class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]" />
 			</label>
 			{#if error}<p class="rounded-md bg-[var(--color-palette-fff1ed)] px-3 py-2 text-[12px] text-[var(--color-palette-a94834)]" role="alert">{error}</p>{/if}
-			<button disabled={busy} class="w-full rounded-full bg-[var(--color-brand)] px-4 py-3 text-[12px] font-bold text-white hover:bg-[var(--color-brand-hover)] disabled:opacity-60">
+			<button class="login-button" disabled={busy}>
 				{busy ? 'Signing in…' : 'Sign in'}
 			</button>
 		</form>
 	</section>
 </main>
+
+<style>
+	.login-button {
+		width: 100%;
+		border: 0;
+		border-radius: 5px;
+		background: var(--color-brand);
+		padding: 0.75rem 1rem;
+		color: white;
+		font-size: 12px;
+		font-weight: 700;
+		cursor: pointer;
+		transition: background-color 1s ease, opacity 1s ease, transform 1s ease;
+	}
+
+	.login-button:hover:not(:disabled) {
+		background: var(--color-brand-hover);
+		transform: translateY(-2px);
+	}
+
+	.login-button:focus-visible {
+		outline: 2px solid var(--color-palette-57927e);
+		outline-offset: 2px;
+	}
+
+	.login-button:disabled {
+		cursor: wait;
+		opacity: 0.6;
+	}
+</style>
