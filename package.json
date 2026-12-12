@@ -9,21 +9,33 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
+		"backend": "node src/backend/index.js",
+		"migrate": "node src/backend/migrate.js",
+		"seed:demo": "node src/backend/seed-demo.js",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
+	"dependencies": {
+		"bcryptjs": "^2.4.3",
+		"dotenv": "^16.4.7",
+		"express": "^4.21.2",
+		"helmet": "^8.0.0",
+		"jsonwebtoken": "^9.0.2",
+		"pg": "^8.13.1"
+	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^8.0.1",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.12",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
-		"vite": "^8.3.8"
+		"vite": "^8.4.2"
 	}
 }

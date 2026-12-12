@@ -1,7 +1,9 @@
-# Classroom API
+# NEOLEARN Classroom
 
-A REST API backed by PostgreSQL for classroom users, courses, enrollments, lessons,
-submissions and grades, and attendance.
+NEOLEARN combines a SvelteKit classroom frontend with an Express REST API backed
+by PostgreSQL. The frontend uses the API for authentication, courses, classwork,
+class rosters, submissions/grades, and attendance. Class stream posts remain
+local demo data.
 
 ## Requirements and setup
 
@@ -10,15 +12,23 @@ submissions and grades, and attendance.
 
 1. Create a PostgreSQL database, then copy `.env.example` to `.env` and set
    `DATABASE_URL` and a private `JWT_SECRET` of at least 32 characters.
-2. Install dependencies with `npm install`.
+2. Install frontend and backend dependencies with `npm install`.
 3. Apply the schema with `npm run migrate`.
-4. Start the server with `npm run dev` or `npm start`.
+4. Start the API and frontend in separate terminals:
 
-The API listens on port 3000 by default. Set `PORT` to change it. Set `PGSSL=true`
-to require TLS for the PostgreSQL connection.
+   ```sh
+   npm run backend
+   npm run dev
+   ```
 
-New public registrations are students. To bootstrap the first admin, register a
-user and promote that account directly in PostgreSQL:
+The API listens on port 3000 by default. Set `PORT` to change it.
+`CLASSROOM_API_URL` is the backend origin used by the SvelteKit same-origin API
+proxy. Set `PGSSL=true` to require TLS for the PostgreSQL connection.
+
+Sign in through the frontend with an existing user account. New public
+registrations can still be created using `POST /api/auth/register`; registration
+creates student accounts. To bootstrap the first admin, register a user and
+promote that account directly in PostgreSQL:
 
 ```sql
 UPDATE users SET role = 'admin' WHERE lower(email) = lower('admin@example.com');
@@ -52,6 +62,7 @@ and login require authentication. `/health` checks the database connection.
 | GET | `/api/courses/:courseId` | Course teacher, enrolled student, or admin |
 | POST | `/api/courses/:courseId/enroll` | Student; join code required when configured |
 | GET, POST | `/api/courses/:courseId/enrollments` | Course teacher/admin |
+| GET | `/api/courses/:courseId/people` | Course members |
 | PATCH | `/api/enrollments/:enrollmentId` | Course teacher/admin |
 | GET, POST | `/api/courses/:courseId/lessons` | GET course members; POST course teacher/admin |
 | POST | `/api/lessons/:lessonId/submissions` | Enrolled student; assignment or quiz |
@@ -62,12 +73,19 @@ and login require authentication. `/health` checks the database connection.
 Course creation accepts `title`, optional `joinCode`, and at least one of
 `schedule` JSON or `termId`. Admins may also pass a teacher's `teacherId`. Lesson
 creation accepts `title`, `type` (`material`, `assignment`, or `quiz`), and
-optional `dueDate` and `contentOrUrl`. Submissions may be updated by resubmitting
+optional `topic`, `dueDate`, and `contentOrUrl`. Submissions may be updated by resubmitting
 to the same lesson. Grades are numeric percentages from 0 to 100. Attendance
 statuses are `present`, `absent`, `late`, and `excused`.
 
 All SQL values are parameterized. The schema is in `src/backend/schema.sql`; the migration
-command is safe to run again for this initial schema.
+command is safe to run again and adds the classwork topic column to existing databases.
+
+The frontend signs in against the API, stores the short-lived bearer token in
+browser local storage, and fetches courses, classwork, grades, and class rosters
+through a same-origin SvelteKit proxy at `/api`. Teacher/admin accounts can create
+courses and assignments from the UI; students see their enrolled courses and their
+own submission/grade status. Class stream posts remain in-memory demo content and
+are not persisted to PostgreSQL.
 
 ## Example student client
 

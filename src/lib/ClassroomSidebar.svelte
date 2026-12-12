@@ -5,10 +5,12 @@
         classrooms: Classroom[];
         activeClassroomId: string;
         isHome: boolean;
+        canCreate: boolean;
         onCreate: (name: string, color: string) => void;
     };
 
-    let { classrooms, activeClassroomId, isHome, onCreate }: Props = $props();
+    let { classrooms, activeClassroomId, isHome, canCreate, onCreate }: Props =
+        $props();
     let creating = $state(false);
     let name = $state("");
     let color = $state("#39796c");
@@ -29,17 +31,13 @@
         <a
             href="/class/"
             class="flex items-center gap-3 no-underline"
-            aria-label="NEOLEARN home"
+            aria-label="NeoLearn Home"
         >
-            <span
-                class="grid h-9 w-9 place-items-center rounded-[11px] bg-brand text-[16px] font-bold text-white"
-            >
-                n.
-            </span>
+            <img src="/icon.png" alt="" class="h-9 w-9 object-contain" />
             <span
                 class="display-font text-[15px] font-extrabold tracking-[0.04em] text-ink-strong"
             >
-                NEOLEARN
+                NeoLearn
             </span>
         </a>
     </div>
@@ -84,7 +82,7 @@
             </a>
         {/each}
 
-        {#if creating}
+        {#if creating && canCreate}
             <form
                 class="basis-full rounded-[12px] border border-line bg-surface-soft p-3 lg:mt-3"
                 onsubmit={submit}
@@ -136,8 +134,8 @@
         {/if}
     </nav>
 
-    <div class="hidden border-t border-line-soft px-4 py-4 lg:block">
-        {#if !creating}
+    <div class="hidden border-t border-[#e7ebe8] px-4 py-4 lg:block">
+        {#if canCreate && !creating}
             <button
                 class="flex min-h-10 w-full items-center gap-3 rounded-full px-3 text-left text-[12px] font-semibold text-ink transition hover:bg-surface-muted"
                 onclick={() => (creating = true)}
@@ -151,7 +149,7 @@
             </button>
         {/if}
     </div>
-    {#if !creating}
+    {#if canCreate && !creating}
         <button
             class="flex min-h-10 items-center gap-2 px-5 pb-4 text-[12px] font-semibold text-ink lg:hidden"
             onclick={() => (creating = true)}

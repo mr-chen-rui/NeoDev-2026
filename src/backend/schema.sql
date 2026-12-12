@@ -56,10 +56,13 @@ CREATE TABLE IF NOT EXISTS lessons (
   course_id UUID NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
   title TEXT NOT NULL CHECK (length(trim(title)) > 0),
   type lesson_type NOT NULL,
+  topic TEXT,
   due_date TIMESTAMPTZ,
   content_or_url TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE lessons ADD COLUMN IF NOT EXISTS topic TEXT;
 
 CREATE TABLE IF NOT EXISTS submissions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
