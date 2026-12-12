@@ -31,6 +31,32 @@
             null,
     );
     let allUpcoming = $derived(upcomingClasswork(classrooms, today));
+    let gradedItems = $derived(
+        classrooms.flatMap((classroom) =>
+            classroom.classwork
+                .filter((item) => typeof item.score === "number" && Number.isFinite(item.score))
+                .map((item) => ({ classroom, item, score: item.score as number })),
+        ),
+    );
+    let overallAverage = $derived(
+        gradedItems.length
+            ? gradedItems.reduce((sum, entry) => sum + entry.score, 0) / gradedItems.length
+            : null,
+    );
+    let courseAverages = $derived(
+        classrooms.map((classroom) => {
+            const scores = classroom.classwork
+                .map((item) => item.score)
+                .filter((score): score is number => typeof score === "number" && Number.isFinite(score));
+            return {
+                classroom,
+                average: scores.length
+                    ? scores.reduce((sum, score) => sum + score, 0) / scores.length
+                    : null,
+                gradedCount: scores.length,
+            };
+        }),
+    );
     let currentUpcoming = $derived(
         activeClassroom
             ? upcomingClasswork([activeClassroom], today).map((row) => row.item)
@@ -365,7 +391,40 @@
                         {/if}
                     </section>
 
-                    <aside
+                    <aside class="space-y-4">
+                    <section
+                        class="rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+                        aria-labelledby="home-average-heading"
+                    >
+                        <div class="flex items-start justify-between gap-3 border-b border-[#edf0ed] pb-3">
+                            <div>
+                                <h2 id="home-average-heading" class="text-[13px] font-semibold text-[#34413b]">Course average</h2>
+                                <p class="mt-1 text-[10px] text-[#87918b]">Across graded work</p>
+                            </div>
+                            <div class="display-font text-[24px] font-bold leading-none text-[#286c5d]">
+                                {overallAverage === null ? "—" : `${overallAverage.toFixed(1)}%`}
+                            </div>
+                        </div>
+                        {#if courseAverages.some((entry) => entry.gradedCount > 0)}
+                            <div class="mt-1 divide-y divide-[#edf0ed]">
+                                {#each courseAverages.filter((entry) => entry.gradedCount > 0) as entry (entry.classroom.id)}
+                                    <button
+                                        class="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-[#fafbfa]"
+                                        onclick={() => selectClassroom(entry.classroom.id)}
+                                    >
+                                        <span class="min-w-0">
+                                            <span class="block truncate text-[11px] font-semibold text-[#4a5750]">{entry.classroom.name}</span>
+                                            <span class="mt-0.5 block text-[10px] text-[#89938d]">{entry.gradedCount} graded {entry.gradedCount === 1 ? "item" : "items"}</span>
+                                        </span>
+                                        <span class="shrink-0 text-[12px] font-bold text-[#286c5d]">{entry.average?.toFixed(1)}%</span>
+                                    </button>
+                                {/each}
+                            </div>
+                        {:else}
+                            <p class="py-3 text-[11px] leading-5 text-[#87918b]">Grades will appear here once your work is graded.</p>
+                        {/if}
+                    </section>
+                    <section
                         class="rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
                         aria-labelledby="home-upcoming-heading"
                     >
@@ -434,6 +493,7 @@
                                 up.
                             </p>
                         {/if}
+                    </section>
                     </aside>
                 </div>
             {:else if activeClassroom}
