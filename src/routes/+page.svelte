@@ -6,7 +6,7 @@
 		<p class="text-(--color-brand)">
 			recommended by 100% of the students we interviewed! (thats us)
 		</p>
-		<h1 class="text-8xl font-extrabold bg-transparent my-7">
+		<h1>
 			Learning, <strong>reformed.</strong>
 		</h1>
 		<p class="">
@@ -74,7 +74,15 @@
 	</footer>
 </div>
 
-<style scoped>
+<!--text-8xl font-extrabold bg-transparent my-7-->
+
+<style scoped> 
+	h1{
+		font-size: 5rem;
+		background: -webkit-linear-gradient(var(--color-brand) , var(--color-brand-hover));
+  		-webkit-background-clip: text;
+  		-webkit-text-fill-color: transparent;
+	}
 	h2 {
 		margin-top: 3rem;
 		margin-bottom: 1.5rem;

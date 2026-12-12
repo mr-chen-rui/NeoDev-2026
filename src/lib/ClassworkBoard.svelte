@@ -71,7 +71,7 @@
 			</h2>
 		</div>
 		{#if canCreate}<button
-				class="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-(--color-brand-hover)"
+				class="inline-flex items-center gap-2 rounded-full bg-[var(--color-brand)] px-4 py-2.5 text-[11px] font-bold text-[var(--color-canvas)] transition hover:bg-[var(--color-brand-hover)]"
 				onclick={() => (creating = !creating)}
 			>
 				<span class="text-base leading-none" aria-hidden="true">
@@ -160,7 +160,7 @@
 				</button>
 				<button
 					type="submit"
-					class="rounded-full bg-brand px-4 py-2 text-[11px] font-bold text-white hover:bg-brand-hover"
+					class="rounded-full bg-[var(--color-brand)] px-4 py-2 text-[11px] font-bold text-[var(--color-canvas)] hover:bg-[var(--color-brand-hover)]"
 				>
 					Publish
 				</button>
