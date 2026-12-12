@@ -60,20 +60,20 @@
 </script>
 
 <section
-	class="overflow-hidden rounded-[14px] border border-[var(--color-palette-e4e9e5)] bg-white"
+	class="overflow-hidden rounded-[14px] border border-(--color-palette-e4e9e5) bg-white"
 	aria-labelledby="assignment-heading"
 >
 	<div
-		class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-line-soft)] px-5 py-4 sm:px-6"
+		class="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-5 py-4 sm:px-6"
 	>
 		<div>
 			<h2
 				id="assignment-heading"
-				class="display-font text-[16px] font-bold text-[var(--color-palette-27342f)]"
+				class="display-font text-[16px] font-bold text-(--color-palette-27342f)"
 			>
 				{showCourse ? "Coming up" : "Assignments & grades"}
 			</h2>
-			<p class="mt-0.5 text-[11px] text-[var(--color-palette-8a9790)]">
+			<p class="mt-0.5 text-[11px] text-(--color-palette-8a9790)">
 				{rows.length}
 				{rows.length === 1 ? "item" : "items"} · scores update your average
 				instantly
@@ -81,13 +81,13 @@
 		</div>
 		{#if showCourse}
 			<span
-				class="rounded-full bg-[var(--color-palette-eff5f1)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-palette-52806e)]"
+				class="rounded-full bg-(--color-palette-eff5f1) px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-(--color-palette-52806e)"
 			>
 				All courses
 			</span>
 		{:else}
 			<button
-				class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-palette-dce5df)] px-3 py-2 text-[11px] font-bold text-[var(--color-palette-477361)] transition hover:border-[var(--color-palette-9db9aa)] hover:bg-[var(--color-palette-f5f8f5)]"
+				class="inline-flex items-center gap-1.5 rounded-lg border border-(--color-palette-dce5df) px-3 py-2 text-[11px] font-bold text-(--color-palette-477361) transition hover:border-(--color-palette-9db9aa) hover:bg-(--color-palette-f5f8f5)"
 				onclick={() => (adding = !adding)}
 			>
 				<span class="text-base leading-none" aria-hidden="true">+</span>
@@ -98,37 +98,37 @@
 
 	{#if adding && showCourse}
 		<form
-			class="grid gap-3 border-b border-[var(--color-line-soft)] bg-[var(--color-palette-f8faf8)] px-5 py-4 sm:grid-cols-[1.4fr_1fr_1fr_0.7fr_auto] sm:items-end sm:px-6"
+			class="grid gap-3 border-b border-line-soft bg-(--color-palette-f8faf8) px-5 py-4 sm:grid-cols-[1.4fr_1fr_1fr_0.7fr_auto] sm:items-end sm:px-6"
 			onsubmit={submitAssignment}
 		>
 			<label
-				class="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-palette-7d8983)]"
+				class="text-[10px] font-bold uppercase tracking-[0.08em] text-(--color-palette-7d8983)"
 			>
 				Title<input
 					bind:value={title}
 					required
 					placeholder="Assessment name"
-					class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-[var(--color-palette-34433c)] outline-none focus:border-[var(--color-palette-57927e)]"
+					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
 				/>
 			</label>
 			<label
-				class="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-palette-7d8983)]"
+				class="text-[10px] font-bold uppercase tracking-[0.08em] text-(--color-palette-7d8983)"
 			>
 				Due date<input
 					bind:value={dueDate}
 					type="date"
 					placeholder="Select due date"
 					required
-					class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-[var(--color-palette-34433c)] outline-none focus:border-[var(--color-palette-57927e)]"
+					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
 				/>
 			</label>
 			<label
-				class="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-palette-7d8983)]"
+				class="text-[10px] font-bold uppercase tracking-[0.08em] text-(--color-palette-7d8983)"
 			>
 				Category<select
 					value={selectedCategory}
 					onchange={(event) => (category = event.currentTarget.value)}
-					class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-[var(--color-palette-34433c)] outline-none focus:border-[var(--color-palette-57927e)]"
+					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
 				>
 					{#each categories as option}<option value={option}>
 							{option}
@@ -136,7 +136,7 @@
 				</select>
 			</label>
 			<label
-				class="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-palette-7d8983)]"
+				class="text-[10px] font-bold uppercase tracking-[0.08em] text-(--color-palette-7d8983)"
 			>
 				Category share %<input
 					bind:value={itemWeight}
@@ -144,12 +144,12 @@
 					placeholder="0"
 					min="0"
 					max="1000"
-					class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-[var(--color-palette-34433c)] outline-none focus:border-[var(--color-palette-57927e)]"
+					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
 				/>
 			</label>
 			<button
 				type="submit"
-				class="rounded-md bg-[var(--color-brand)] px-3 py-2 text-[11px] font-bold text-white hover:bg-[var(--color-brand-hover)]"
+				class="rounded-md bg-brand px-3 py-2 text-[11px] font-bold text-white hover:bg-brand-hover"
 			>
 				Save
 			</button>
@@ -159,7 +159,7 @@
 	<div class="thin-scrollbar overflow-x-auto">
 		<table class="w-full min-w-152.5 border-collapse text-left">
 			<thead
-				class="bg-[var(--color-palette-fafbf9)] text-[9px] font-bold uppercase tracking-[0.12em] text-[var(--color-palette-9aa59f)]"
+				class="bg-(--color-palette-fafbf9) text-[9px] font-bold uppercase tracking-[0.12em] text-(--color-palette-9aa59f)"
 			>
 				<tr>
 					{#if showCourse}<th class="px-5 py-3 sm:px-6">
@@ -171,14 +171,16 @@
 					<th class="px-5 py-3 text-right sm:px-6">Score</th>
 				</tr>
 			</thead>
-			<tbody class="divide-y divide-[var(--color-palette-f0f2ef)]">
+			<tbody class="divide-y divide-(--color-palette-f0f2ef)">
 				{#each rows as row (row.assignment.id)}
-					<tr class="transition-colors hover:bg-[var(--color-palette-fcfdfb)]">
+					<tr
+						class="transition-colors hover:bg-(--color-palette-fcfdfb)"
+					>
 						{#if showCourse}<td
 								class="max-w-37.5 px-5 py-3.5 sm:px-6"
 							>
 								<span
-									class="inline-flex items-center gap-2 truncate text-[11px] font-semibold text-[var(--color-palette-64716a)]"
+									class="inline-flex items-center gap-2 truncate text-[11px] font-semibold text-(--color-palette-64716a)"
 								>
 									<span
 										class="h-2 w-2 shrink-0 rounded-full"
@@ -187,22 +189,22 @@
 								</span>
 							</td>{/if}
 						<td class="px-5 py-3.5 sm:px-6">
-							<div
-								class="text-[12px] font-semibold text-[var(--color-ink)]"
-							>
+							<div class="text-[12px] font-semibold text-ink">
 								{row.assignment.title}
 							</div>
-							<div class="mt-1 text-[10px] text-[var(--color-palette-9aa59f)]">
+							<div
+								class="mt-1 text-[10px] text-(--color-palette-9aa59f)"
+							>
 								{row.assignment.category}
 							</div>
 						</td>
 						<td
-							class="whitespace-nowrap px-4 py-3.5 text-[11px] font-medium text-[var(--color-palette-78857e)]"
+							class="whitespace-nowrap px-4 py-3.5 text-[11px] font-medium text-(--color-palette-78857e)"
 						>
 							{formatDate(row.assignment.dueDate)}
 						</td>
 						<td
-							class="px-4 py-3.5 text-right text-[11px] font-semibold text-[var(--color-palette-78857e)]"
+							class="px-4 py-3.5 text-right text-[11px] font-semibold text-(--color-palette-78857e)"
 						>
 							{effectiveWeight(
 								row.course,
@@ -211,7 +213,7 @@
 						</td>
 						<td class="px-5 py-3.5 text-right sm:px-6">
 							<div
-								class="inline-flex items-center gap-1 rounded-[7px] border border-[var(--color-palette-e4e9e5)] bg-white px-2 py-1 focus-within:border-[var(--color-palette-57927e)]"
+								class="inline-flex items-center gap-1 rounded-[7px] border border-(--color-palette-e4e9e5) bg-white px-2 py-1 focus-within:border-(--color-palette-57927e)"
 							>
 								<input
 									aria-label={`Score for ${row.assignment.title}`}
@@ -237,10 +239,10 @@
 													),
 										);
 									}}
-									class="w-10 bg-transparent text-right text-[12px] font-bold text-[var(--color-palette-345b4d)] outline-none placeholder:text-[var(--color-palette-b2bbb5)]"
+									class="w-10 bg-transparent text-right text-[12px] font-bold text-(--color-palette-345b4d) outline-none placeholder:text-(--color-palette-b2bbb5)"
 								/>
 								<span
-									class="text-[10px] font-semibold text-[var(--color-palette-99a49e)]"
+									class="text-[10px] font-semibold text-(--color-palette-99a49e)"
 								>
 									%
 								</span>
@@ -254,11 +256,13 @@
 							class="px-6 py-12 text-center"
 						>
 							<div
-								class="text-[13px] font-semibold text-[var(--color-palette-65736c)]"
+								class="text-[13px] font-semibold text-(--color-palette-65736c)"
 							>
 								All caught up
 							</div>
-							<div class="mt-1 text-[11px] text-[var(--color-palette-9aa59f)]">
+							<div
+								class="mt-1 text-[11px] text-(--color-palette-9aa59f)"
+							>
 								There are no ungraded upcoming items right now.
 							</div>
 						</td>
