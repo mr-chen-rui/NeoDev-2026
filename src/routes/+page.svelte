@@ -79,7 +79,7 @@
 <style scoped> 
 	h1{
 		font-size: 5rem;
-		background: -webkit-linear-gradient(var(--color-brand) , var(--color-brand-hover));
+		background: -webkit-linear-gradient(var(--color-brand-ink), var(--color-brand));
   		-webkit-background-clip: text;
   		-webkit-text-fill-color: transparent;
 	}
