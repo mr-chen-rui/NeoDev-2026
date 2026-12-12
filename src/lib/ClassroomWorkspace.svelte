@@ -592,7 +592,6 @@
                                     <button
                                         type="submit"
                                         disabled={joinBusy}
-                                        class="rounded-full bg-brand px-5 py-2.5 text-[11px] font-bold text-white hover:bg-brand-hover disabled:opacity-60"
                                     >
                                         {joinBusy ? "Joining…" : "Join class"}
                                     </button>
@@ -735,7 +734,7 @@
                                     <div class="divide-y divide-line-soft">
                                         {#each allUpcoming.slice(0, 6) as row (`${row.classroom.id}-${row.item.id}`)}
                                             <button
-                                                class="flex w-full items-start gap-3 py-3 text-left transition hover:bg-(--color-palette-fafbfa)"
+                                                class="assignments"
                                                 onclick={() =>
                                                     selectClassroom(
                                                         row.classroom.id,
@@ -876,7 +875,7 @@
                     >
                         {#each [{ id: "stream", label: "Stream" }, { id: "classwork", label: "Classwork" }, { id: "people", label: "People" }] as tab (tab.id)}
                             <button
-                                class={`relative shrink-0 px-4 py-3 text-[12px] font-semibold transition-colors ${activeTab === tab.id ? "text-brand" : "text-(--color-palette-77837c) hover:text-(--color-palette-45534b)"}`}
+                                class={`classroom-tab relative shrink-0 px-4 py-3 text-[12px] font-semibold transition-colors ${activeTab === tab.id ? "text-brand" : "text-(--color-palette-77837c) hover:text-(--color-palette-45534b)"}`}
                                 aria-current={activeTab === tab.id
                                     ? "page"
                                     : undefined}
@@ -949,3 +948,34 @@
         </main>
     </div>
 {/if}
+
+<!--flex w-full items-start gap-3 py-3 text-left transition hover:bg-(--color-palette-fafbfa)-->
+<style scoped>
+    button:not(.assignments):not(.classroom-tab) {
+        border-radius: 5px;
+        color: white;
+        background-color: var(--color-brand);
+        padding: 1rem;
+        transition: background-color 200ms;
+    }
+    button:not(.assignments):not(.classroom-tab):hover {
+        background-color: var(--color-brand-hover);
+
+    }
+    .assignments{
+        all: revert;
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        gap: 0.75rem;
+        justify-content: start;
+        text-align: left;
+        padding: 0.75rem 0;
+        background-color: transparent;
+        border: none;
+        transition: background-color 200ms;
+    }
+    .assignments:hover{
+        background-color: #fcfdfc;
+    }
+</style>
