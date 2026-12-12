@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS courses (
   teacher_id UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
   schedule JSONB,
   term_id TEXT,
+  students_can_post BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK (schedule IS NOT NULL OR term_id IS NOT NULL)
 );
@@ -59,6 +60,7 @@ BEGIN
 END $$;
 
 ALTER TABLE courses ALTER COLUMN join_code SET NOT NULL;
+ALTER TABLE courses ADD COLUMN IF NOT EXISTS students_can_post BOOLEAN NOT NULL DEFAULT true;
 
 CREATE TABLE IF NOT EXISTS enrollments (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

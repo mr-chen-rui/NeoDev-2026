@@ -10,10 +10,13 @@
         classroom: Classroom;
         upcoming: ClassworkItem[];
         onPost: (body: string) => void | Promise<void>;
+        onToggleStudentPosting: (enabled: boolean) => void | Promise<void>;
         onViewClasswork: () => void;
+        canManagePosting: boolean;
+        accountRole: "student" | "teacher" | "admin";
     };
 
-    let { classroom, upcoming, onPost, onViewClasswork }: Props = $props();
+    let { classroom, upcoming, onPost, onToggleStudentPosting, onViewClasswork, canManagePosting, accountRole }: Props = $props();
     let draft = $state("");
 
     function formatDate(value: string) {
@@ -45,40 +48,62 @@
 
 <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_290px]">
     <div class="space-y-4">
-        <form
-            class="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
-            onsubmit={submit}
-        >
-            <div class="flex items-center gap-3">
-                <span
-                    class="grid h-9 w-9 place-items-center rounded-full bg-brand text-[12px] font-bold text-white"
-                >
-                    MC
-                </span>
-                <label
-                    for="class-announcement"
-                    class="text-[13px] font-semibold text-ink"
-                >
-                    Announce something to your class
-                </label>
+        {#if accountRole !== "student" || classroom.studentsCanPost !== false}
+            <form
+                class="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
+                onsubmit={submit}
+            >
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="grid h-9 w-9 place-items-center rounded-full bg-brand text-[12px] font-bold text-white"
+                        >
+                            MC
+                        </span>
+                        <label
+                            for="class-announcement"
+                            class="text-[13px] font-semibold text-ink"
+                        >
+                            {accountRole === "student"
+                                ? "Share with your class"
+                                : "Announce something to your class"}
+                        </label>
+                    </div>
+                    {#if canManagePosting}
+                        <label class="flex shrink-0 cursor-pointer items-center gap-2 text-[10px] font-semibold text-ink-muted">
+                            <span>Students can post</span>
+                            <input
+                                type="checkbox"
+                                class="h-4 w-8 accent-(--color-brand)"
+                                checked={classroom.studentsCanPost !== false}
+                                onchange={(event) => onToggleStudentPosting(event.currentTarget.checked)}
+                            />
+                        </label>
+                    {/if}
+                </div>
+                <textarea
+                    id="class-announcement"
+                    bind:value={draft}
+                    rows="2"
+                    placeholder="Share an update, resource, or reminder…"
+                    class="mt-4 block w-full resize-y rounded-[9px] border border-line bg-surface-soft px-3.5 py-3 text-[12px] leading-5 text-ink outline-none placeholder:text-ink-muted focus:border-brand"
+                ></textarea>
+                <div class="mt-3 flex justify-end">
+                    <button
+                        type="submit"
+                        disabled={!draft.trim()}
+                        class="rounded-full bg-brand px-5 py-2 text-[11px] font-bold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                        Post
+                    </button>
+                </div>
+            </form>
+        {:else}
+            <div class="rounded-xl border border-line bg-surface px-5 py-4 text-center shadow-[0_1px_2px_rgba(27,39,33,0.05)]">
+                <div class="text-[12px] font-semibold text-ink">Student posting is turned off</div>
+                <p class="mt-1 text-[10px] text-ink-muted">Your teacher has disabled new student posts in this class.</p>
             </div>
-            <textarea
-                id="class-announcement"
-                bind:value={draft}
-                rows="2"
-                placeholder="Share an update, resource, or reminder…"
-                class="mt-4 block w-full resize-y rounded-[9px] border border-line bg-surface-soft px-3.5 py-3 text-[12px] leading-5 text-ink outline-none placeholder:text-ink-muted focus:border-brand"
-            ></textarea>
-            <div class="mt-3 flex justify-end">
-                <button
-                    type="submit"
-                    disabled={!draft.trim()}
-                    class="rounded-full bg-brand px-5 py-2 text-[11px] font-bold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                    Post
-                </button>
-            </div>
-        </form>
+        {/if}
 
         {#each posts as post (post.id)}
             {@const author = personById(classroom, post.authorId)}

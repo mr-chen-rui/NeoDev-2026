@@ -88,6 +88,7 @@
         teacher_id: string;
         term_id: string | null;
         join_code?: string | null;
+        students_can_post?: boolean;
         schedule: {
             subject?: string;
             section?: string;
@@ -190,6 +191,7 @@
                     color,
                     teacherId: course.teacher_id,
                     joinCode: course.join_code ?? null,
+                    studentsCanPost: course.students_can_post ?? true,
                     people: people.map((person, personIndex) => ({
                         ...person,
                         color:
@@ -325,6 +327,30 @@
                     : "Could not join this class.";
         } finally {
             joinBusy = false;
+        }
+    }
+
+    async function toggleStudentPosting(enabled: boolean) {
+        if (!activeClassroom) return;
+        apiError = "";
+        try {
+            const { course } = await apiRequest<{
+                course: BackendCourse;
+            }>(`/courses/${activeClassroom.id}`, {
+                method: "PATCH",
+                body: JSON.stringify({ studentsCanPost: enabled }),
+            });
+            classrooms = classrooms.map((classroom) =>
+                classroom.id === activeClassroom.id
+                    ? { ...classroom, studentsCanPost: course.students_can_post ?? enabled }
+                    : classroom,
+            );
+        } catch (error) {
+            apiError =
+                error instanceof Error
+                    ? error.message
+                    : "Could not update student posting.";
+            throw error;
         }
     }
 
@@ -869,7 +895,10 @@
                             classroom={activeClassroom}
                             upcoming={currentUpcoming}
                             onPost={postToClassroom}
+                            onToggleStudentPosting={toggleStudentPosting}
                             onViewClasswork={() => (activeTab = "classwork")}
+                            canManagePosting={account?.role === "teacher" || account?.role === "admin"}
+                            accountRole={account?.role ?? "student"}
                         />
                     {:else if activeTab === "classwork"}
                         <ClassworkBoard

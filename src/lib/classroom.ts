@@ -34,6 +34,7 @@ export type Classroom = {
 	color: string;
 	teacherId: string;
 	joinCode?: string | null;
+	studentsCanPost?: boolean;
 	people: ClassroomPerson[];
 	posts: ClassroomPost[];	
 	classwork: ClassworkItem[];
