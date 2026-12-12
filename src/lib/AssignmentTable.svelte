@@ -117,6 +117,7 @@
 				Due date<input
 					bind:value={dueDate}
 					type="date"
+					placeholder="Select due date"
 					required
 					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
 				/>
@@ -140,6 +141,7 @@
 				Category share %<input
 					bind:value={itemWeight}
 					type="number"
+					placeholder="0"
 					min="0"
 					max="1000"
 					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"

@@ -44,7 +44,7 @@
 			<label class="flex min-w-[145px] flex-1 items-center justify-between gap-2 rounded-[8px] border border-[var(--color-line-soft)] bg-[var(--color-palette-fafbf9)] px-2.5 py-2">
 				<span class="truncate text-[10px] font-semibold text-[var(--color-palette-697770)]" title={item.category}>{item.category}</span>
 				<span class="flex items-center gap-0.5">
-					<input aria-label={`${item.category} syllabus weight`} type="number" min="0" max="100" value={item.weight} oninput={(event) => onWeightChange(item.category, Math.min(100, Math.max(0, Number(event.currentTarget.value) || 0)))} class="w-9 bg-transparent text-right text-[11px] font-bold text-[var(--color-palette-3d594d)] outline-none" />
+					<input aria-label={`${item.category} syllabus weight`} placeholder="1" type="number" min="0" max="100" value={item.weight} oninput={(event) => onWeightChange(item.category, Math.min(100, Math.max(0, Number(event.currentTarget.value) || 0)))} class="w-9 bg-transparent text-right text-[11px] font-bold text-[var(--color-palette-3d594d)] outline-none" />
 					<span class="text-[10px] text-[var(--color-palette-97a29b)]">%</span>
 				</span>
 			</label>
