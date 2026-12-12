@@ -46,7 +46,7 @@
 <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_290px]">
     <div class="space-y-4">
         <form
-            class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
+            class="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
             onsubmit={submit}
         >
             <div class="flex items-center gap-3">
@@ -83,7 +83,7 @@
         {#each posts as post (post.id)}
             {@const author = personById(classroom, post.authorId)}
             <article
-                class="rounded-[12px] border border-line bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:px-5 sm:py-5"
+                class="rounded-xl border border-line bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:px-5 sm:py-5"
             >
                 <header class="flex items-center gap-3">
                     <span
@@ -122,7 +122,7 @@
             </article>
         {:else}
             <div
-                class="rounded-[12px] border border-dashed border-line bg-surface px-5 py-10 text-center"
+                class="rounded-xl border border-dashed border-line bg-surface px-5 py-10 text-center"
             >
                 <div class="text-[13px] font-semibold text-ink">
                     Your class stream is quiet
@@ -135,14 +135,11 @@
     </div>
 
     <aside
-        class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+        class="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
         aria-labelledby="upcoming-title"
     >
         <div class="flex items-center justify-between gap-2">
-            <h2
-                id="upcoming-title"
-                class="text-[13px] font-semibold text-(--color-ink)"
-            >
+            <h2 id="upcoming-title" class="text-[13px] font-semibold text-ink">
                 Upcoming
             </h2>
             <button
@@ -153,7 +150,7 @@
             </button>
         </div>
         {#if upcoming.length}
-            <div class="mt-2 divide-y divide-(--color-line-soft)">
+            <div class="mt-2 divide-y divide-line-soft">
                 {#each upcoming.slice(0, 4) as item (item.id)}
                     <div class="py-3 first:pt-3 last:pb-1">
                         <div

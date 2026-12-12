@@ -266,6 +266,8 @@
     }
 
     function signOut() {
+        goto("/");
+
         clearToken();
         account = null;
         classrooms = [];
@@ -679,7 +681,7 @@
                                     </div>
                                 {:else}
                                     <p
-                                        class="py-3 text-[11px] leading-5 text-(--color-ink-muted)"
+                                        class="py-3 text-[11px] leading-5 text-ink-muted"
                                     >
                                         Grades will appear here once your work
                                         is graded.
@@ -687,7 +689,7 @@
                                 {/if}
                             </section>
                             <section
-                                class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+                                class="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
                                 aria-labelledby="home-upcoming-heading"
                             >
                                 <div
@@ -751,7 +753,7 @@
                                     </div>
                                 {:else}
                                     <p
-                                        class="py-5 text-[11px] leading-5 text-(--color-ink-muted)"
+                                        class="py-5 text-[11px] leading-5 text-ink-muted"
                                     >
                                         Nothing due soon. Your classes are all
                                         caught up.
@@ -762,7 +764,7 @@
                     </div>
                 {:else if activeClassroom}
                     <section
-                        class="relative mb-5 min-h-[190px] overflow-hidden rounded-[12px] px-5 py-5 text-white sm:px-8 sm:py-7"
+                        class="relative mb-5 min-h-47.5 overflow-hidden rounded-xl px-5 py-5 text-white sm:px-8 sm:py-7"
                         style={`background-color:${activeClassroom.color}`}
                     >
                         <div
@@ -770,7 +772,7 @@
                             style="background-image:repeating-linear-gradient(135deg, transparent 0 18px, var(--color-surface) 18px 19px, transparent 19px 37px)"
                         ></div>
                         <div
-                            class="relative flex min-h-[145px] flex-col justify-between"
+                            class="relative flex min-h-36.25 flex-col justify-between"
                         >
                             <div>
                                 <p
@@ -824,7 +826,7 @@
                                             </span>
                                             <span
                                                 id={`class-code-${activeClassroom.id}`}
-                                                class="font-mono text-[14px] font-bold tracking-[0.1em] text-white"
+                                                class="font-mono text-[14px] font-bold tracking-widest text-white"
                                             >
                                                 {showClassCode
                                                     ? activeClassroom.joinCode
@@ -843,12 +845,12 @@
                     </section>
 
                     <nav
-                        class="thin-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-(--color-line)"
+                        class="thin-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-line"
                         aria-label="Classroom sections"
                     >
                         {#each [{ id: "stream", label: "Stream" }, { id: "classwork", label: "Classwork" }, { id: "people", label: "People" }] as tab (tab.id)}
                             <button
-                                class={`relative shrink-0 px-4 py-3 text-[12px] font-semibold transition-colors ${activeTab === tab.id ? "text-(--color-brand)" : "text-(--color-palette-77837c) hover:text-(--color-palette-45534b)"}`}
+                                class={`relative shrink-0 px-4 py-3 text-[12px] font-semibold transition-colors ${activeTab === tab.id ? "text-brand" : "text-(--color-palette-77837c) hover:text-(--color-palette-45534b)"}`}
                                 aria-current={activeTab === tab.id
                                     ? "page"
                                     : undefined}
@@ -856,7 +858,7 @@
                             >
                                 {tab.label}
                                 {#if activeTab === tab.id}<span
-                                        class="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-(--color-palette-347b69)"
+                                        class="absolute inset-x-2 bottom-0 h-0.75 rounded-t-full bg-(--color-palette-347b69)"
                                     ></span>{/if}
                             </button>
                         {/each}
@@ -887,7 +889,7 @@
                     {/if}
                 {:else}
                     <div
-                        class="rounded-[12px] border border-dashed border-line bg-surface px-6 py-14 text-center"
+                        class="rounded-xl border border-dashed border-line bg-surface px-6 py-14 text-center"
                     >
                         <p
                             class="text-[13px] font-semibold text-(--color-palette-4c5a52)"
