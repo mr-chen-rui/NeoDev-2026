@@ -33,7 +33,7 @@ export const seedCourses: Course[] = [
 	{
 		id: 'biology',
 		name: 'Biology 204',
-		color: '#de765a',
+		color: 'var(--color-palette-de765a)',
 		target: 85,
 		weights: [
 			{ category: 'Assignments', weight: 30 },
@@ -55,7 +55,7 @@ export const seedCourses: Course[] = [
 	{
 		id: 'statistics',
 		name: 'Statistics 210',
-		color: '#5b9e8a',
+		color: 'var(--color-palette-5b9e8a)',
 		target: 90,
 		weights: [
 			{ category: 'Problem sets', weight: 35 },
@@ -74,7 +74,7 @@ export const seedCourses: Course[] = [
 	{
 		id: 'literature',
 		name: 'World Literature',
-		color: '#d3a13f',
+		color: 'var(--color-palette-d3a13f)',
 		target: 88,
 		weights: [
 			{ category: 'Essays', weight: 50 },

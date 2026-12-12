@@ -18,11 +18,11 @@
        id="linearGradient4"
        inkscape:collect="always">
       <stop
-         style="stop-color:#f6b844;stop-opacity:1;"
+         style="stop-color:var(--color-palette-f6b844);stop-opacity:1;"
          offset="0"
          id="stop4" />
       <stop
-         style="stop-color:#fe3cac;stop-opacity:0.89640594;"
+         style="stop-color:var(--color-palette-fe3cac);stop-opacity:0.89640594;"
          offset="1"
          id="stop5" />
     </linearGradient>
@@ -127,15 +127,26 @@
          id="feGaussianBlur31" />
     </filter>
   </defs>
+  <style>
+    :root {
+      --color-palette-000000: rgb(0 0 0);
+      --color-palette-9d9d9d: rgb(157 157 157);
+      --color-palette-d1d1d1: rgb(209 209 209);
+      --color-palette-f6b844: rgb(246 184 68);
+      --color-palette-fdfdfd: rgb(253 253 253);
+      --color-palette-fe3cac: rgb(254 60 172);
+      --color-surface: rgb(255 255 255);
+    }
+  </style>
   <sodipodi:namedview
      id="namedview2"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
+     pagecolor="var(--color-surface)"
+     bordercolor="var(--color-palette-000000)"
      borderopacity="0.25"
      inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
+     inkscape:deskcolor="var(--color-palette-d1d1d1)"
      showguides="false"
      inkscape:zoom="4.498182"
      inkscape:cx="43.239691"
@@ -150,63 +161,63 @@
      id="title1">svelte-logo</title>
   <path
      d="M 91.492187,95.953125 H 15.507813 a 49.688831,49.688831 0 0 0 5.160156,5.306645 h 65.664062 a 49.688831,49.688831 0 0 0 5.160156,-5.306645 z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0;filter:url(#filter25)"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0;filter:url(#filter25)"
      id="path19"
      inkscape:label="Glow" />
   <path
      d="M 98.564453,84.886719 H 8.4355469 a 49.688831,49.688831 0 0 0 2.9511721,5.404297 h 84.226562 a 49.688831,49.688831 0 0 0 2.951172,-5.404297 z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0;filter:url(#filter24)"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0;filter:url(#filter24)"
      id="path20"
      inkscape:label="Glow" />
   <path
      d="M 102.5918,71.496094 H 4.4082031 A 49.688831,49.688831 0 0 0 6.28125,79.224609 h 94.4375 a 49.688831,49.688831 0 0 0 1.87305,-7.728515 z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0;filter:url(#filter23)"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0;filter:url(#filter23)"
      id="path21"
      inkscape:label="Glow" />
   <path
      d="M 53.5,14.310547 A 49.688831,49.688831 0 0 0 3.8105469,64 49.688831,49.688831 0 0 0 4.1464844,68.695312 H 102.85352 A 49.688831,49.688831 0 0 0 103.18945,64 49.688831,49.688831 0 0 0 53.5,14.310547 Z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0;filter:url(#filter22)"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0;filter:url(#filter22)"
      id="path22"
      inkscape:label="Glow" />
   <path
-     style="fill:#ffffff;stroke:#ffffff;stroke-width:1.13386;stroke-opacity:0;fill-opacity:1;filter:url(#filter30)"
+     style="fill:var(--color-surface);stroke:var(--color-surface);stroke-width:1.13386;stroke-opacity:0;fill-opacity:1;filter:url(#filter30)"
      d="M 15.236578,103.4747 28.142982,24.251071 H 49.233021 L 64.271412,82.116017 77.486626,24.251071 H 91.698051 L 71.88212,101.71335 H 55.669085 L 38.672543,42.060801 30.104491,103.74005 Z"
      id="path30"
      sodipodi:nodetypes="ccccccccccc"
      inkscape:label="Glow" />
   <path
      d="M 78.650391,106.73633 H 28.349609 A 49.688831,49.688831 0 0 0 53.5,113.68945 49.688831,49.688831 0 0 0 78.650391,106.73633 Z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0"
      id="path16" />
   <path
      d="M 91.492187,95.953125 H 15.507813 a 49.688831,49.688831 0 0 0 5.160156,5.306645 h 65.664062 a 49.688831,49.688831 0 0 0 5.160156,-5.306645 z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0"
      id="path15" />
   <path
      d="M 98.564453,84.886719 H 8.4355469 a 49.688831,49.688831 0 0 0 2.9511721,5.404297 h 84.226562 a 49.688831,49.688831 0 0 0 2.951172,-5.404297 z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0"
      id="path14" />
   <path
      d="M 102.5918,71.496094 H 4.4082031 A 49.688831,49.688831 0 0 0 6.28125,79.224609 h 94.4375 a 49.688831,49.688831 0 0 0 1.87305,-7.728515 z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0"
      id="path13" />
   <path
      d="M 53.5,14.310547 A 49.688831,49.688831 0 0 0 3.8105469,64 49.688831,49.688831 0 0 0 4.1464844,68.695312 H 102.85352 A 49.688831,49.688831 0 0 0 103.18945,64 49.688831,49.688831 0 0 0 53.5,14.310547 Z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0"
      id="path12" />
   <path
-     style="fill:#fdfdfd;stroke:#ffffff;stroke-width:1.13386;stroke-opacity:0;fill-opacity:1;filter:url(#filter31)"
+     style="fill:var(--color-palette-fdfdfd);stroke:var(--color-surface);stroke-width:1.13386;stroke-opacity:0;fill-opacity:1;filter:url(#filter31)"
      d="M 15.236578,103.4747 28.142982,24.251071 H 49.233021 L 64.271412,82.116017 77.486626,24.251071 H 91.698051 L 71.88212,101.71335 H 55.669085 L 38.672543,42.060801 30.104491,103.74005 Z"
      id="path31"
      sodipodi:nodetypes="ccccccccccc"
      inkscape:label="Glow" />
   <path
-     style="fill:#fdfdfd;stroke:#ffffff;stroke-width:1.13386;stroke-opacity:0;fill-opacity:1"
+     style="fill:var(--color-palette-fdfdfd);stroke:var(--color-surface);stroke-width:1.13386;stroke-opacity:0;fill-opacity:1"
      d="M 15.236578,103.4747 28.142982,24.251071 H 49.233021 L 64.271412,82.116017 77.486626,24.251071 H 91.698051 L 71.88212,101.71335 H 55.669085 L 38.672543,42.060801 30.104491,103.74005 Z"
      id="path17"
      sodipodi:nodetypes="ccccccccccc" />
   <path
      d="M 78.650391,106.73633 H 28.349609 A 49.688831,49.688831 0 0 0 53.5,113.68945 49.688831,49.688831 0 0 0 78.650391,106.73633 Z"
-     style="fill:url(#linearGradient5);stroke:#9d9d9d;stroke-width:0.62234;stroke-opacity:0;filter:url(#filter26)"
+     style="fill:url(#linearGradient5);stroke:var(--color-palette-9d9d9d);stroke-width:0.62234;stroke-opacity:0;filter:url(#filter26)"
      id="path18" />
 </svg>

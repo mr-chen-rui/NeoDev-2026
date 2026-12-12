@@ -42,15 +42,15 @@ const teacher: ClassroomPerson = {
 	name: 'Dr. Maya Chen',
 	email: 'maya.chen@example.edu',
 	role: 'teacher',
-	color: '#286c5d'
+	color: 'var(--color-brand)'
 };
 
 const classmates: ClassroomPerson[] = [
-	{ id: 'student-1', name: 'Jordan Lee', email: 'jordan.lee@example.edu', role: 'student', color: '#cf7b59' },
-	{ id: 'student-2', name: 'Amara Okafor', email: 'amara.okafor@example.edu', role: 'student', color: '#6787a0' },
-	{ id: 'student-3', name: 'Theo Martin', email: 'theo.martin@example.edu', role: 'student', color: '#b28a40' },
-	{ id: 'student-4', name: 'Sofia Alvarez', email: 'sofia.alvarez@example.edu', role: 'student', color: '#92739c' },
-	{ id: 'student-5', name: 'Ethan Park', email: 'ethan.park@example.edu', role: 'student', color: '#638d79' }
+	{ id: 'student-1', name: 'Jordan Lee', email: 'jordan.lee@example.edu', role: 'student', color: 'var(--color-palette-cf7b59)' },
+	{ id: 'student-2', name: 'Amara Okafor', email: 'amara.okafor@example.edu', role: 'student', color: 'var(--color-palette-6787a0)' },
+	{ id: 'student-3', name: 'Theo Martin', email: 'theo.martin@example.edu', role: 'student', color: 'var(--color-palette-b28a40)' },
+	{ id: 'student-4', name: 'Sofia Alvarez', email: 'sofia.alvarez@example.edu', role: 'student', color: 'var(--color-palette-92739c)' },
+	{ id: 'student-5', name: 'Ethan Park', email: 'ethan.park@example.edu', role: 'student', color: 'var(--color-palette-638d79)' }
 ];
 
 export const seedClassrooms: Classroom[] = [
@@ -60,7 +60,7 @@ export const seedClassrooms: Classroom[] = [
 		subject: 'Biology',
 		section: 'Section B · Fall 2026',
 		room: 'Science 214',
-		color: '#39796c',
+		color: 'var(--color-palette-39796c)',
 		teacherId: teacher.id,
 		people: [teacher, ...classmates],
 		posts: [
@@ -79,7 +79,7 @@ export const seedClassrooms: Classroom[] = [
 		subject: 'Statistics',
 		section: 'Section A · Fall 2026',
 		room: 'North Hall 108',
-		color: '#547e9a',
+		color: 'var(--color-palette-547e9a)',
 		teacherId: teacher.id,
 		people: [teacher, ...classmates.slice(0, 4)],
 		posts: [
@@ -96,7 +96,7 @@ export const seedClassrooms: Classroom[] = [
 		subject: 'Humanities',
 		section: 'Seminar · Fall 2026',
 		room: 'Arts 302',
-		color: '#a27837',
+		color: 'var(--color-palette-a27837)',
 		teacherId: teacher.id,
 		people: [teacher, ...classmates.slice(1)],
 		posts: [

@@ -26,7 +26,7 @@
     >
         <div
             class="absolute inset-0 opacity-[0.12]"
-            style="background-image:repeating-linear-gradient(135deg, transparent 0 16px, #fff 16px 17px, transparent 17px 33px)"
+            style="background-image:repeating-linear-gradient(135deg, transparent 0 16px, var(--color-surface) 16px 17px, transparent 17px 33px)"
         ></div>
         <div class="relative">
             <div

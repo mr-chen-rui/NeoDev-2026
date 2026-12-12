@@ -104,7 +104,7 @@
                         </div>
                     </div>
                     <span
-                        class="text-[18px] leading-none text-[#8b9690]"
+                        class="text-[18px] leading-none text-[var(--color-palette-8b9690)]"
                         aria-hidden="true"
                     >
                         ⋮
@@ -123,7 +123,7 @@
                 <div class="text-[13px] font-semibold text-ink">
                     Your class stream is quiet
                 </div>
-                <p class="mt-1 text-[11px] text-[#8b9690]">
+                <p class="mt-1 text-[11px] text-[var(--color-palette-8b9690)]">
                     Share the first update with your class.
                 </p>
             </div>
@@ -137,7 +137,7 @@
         <div class="flex items-center justify-between gap-2">
             <h2
                 id="upcoming-title"
-                class="text-[13px] font-semibold text-[#34413b]"
+                class="text-[13px] font-semibold text-[var(--color-ink)]"
             >
                 Upcoming
             </h2>
@@ -149,15 +149,15 @@
             </button>
         </div>
         {#if upcoming.length}
-            <div class="mt-2 divide-y divide-[#edf0ed]">
+            <div class="mt-2 divide-y divide-[var(--color-line-soft)]">
                 {#each upcoming.slice(0, 4) as item (item.id)}
                     <div class="py-3 first:pt-3 last:pb-1">
                         <div
-                            class="text-[11px] font-semibold leading-4 text-[#4a5750]"
+                            class="text-[11px] font-semibold leading-4 text-[var(--color-palette-4a5750)]"
                         >
                             {item.title}
                         </div>
-                        <div class="mt-1 text-[10px] text-[#85918a]">
+                        <div class="mt-1 text-[10px] text-[var(--color-palette-85918a)]">
                             {item.dueDate
                                 ? `Due ${formatDate(`${item.dueDate}T12:00:00`)}`
                                 : item.topic}
@@ -166,12 +166,12 @@
                 {/each}
             </div>
         {:else}
-            <p class="mt-4 text-[11px] leading-5 text-[#87918b]">
+            <p class="mt-4 text-[11px] leading-5 text-[var(--color-ink-muted)]">
                 No upcoming classwork. Enjoy the breathing room.
             </p>
         {/if}
         <div
-            class="mt-3 border-t border-[#edf0ed] pt-3 text-[10px] text-[#8b9690]"
+            class="mt-3 border-t border-[var(--color-line-soft)] pt-3 text-[10px] text-[var(--color-palette-8b9690)]"
         >
             {classroom.people.length} people in this class
         </div>

@@ -13,7 +13,7 @@
         $props();
     let creating = $state(false);
     let name = $state("");
-    let color = $state("#39796c");
+    let color = $state("var(--color-palette-39796c)");
 
     function submit(event: SubmitEvent) {
         event.preventDefault();
@@ -134,14 +134,14 @@
         {/if}
     </nav>
 
-    <div class="hidden border-t border-[#e7ebe8] px-4 py-4 lg:block">
+    <div class="hidden border-t border-[var(--color-palette-e7ebe8)] px-4 py-4 lg:block">
         {#if canCreate && !creating}
             <button
                 class="flex min-h-10 w-full items-center gap-3 rounded-full px-3 text-left text-[12px] font-semibold text-ink transition hover:bg-surface-muted"
                 onclick={() => (creating = true)}
             >
                 <span
-                    class="grid h-6 w-6 place-items-center rounded-full border border-[#b8c2bc] text-[16px] leading-none"
+                    class="grid h-6 w-6 place-items-center rounded-full border border-[var(--color-palette-b8c2bc)] text-[16px] leading-none"
                 >
                     +
                 </span>
