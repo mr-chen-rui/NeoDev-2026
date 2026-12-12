@@ -70,6 +70,9 @@
                 href={`/class/${encodeURIComponent(classroom.id)}`}
                 class={`flex min-h-11 shrink-0 items-center gap-3 px-3 text-left text-[12px] font-medium transition-colors lg:w-full ${!isHome && activeClassroomId === classroom.id ? "bg-brand-soft text-brand-ink" : "text-ink hover:bg-surface-muted"}`}
             >
+            {#if !isHome && activeClassroomId === classroom.id}
+            <span class="grid h-7 w-1 shrink-0" style={`background:${classroom.color}`} ></span>
+            {/if}
                 <span
                     class="grid h-7 w-7 shrink-0 rounded place-items-center text-[10px] font-bold text-white"
                     style={`background:${classroom.color}`}
