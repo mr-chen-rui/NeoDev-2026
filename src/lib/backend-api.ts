@@ -48,7 +48,7 @@ export async function apiRequest<T>(
 		const message =
 			body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
 				? body.error
-				: `Request failed (${response.status})`;
+				: `Request failed: ${response.status===404 ? "Could not find server" : response.status}`;
 		throw new Error(message);
 	}
 	return body as T;

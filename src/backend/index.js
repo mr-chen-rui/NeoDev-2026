@@ -335,6 +335,26 @@ app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
   res.json({ course });
 }));
 
+app.patch("/api/courses/:courseId", asyncRoute(async (req, res) => {
+  const courseId = uuidParam(req.params.courseId, "courseId");
+  const access = await requireCourseStaff(courseId, req.auth);
+  if (access.error) return res.status(access.error.status).json({ error: access.error.message });
+
+  if (!Object.prototype.hasOwnProperty.call(req.body ?? {}, "studentsCanPost") &&
+      !Object.prototype.hasOwnProperty.call(req.body ?? {}, "students_can_post")) {
+    return res.status(400).json({ error: "studentsCanPost is required" });
+  }
+  const rawValue = req.body.studentsCanPost ?? req.body.students_can_post;
+  if (typeof rawValue !== "boolean") {
+    return res.status(400).json({ error: "studentsCanPost must be a boolean" });
+  }
+  const result = await pool.query(
+    "UPDATE courses SET students_can_post = $1 WHERE id = $2 RETURNING *",
+    [rawValue, courseId],
+  );
+  res.json({ course: result.rows[0] });
+}));
+
 app.post("/api/courses/:courseId/enroll", requireRoles("student"), asyncRoute(async (req, res) => {
   const courseId = uuidParam(req.params.courseId, "courseId");
   const course = await getCourse(courseId);
@@ -426,9 +446,13 @@ app.get("/api/courses/:courseId/announcements", asyncRoute(async (req, res) => {
 
 app.post("/api/courses/:courseId/announcements", asyncRoute(async (req, res) => {
   const courseId = uuidParam(req.params.courseId, "courseId");
-  if (!(await getCourse(courseId))) return res.status(404).json({ error: "Course not found" });
+  const course = await getCourse(courseId);
+  if (!course) return res.status(404).json({ error: "Course not found" });
   if (!(await canReadCourse(courseId, req.auth))) {
     return res.status(403).json({ error: "Course access required" });
+  }
+  if (req.auth.role === "student" && course.students_can_post === false) {
+    return res.status(403).json({ error: "Student posting is disabled for this class" });
   }
   const body = requiredString(req.body?.body, "body", 10000);
   const result = await pool.query(
