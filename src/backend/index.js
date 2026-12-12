@@ -54,6 +54,46 @@ function enumValue(value, allowed, field) {
   return value;
 }
 
+function validateClassColor(value) {
+  if (typeof value !== "string") {
+    const error = new Error("schedule.color must be a valid hex color");
+    error.status = 400;
+    throw error;
+  }
+
+  const cssPalette = {
+    "var(--color-palette-39796c)": "39796c",
+    "var(--color-palette-547e9a)": "547e9a",
+    "var(--color-palette-a27837)": "a27837",
+    "var(--color-palette-92739c)": "92739c",
+    "var(--color-palette-638d79)": "638d79",
+  };
+  let hex = cssPalette[value.trim().toLowerCase()] ?? value.trim().replace(/^#/, "").toLowerCase();
+
+  if (/^[0-9a-f]{3}$/i.test(hex)) {
+    hex = hex.split("").map((char) => char + char).join("");
+  }
+  if (!/^[0-9a-f]{6}$/i.test(hex)) {
+    const error = new Error("schedule.color must be a valid hex color");
+    error.status = 400;
+    throw error;
+  }
+
+  const channels = [0, 2, 4].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+  const linear = channels.map((channel) => channel <= 0.04045
+    ? channel / 12.92
+    : ((channel + 0.055) / 1.055) ** 2.4);
+  const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+
+  if (luminance < 0.05 || luminance > 0.35) {
+    const error = new Error("schedule.color must be neither too dark nor too bright");
+    error.status = 400;
+    throw error;
+  }
+
+  return `#${hex}`;
+}
+
 function googleDocUrl(value) {
   const url = optionalString(value, "googleDocUrl", 2000);
   if (url === null) return null;
@@ -211,6 +251,9 @@ app.post("/api/courses", requireRoles("teacher", "admin"), asyncRoute(async (req
   const schedule = req.body?.schedule ?? null;
   if (schedule !== null && (typeof schedule !== "object" || Array.isArray(schedule))) {
     return res.status(400).json({ error: "schedule must be a JSON object or null" });
+  }
+  if (schedule?.color !== undefined) {
+    schedule.color = validateClassColor(schedule.color);
   }
   if (schedule === null && termId === null) {
     return res.status(400).json({ error: "Either schedule or termId is required" });

@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { Course } from "./workspace";
+    import { CLASS_COLOR_OPTIONS } from "./class-colors";
 
     type Props = {
         courses: Course[];
@@ -20,7 +21,7 @@
     }: Props = $props();
     let adding = $state(false);
     let name = $state("");
-    let color = $state("var(--color-palette-5b9e8a)");
+    let color = $state<string>(CLASS_COLOR_OPTIONS[0].value);
 
     function submitCourse(event: SubmitEvent) {
         event.preventDefault();
@@ -50,7 +51,7 @@
             <span
                 class="display-font text-[16px] font-extrabold tracking-[0.08em] text-[var(--color-palette-24312d)]"
             >
-                NeoLean
+                NeoLearn
             </span>
         </a>
     </div>
@@ -122,20 +123,25 @@
                     placeholder="e.g. Chemistry 101"
                     class="w-full rounded-md border border-[var(--color-palette-dfe5e0)] bg-white px-2.5 py-2 text-xs outline-none focus:border-[var(--color-palette-57927e)]"
                 />
-                <div class="mt-3 flex items-center justify-between">
-                    <label
-                        class="text-[11px] font-semibold text-[var(--color-palette-66736d)]"
-                        for="new-course-color"
-                    >
+                <fieldset class="mt-3">
+                    <legend class="mb-2 text-[11px] font-semibold text-[var(--color-palette-66736d)]">
                         Color tag
-                    </label>
-                    <input
-                        id="new-course-color"
-                        type="color"
-                        bind:value={color}
-                        class="h-7 w-9 cursor-pointer border-0 bg-transparent p-0"
-                    />
-                </div>
+                    </legend>
+                    <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Course color">
+                        {#each CLASS_COLOR_OPTIONS as option}
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked={color === option.value}
+                                aria-label={option.name}
+                                title={option.name}
+                                class={`h-7 w-7 rounded-full border-2 ${color === option.value ? "border-[var(--color-palette-34433c)] ring-2 ring-offset-1 ring-[var(--color-palette-b8c2bc)]" : "border-white shadow-[0_0_0_1px_var(--color-palette-b8c2bc)]"}`}
+                                style={`background:${option.value}`}
+                                onclick={() => (color = option.value)}
+                            ></button>
+                        {/each}
+                    </div>
+                </fieldset>
                 <div class="mt-3 flex gap-2">
                     <button
                         class="rounded-md bg-[var(--color-brand)] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[var(--color-brand-hover)]"

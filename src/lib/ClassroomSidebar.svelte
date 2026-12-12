@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { Classroom } from "./classroom";
+    import { CLASS_COLOR_OPTIONS } from "./class-colors";
 
     type Props = {
         classrooms: Classroom[];
@@ -13,7 +14,7 @@
         $props();
     let creating = $state(false);
     let name = $state("");
-    let color = $state("var(--color-palette-39796c)");
+    let color = $state<string>(CLASS_COLOR_OPTIONS[0].value);
 
     function submit(event: SubmitEvent) {
         event.preventDefault();
@@ -67,17 +68,17 @@
         {#each classrooms as classroom (classroom.id)}
             <a
                 href={`/class/${encodeURIComponent(classroom.id)}`}
-                class={`flex min-h-11 shrink-0 items-center gap-3 rounded-full px-3 text-left text-[12px] font-medium transition-colors lg:w-full ${!isHome && activeClassroomId === classroom.id ? "bg-brand-soft text-brand-ink" : "text-ink hover:bg-surface-muted"}`}
+                class={`flex min-h-11 shrink-0 items-center gap-3 px-3 text-left text-[12px] font-medium transition-colors lg:w-full ${!isHome && activeClassroomId === classroom.id ? "bg-brand-soft text-brand-ink" : "text-ink hover:bg-surface-muted"}`}
             >
                 <span
-                    class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[10px] font-bold text-white"
+                    class="grid h-7 w-7 shrink-0 rounded place-items-center text-[10px] font-bold text-white"
                     style={`background:${classroom.color}`}
                 >
                     {classroom.subject.slice(0, 1)}
                 </span>
                 <span class="min-w-0 flex-1 truncate">{classroom.name}</span>
                 {#if !isHome && activeClassroomId === classroom.id}<span
-                        class="h-1.5 w-1.5 rounded-full bg-brand"
+                        class="h-1.5 w-1.5 bg-brand"
                     ></span>{/if}
             </a>
         {/each}
@@ -101,20 +102,25 @@
                     placeholder="e.g. Chemistry 101"
                     class="w-full rounded-md border border-line bg-surface px-2.5 py-2 text-xs outline-none focus:border-brand"
                 />
-                <div class="mt-3 flex items-center justify-between">
-                    <label
-                        for="class-color"
-                        class="text-[11px] font-semibold text-ink"
-                    >
+                <fieldset class="mt-3">
+                    <legend class="mb-2 text-[11px] font-semibold text-ink">
                         Class color
-                    </label>
-                    <input
-                        id="class-color"
-                        type="color"
-                        bind:value={color}
-                        class="h-7 w-9 cursor-pointer border-0 bg-transparent p-0"
-                    />
-                </div>
+                    </legend>
+                    <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Class color">
+                        {#each CLASS_COLOR_OPTIONS as option}
+                            <button
+                                type="button"
+                                role="radio"
+                                aria-checked={color === option.value}
+                                aria-label={option.name}
+                                title={option.name}
+                                class={`h-7 w-7 rounded-full border-2 transition-transform hover:scale-110 ${color === option.value ? "border-ink ring-2 ring-offset-1 ring-[var(--color-palette-b8c2bc)]" : "border-white shadow-[0_0_0_1px_var(--color-palette-b8c2bc)]"}`}
+                                style={`background:${option.value}`}
+                                onclick={() => (color = option.value)}
+                            ></button>
+                        {/each}
+                    </div>
+                </fieldset>
                 <div class="mt-3 flex gap-2">
                     <button
                         type="submit"
