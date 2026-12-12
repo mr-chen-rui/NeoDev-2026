@@ -66,7 +66,7 @@ optional `dueDate` and `contentOrUrl`. Submissions may be updated by resubmittin
 to the same lesson. Grades are numeric percentages from 0 to 100. Attendance
 statuses are `present`, `absent`, `late`, and `excused`.
 
-All SQL values are parameterized. The schema is in `src/schema.sql`; the migration
+All SQL values are parameterized. The schema is in `src/backend/schema.sql`; the migration
 command is safe to run again for this initial schema.
 
 ## Example student client

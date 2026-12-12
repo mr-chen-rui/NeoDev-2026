@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "migrate": "node src/migrate.js",
-    "seed:demo": "node src/seed-demo.js",
+    "start": "node src/backend/index.js",
+    "dev": "node --watch src/backend/index.js",
+    "migrate": "node src/backend/migrate.js",
+    "seed:demo": "node src/backend/seed-demo.js",
     "example:client": "node example-client.js"
   },
   "dependencies": {
