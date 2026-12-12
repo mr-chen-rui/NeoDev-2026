@@ -5,10 +5,11 @@
         classrooms: Classroom[];
         activeClassroomId: string;
         isHome: boolean;
+        canCreate: boolean;
         onCreate: (name: string, color: string) => void;
     };
 
-    let { classrooms, activeClassroomId, isHome, onCreate }: Props = $props();
+    let { classrooms, activeClassroomId, isHome, canCreate, onCreate }: Props = $props();
     let creating = $state(false);
     let name = $state("");
     let color = $state("#39796c");
@@ -84,7 +85,7 @@
             </a>
         {/each}
 
-        {#if creating}
+        {#if creating && canCreate}
             <form
                 class="basis-full rounded-[12px] border border-[#dfe5e1] bg-[#f8faf8] p-3 lg:mt-3"
                 onsubmit={submit}
@@ -137,7 +138,7 @@
     </nav>
 
     <div class="hidden border-t border-[#e7ebe8] px-4 py-4 lg:block">
-        {#if !creating}
+        {#if canCreate && !creating}
             <button
                 class="flex min-h-10 w-full items-center gap-3 rounded-full px-3 text-left text-[12px] font-semibold text-[#56645d] transition hover:bg-[#f1f3f2]"
                 onclick={() => (creating = true)}
@@ -151,7 +152,7 @@
             </button>
         {/if}
     </div>
-    {#if !creating}
+    {#if canCreate && !creating}
         <button
             class="flex min-h-10 items-center gap-2 px-5 pb-4 text-[12px] font-semibold text-[#56645d] lg:hidden"
             onclick={() => (creating = true)}

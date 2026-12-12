@@ -19,6 +19,9 @@ export type ClassworkItem = {
 	description: string;
 	dueDate: string | null;
 	topic: string;
+	type?: 'material' | 'assignment' | 'quiz';
+	score?: number | null;
+	submitted?: boolean;
 };
 
 export type Classroom = {

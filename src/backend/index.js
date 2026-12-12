@@ -276,6 +276,27 @@ app.post("/api/courses/:courseId/enrollments", asyncRoute(async (req, res) => {
   res.status(201).json({ enrollment: result.rows[0] });
 }));
 
+app.get("/api/courses/:courseId/people", asyncRoute(async (req, res) => {
+  const courseId = uuidParam(req.params.courseId, "courseId");
+  if (!(await getCourse(courseId))) return res.status(404).json({ error: "Course not found" });
+  if (!(await canReadCourse(courseId, req.auth))) {
+    return res.status(403).json({ error: "Course access required" });
+  }
+  const result = await pool.query(
+    `SELECT id, name, email, 'teacher' AS role
+     FROM users
+     WHERE id = (SELECT teacher_id FROM courses WHERE id = $1)
+     UNION ALL
+     SELECT u.id, u.name, u.email, 'student' AS role
+     FROM users u
+     JOIN enrollments e ON e.student_id = u.id
+     WHERE e.course_id = $1 AND e.status = 'enrolled'
+     ORDER BY role, name`,
+    [courseId],
+  );
+  res.json({ people: result.rows });
+}));
+
 app.patch("/api/enrollments/:enrollmentId", asyncRoute(async (req, res) => {
   const enrollmentId = uuidParam(req.params.enrollmentId, "enrollmentId");
   const status = enumValue(req.body?.status, ["enrolled", "completed", "dropped"], "status");
@@ -309,15 +330,16 @@ app.post("/api/courses/:courseId/lessons", asyncRoute(async (req, res) => {
   if (access.error) return res.status(access.error.status).json({ error: access.error.message });
   const title = requiredString(req.body?.title, "title", 300);
   const type = enumValue(req.body?.type, ["material", "assignment", "quiz"], "type");
+  const topic = optionalString(req.body?.topic, "topic", 200);
   const dueDate = req.body?.dueDate ?? null;
   if (dueDate !== null && (typeof dueDate !== "string" || Number.isNaN(Date.parse(dueDate)))) {
     return res.status(400).json({ error: "dueDate must be a valid date" });
   }
   const contentOrUrl = optionalString(req.body?.contentOrUrl, "contentOrUrl");
   const result = await pool.query(
-    `INSERT INTO lessons (course_id, title, type, due_date, content_or_url)
-     VALUES ($1, $2, $3, $4, $5) RETURNING *`,
-    [courseId, title, type, dueDate, contentOrUrl],
+    `INSERT INTO lessons (course_id, title, type, topic, due_date, content_or_url)
+     VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
+    [courseId, title, type, topic, dueDate, contentOrUrl],
   );
   res.status(201).json({ lesson: result.rows[0] });
 }));

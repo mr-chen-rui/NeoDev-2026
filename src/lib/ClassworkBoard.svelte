@@ -3,11 +3,14 @@
 
 	type Props = {
 		items: ClassworkItem[];
-		onCreate: (item: Omit<ClassworkItem, "id">) => void;
+		canCreate: boolean;
+		onCreate: (item: Omit<ClassworkItem, "id">) => void | Promise<void>;
 	};
 
-	let { items, onCreate }: Props = $props();
+	let { items, canCreate, onCreate }: Props = $props();
 	let creating = $state(false);
+	let saving = $state(false);
+	let submitError = $state("");
 	let title = $state("");
 	let description = $state("");
 	let dueDate = $state("");
@@ -21,20 +24,28 @@
 		}).format(new Date(`${value}T12:00:00`));
 	}
 
-	function submit(event: SubmitEvent) {
+	async function submit(event: SubmitEvent) {
 		event.preventDefault();
-		if (!title.trim()) return;
-		onCreate({
-			title: title.trim(),
-			description: description.trim(),
-			dueDate: dueDate || null,
-			topic: topic.trim() || "Classwork",
-		});
-		title = "";
-		description = "";
-		dueDate = "";
-		topic = "Classwork";
-		creating = false;
+		if (!title.trim() || saving) return;
+		saving = true;
+		submitError = "";
+		try {
+			await onCreate({
+				title: title.trim(),
+				description: description.trim(),
+				dueDate: dueDate || null,
+				topic: topic.trim() || "Classwork",
+			});
+			title = "";
+			description = "";
+			dueDate = "";
+			topic = "Classwork";
+			creating = false;
+		} catch (error) {
+			submitError = error instanceof Error ? error.message : "Could not publish classwork.";
+		} finally {
+			saving = false;
+		}
 	}
 </script>
 
@@ -53,14 +64,14 @@
 				Classwork
 			</h2>
 		</div>
-		<button
+		{#if canCreate}<button
 			class="inline-flex items-center gap-2 rounded-full bg-[#286c5d] px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-[#205b4f]"
 			onclick={() => (creating = !creating)}
 		>
 			<span class="text-base leading-none" aria-hidden="true">
 				+
 			</span>Create classwork
-		</button>
+		</button>{/if}
 	</div>
 
 	{#if creating}
@@ -68,6 +79,7 @@
 			class="mb-4 rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
 			onsubmit={submit}
 		>
+			{#if submitError}<p class="mb-3 rounded-md bg-[#fff1ed] px-3 py-2 text-[12px] text-[#a94834]" role="alert">{submitError}</p>{/if}
 			<div class="grid gap-3 sm:grid-cols-2">
 				<label
 					class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7d8983] sm:col-span-2"
@@ -159,9 +171,16 @@
 				<div
 					class="shrink-0 text-right text-[10px] font-medium text-[#748078]"
 				>
-					{item.dueDate
-						? `Due ${formatDate(item.dueDate)}`
-						: "Resource"}
+					{#if item.score !== undefined && item.score !== null}
+						<div class="font-bold text-[#286c5d]">{item.score}%</div>
+					{:else if item.submitted}
+						<div class="font-semibold text-[#477361]">Submitted</div>
+					{/if}
+					{#if item.dueDate}
+						<div>{`Due ${formatDate(item.dueDate)}`}</div>
+					{:else}
+						<div>Resource</div>
+					{/if}
 				</div>
 			</article>
 		{:else}

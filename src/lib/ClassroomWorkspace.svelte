@@ -1,13 +1,14 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
     import { onMount } from "svelte";
+    import LoginForm from "./LoginForm.svelte";
     import ClassroomCard from "./ClassroomCard.svelte";
     import ClassroomSidebar from "./ClassroomSidebar.svelte";
     import ClassroomStream from "./ClassroomStream.svelte";
     import ClassworkBoard from "./ClassworkBoard.svelte";
     import PeopleRoster from "./PeopleRoster.svelte";
+    import { apiRequest, clearToken, getToken, saveToken, type ApiUser } from "./backend-api";
     import {
-        seedClassrooms,
         upcomingClasswork,
         type Classroom,
         type ClassworkItem,
@@ -16,12 +17,14 @@
     type Props = { classroomId?: string | null };
     let { classroomId = null }: Props = $props();
     type ViewTab = "stream" | "classwork" | "people";
-    const storageKey = "neolearn-classrooms";
-    let classrooms = $state<Classroom[]>(seedClassrooms);
+    type SessionState = "loading" | "signedOut" | "ready" | "error";
+    let classrooms = $state<Classroom[]>([]);
+    let account = $state<ApiUser | null>(null);
+    let sessionState = $state<SessionState>("loading");
+    let apiError = $state("");
     let activeClassroomId = $derived(classroomId ?? "");
     let isHome = $derived(classroomId === null);
     let activeTab = $state<ViewTab>("stream");
-    let hydrated = $state(false);
     let today = $derived(new Date().toISOString().slice(0, 10));
     let activeClassroom = $derived(
         classrooms.find((classroom) => classroom.id === activeClassroomId) ??
@@ -34,71 +37,151 @@
             : [],
     );
 
-    function isClassroomList(value: unknown): value is Classroom[] {
-        return (
-            Array.isArray(value) &&
-            value.every(
-                (classroom) =>
-                    typeof classroom?.id === "string" &&
-                    typeof classroom.name === "string" &&
-                    typeof classroom.subject === "string" &&
-                    typeof classroom.color === "string" &&
-                    Array.isArray(classroom.people) &&
-                    Array.isArray(classroom.posts) &&
-                    Array.isArray(classroom.classwork),
-            )
-        );
+    const colors = ["#39796c", "#547e9a", "#a27837", "#92739c", "#638d79"];
+
+    type BackendCourse = {
+        id: string;
+        title: string;
+        teacher_id: string;
+        term_id: string | null;
+        schedule: { subject?: string; section?: string; room?: string; color?: string } | null;
+    };
+    type BackendLesson = {
+        id: string;
+        title: string;
+        type: "material" | "assignment" | "quiz";
+        topic: string | null;
+        due_date: string | null;
+        content_or_url: string | null;
+    };
+    type BackendPerson = { id: string; name: string; email: string; role: "student" | "teacher" };
+
+    function dateOnly(value: string | null) {
+        return value ? value.slice(0, 10) : null;
+    }
+
+    async function loadClassrooms() {
+        const { courses } = await apiRequest<{ courses: BackendCourse[] }>("/courses");
+        const loaded = await Promise.all(courses.map(async (course, index) => {
+            const [{ lessons }, { people }] = await Promise.all([
+                apiRequest<{ lessons: BackendLesson[] }>(`/courses/${course.id}/lessons`),
+                apiRequest<{ people: BackendPerson[] }>(`/courses/${course.id}/people`),
+            ]);
+            const classwork = await Promise.all(lessons.map(async (lesson) => {
+                let score: number | null = null;
+                let submitted = false;
+                if (account?.role === "student" && lesson.type !== "material") {
+                    const { submissions } = await apiRequest<{
+                        submissions: Array<{ score: string | number | null }>;
+                    }>(`/lessons/${lesson.id}/submissions`);
+                    submitted = submissions.length > 0;
+                    const value = submissions[0]?.score;
+                    score = value === null || value === undefined ? null : Number(value);
+                }
+                return {
+                    id: lesson.id,
+                    title: lesson.title,
+                    description: lesson.content_or_url ?? "",
+                    dueDate: dateOnly(lesson.due_date),
+                    topic: lesson.topic ?? lesson.type[0].toUpperCase() + lesson.type.slice(1),
+                    type: lesson.type,
+                    score,
+                    submitted,
+                } satisfies ClassworkItem;
+            }));
+            const color = course.schedule?.color ?? colors[index % colors.length];
+            return {
+                id: course.id,
+                name: course.title,
+                subject: course.schedule?.subject ?? course.title.split(/\s+/)[0] ?? "Class",
+                section: course.schedule?.section ?? course.term_id ?? "Class",
+                room: course.schedule?.room ?? "Room not set",
+                color,
+                teacherId: course.teacher_id,
+                people: people.map((person, personIndex) => ({
+                    ...person,
+                    color: person.role === "teacher" ? color : colors[personIndex % colors.length],
+                })),
+                posts: [],
+                classwork,
+            } satisfies Classroom;
+        }));
+        classrooms = loaded;
+    }
+
+    async function restoreSession() {
+        const token = getToken();
+        if (!token) {
+            sessionState = "signedOut";
+            return;
+        }
+        try {
+            const { user } = await apiRequest<{ user: ApiUser }>("/me");
+            account = user;
+            await loadClassrooms();
+            apiError = "";
+            sessionState = "ready";
+        } catch (error) {
+            apiError = error instanceof Error ? error.message : "Could not load classroom data.";
+            sessionState = "error";
+        }
     }
 
     onMount(() => {
-        try {
-            const saved = localStorage.getItem(storageKey);
-            if (saved) {
-                const parsed: unknown = JSON.parse(saved);
-                if (isClassroomList(parsed)) classrooms = parsed;
-            }
-        } catch {
-            localStorage.removeItem(storageKey);
-        }
-        hydrated = true;
+        void restoreSession();
     });
 
-    $effect(() => {
-        if (hydrated)
-            localStorage.setItem(storageKey, JSON.stringify(classrooms));
-    });
+    async function signIn(email: string, password: string) {
+        const { user, token } = await apiRequest<{ user: ApiUser; token: string }>(
+            "/auth/login",
+            { method: "POST", body: JSON.stringify({ email, password }) },
+            null,
+        );
+        saveToken(token);
+        account = user;
+        await loadClassrooms();
+        apiError = "";
+        sessionState = "ready";
+    }
+
+    async function reloadClassrooms() {
+        apiError = "";
+        try {
+            await loadClassrooms();
+            sessionState = "ready";
+        } catch (error) {
+            apiError = error instanceof Error ? error.message : "Could not load classroom data.";
+            sessionState = "error";
+        }
+    }
+
+    function signOut() {
+        clearToken();
+        account = null;
+        classrooms = [];
+        sessionState = "signedOut";
+    }
 
     function selectClassroom(id: string) {
         activeTab = "stream";
         void goto(`/class/${encodeURIComponent(id)}`);
     }
 
-    function createClass(name: string, color: string) {
-        const id = globalThis.crypto?.randomUUID?.() ?? `class-${Date.now()}`;
-        const teacherId = `teacher-${id}`;
-        const teacher = {
-            id: teacherId,
-            name: "Class teacher",
-            email: "teacher@example.edu",
-            role: "teacher" as const,
-            color,
-        };
-        const classroom: Classroom = {
-            id,
-            name,
-            subject: name.split(/\s+/)[0] || "Class",
-            section: "New class",
-            room: "Room not set",
-            color,
-            teacherId,
-            people: [teacher],
-            posts: [],
-            classwork: [],
-        };
-        classrooms = [...classrooms, classroom];
-        if (hydrated)
-            localStorage.setItem(storageKey, JSON.stringify(classrooms));
-        selectClassroom(id);
+    async function createClass(name: string, color: string) {
+        try {
+            const { course } = await apiRequest<{ course: BackendCourse }>("/courses", {
+                method: "POST",
+                body: JSON.stringify({
+                    title: name,
+                    termId: "Current term",
+                    schedule: { subject: name.split(/\s+/)[0] || "Class", color },
+                }),
+            });
+            await loadClassrooms();
+            selectClassroom(course.id);
+        } catch (error) {
+            apiError = error instanceof Error ? error.message : "Could not create class.";
+        }
     }
 
     function postToClassroom(body: string) {
@@ -116,20 +199,24 @@
         );
     }
 
-    function publishClasswork(item: Omit<ClassworkItem, "id">) {
+    async function publishClasswork(item: Omit<ClassworkItem, "id">) {
         if (!activeClassroom) return;
-        const classwork = {
-            ...item,
-            id: globalThis.crypto?.randomUUID?.() ?? `work-${Date.now()}`,
-        };
-        classrooms = classrooms.map((classroom) =>
-            classroom.id === activeClassroom.id
-                ? {
-                      ...classroom,
-                      classwork: [...classroom.classwork, classwork],
-                  }
-                : classroom,
-        );
+        try {
+            await apiRequest(`/courses/${activeClassroom.id}/lessons`, {
+                method: "POST",
+                body: JSON.stringify({
+                    title: item.title,
+                    type: "assignment",
+                    topic: item.topic,
+                    dueDate: item.dueDate ? `${item.dueDate}T23:59:00.000Z` : null,
+                    contentOrUrl: item.description,
+                }),
+            });
+            await reloadClassrooms();
+        } catch (error) {
+            apiError = error instanceof Error ? error.message : "Could not publish classwork.";
+            throw error;
+        }
     }
 
     function itemsFor(classroom: Classroom) {
@@ -149,11 +236,30 @@
     />
 </svelte:head>
 
+{#if sessionState === "loading"}
+    <main class="grid min-h-screen place-items-center bg-[#f7f8f7]">
+        <p class="text-[13px] font-medium text-[#718078]">Connecting to your classroom…</p>
+    </main>
+{:else if sessionState === "signedOut"}
+    <LoginForm onLogin={signIn} />
+{:else if sessionState === "error"}
+    <main class="grid min-h-screen place-items-center bg-[#f7f8f7] px-4">
+        <section class="w-full max-w-[440px] rounded-[16px] border border-[#e1e7e2] bg-white p-7 text-center shadow-sm">
+            <h1 class="display-font text-[21px] font-bold text-[#26342d]">Could not load classroom data</h1>
+            <p class="mt-2 text-[12px] leading-5 text-[#718078]" role="alert">{apiError}</p>
+            <div class="mt-5 flex justify-center gap-2">
+                <button class="rounded-full bg-[#286c5d] px-5 py-2.5 text-[11px] font-bold text-white" onclick={reloadClassrooms}>Try again</button>
+                <button class="rounded-full border border-[#dfe5e0] px-5 py-2.5 text-[11px] font-semibold text-[#56645d]" onclick={signOut}>Sign out</button>
+            </div>
+        </section>
+    </main>
+{:else}
 <div class="min-h-screen bg-[#f7f8f7] lg:flex">
     <ClassroomSidebar
         {classrooms}
         {activeClassroomId}
         {isHome}
+        canCreate={account?.role === "teacher" || account?.role === "admin"}
         onCreate={createClass}
     />
 
@@ -175,15 +281,23 @@
                 <div
                     class="flex items-center gap-2 text-[11px] font-medium text-[#7b8780]"
                 >
-                    <span class="hidden sm:inline">Fall 2026</span>
+                    <span class="hidden sm:inline">{account?.name} · {account?.role}</span>
                     <span
                         class="grid h-8 w-8 place-items-center rounded-full bg-[#dce9e1] text-[10px] font-bold text-[#3d6854]"
                         aria-label="Classroom account"
                     >
-                        DW
+                        {account?.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}
                     </span>
+                    <button class="ml-1 rounded-full px-3 py-1.5 text-[10px] font-semibold text-[#56645d] hover:bg-[#edf1ee]" onclick={signOut}>Sign out</button>
                 </div>
             </header>
+
+            {#if apiError}
+                <div class="mb-5 flex items-center justify-between gap-3 rounded-[10px] border border-[#f0c5ba] bg-[#fff1ed] px-4 py-3 text-[12px] text-[#a94834]" role="alert">
+                    <span>{apiError}</span>
+                    <button class="shrink-0 font-bold underline" onclick={() => (apiError = "")}>Dismiss</button>
+                </div>
+            {/if}
 
             {#if isHome}
                 <div
@@ -243,8 +357,9 @@
                                     No classes yet
                                 </p>
                                 <p class="mt-1 text-[11px] text-[#86918b]">
-                                    Create a class from the sidebar to get
-                                    started.
+                                    {account?.role === "teacher" || account?.role === "admin"
+                                        ? "Create a class from the sidebar to get started."
+                                        : "Ask a teacher to enroll you in a class to get started."}
                                 </p>
                             </div>
                         {/if}
@@ -390,6 +505,7 @@
                 {:else if activeTab === "classwork"}
                     <ClassworkBoard
                         items={itemsFor(activeClassroom)}
+                        canCreate={account?.role === "teacher" || account?.role === "admin"}
                         onCreate={publishClasswork}
                     />
                 {:else}
@@ -423,3 +539,4 @@
         </div>
     </main>
 </div>
+{/if}
