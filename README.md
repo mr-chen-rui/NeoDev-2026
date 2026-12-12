@@ -1,0 +1,105 @@
+# Classroom API
+
+A REST API backed by PostgreSQL for classroom users, courses, enrollments, lessons,
+submissions and grades, and attendance.
+
+## Requirements and setup
+
+- Node.js 20 or newer
+- PostgreSQL 13 or newer
+
+1. Create a PostgreSQL database, then copy `.env.example` to `.env` and set
+   `DATABASE_URL` and a private `JWT_SECRET` of at least 32 characters.
+2. Install dependencies with `npm install`.
+3. Apply the schema with `npm run migrate`.
+4. Start the server with `npm run dev` or `npm start`.
+
+The API listens on port 3000 by default. Set `PORT` to change it. Set `PGSSL=true`
+to require TLS for the PostgreSQL connection.
+
+New public registrations are students. To bootstrap the first admin, register a
+user and promote that account directly in PostgreSQL:
+
+```sql
+UPDATE users SET role = 'admin' WHERE lower(email) = lower('admin@example.com');
+```
+
+Admins can then create teacher accounts through `POST /api/users`. Passwords must
+be at least 12 characters and no more than 72 UTF-8 bytes. Password hashes are
+never returned by the API.
+
+## Authentication
+
+Register at `POST /api/auth/register` or log in at `POST /api/auth/login`. Both
+return a bearer token. Include it on protected requests:
+
+```http
+Authorization: Bearer <token>
+```
+
+Tokens expire after two hours. All routes under `/api` other than registration
+and login require authentication. `/health` checks the database connection.
+
+## Endpoints
+
+| Method | Path | Access |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Public; creates a student |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/me` | Authenticated |
+| GET, POST | `/api/users` | Admin (POST creates student, teacher, or admin) |
+| GET, POST | `/api/courses` | GET returns visible courses; POST teacher/admin |
+| GET | `/api/courses/:courseId` | Course teacher, enrolled student, or admin |
+| POST | `/api/courses/:courseId/enroll` | Student; join code required when configured |
+| GET, POST | `/api/courses/:courseId/enrollments` | Course teacher/admin |
+| PATCH | `/api/enrollments/:enrollmentId` | Course teacher/admin |
+| GET, POST | `/api/courses/:courseId/lessons` | GET course members; POST course teacher/admin |
+| POST | `/api/lessons/:lessonId/submissions` | Enrolled student; assignment or quiz |
+| GET | `/api/lessons/:lessonId/submissions` | Course teacher/admin or submitting student |
+| PATCH | `/api/submissions/:submissionId/grade` | Course teacher/admin |
+| GET, POST | `/api/courses/:courseId/attendance` | GET course teacher/admin or enrolled student; POST course teacher/admin |
+
+Course creation accepts `title`, optional `joinCode`, and at least one of
+`schedule` JSON or `termId`. Admins may also pass a teacher's `teacherId`. Lesson
+creation accepts `title`, `type` (`material`, `assignment`, or `quiz`), and
+optional `dueDate` and `contentOrUrl`. Submissions may be updated by resubmitting
+to the same lesson. Grades are numeric percentages from 0 to 100. Attendance
+statuses are `present`, `absent`, `late`, and `excused`.
+
+All SQL values are parameterized. The schema is in `src/schema.sql`; the migration
+command is safe to run again for this initial schema.
+
+## Example student client
+
+`example-client.js` logs in a student, fetches their enrolled courses, grades,
+submissions, and attendance, then prints a JSON report with course and attendance
+counts plus the average of graded assignments and quizzes. It uses Node.js's
+built-in `fetch`; no additional client dependency is needed.
+
+Set credentials in environment variables rather than passing the password as a
+command-line argument:
+
+```sh
+STUDENT_EMAIL=student@example.com STUDENT_PASSWORD='your-password' npm run example:client
+```
+
+Set `CLASSROOM_API_URL` if the server is not at `http://localhost:3000`.
+
+## Local demo accounts
+
+After configuring `.env` and running the migration, create two demo teachers and
+three demo students (including Bob and Joe) with the same password:
+
+```sh
+CONFIRM_DEMO_SEED=true DEMO_PASSWORD=password npm run seed:demo
+```
+
+The script refuses to run with `NODE_ENV=production`. Demo accounts use
+`@example.test` email addresses:
+
+- Teachers: `bob.teacher@example.test` (Bob), `alice.teacher@example.test` (Alice)
+- Students: `joe.student@example.test` (Joe), `jane.student@example.test` (Jane), `sam.student@example.test` (Sam)
+
+The seed command creates or updates these accounts, including resetting their
+passwords to `DEMO_PASSWORD` each time. The requested password `password` is
+intentionally weak; use these accounts only in a local development database.
