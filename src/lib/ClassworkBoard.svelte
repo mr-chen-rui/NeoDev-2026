@@ -71,7 +71,7 @@
 			</h2>
 		</div>
 		{#if canCreate}<button
-				class="inline-flex items-center gap-2 rounded-full bg-[var(--color-brand)] px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-[var(--color-brand-hover)]"
+				class="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-(--color-brand-hover)"
 				onclick={() => (creating = !creating)}
 			>
 				<span class="text-base leading-none" aria-hidden="true">
@@ -86,7 +86,7 @@
 			onsubmit={submit}
 		>
 			{#if submitError}<p
-					class="mb-3 rounded-md bg-[var(--color-palette-fff1ed)] px-3 py-2 text-[12px] text-[var(--color-palette-a94834)]"
+					class="mb-3 rounded-md bg-(--color-palette-fff1ed) px-3 py-2 text-[12px] text-(--color-palette-a94834)"
 					role="alert"
 				>
 					{submitError}
@@ -141,8 +141,11 @@
 						placeholder="https://docs.google.com/document/d/…"
 						class="mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					/>
-					<span class="mt-1 block text-[10px] font-medium normal-case tracking-normal text-ink-muted">
-						Students will be able to create their own copy in Google Drive.
+					<span
+						class="mt-1 block text-[10px] font-medium normal-case tracking-normal text-ink-muted"
+					>
+						Students will be able to create their own copy in Google
+						Drive.
 					</span>
 				</label>
 			</div>
@@ -170,7 +173,7 @@
 				class="flex items-start gap-3 rounded-[11px] border border-line bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.04)] sm:items-center"
 			>
 				<span
-					class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--color-palette-e8f1ed)] text-[16px] text-[var(--color-palette-347360)]"
+					class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-(--color-palette-e8f1ed) text-[16px] text-(--color-palette-347360)"
 					aria-hidden="true"
 				>
 					▤
@@ -181,37 +184,46 @@
 							{item.title}
 						</h3>
 						<span
-							class="rounded-full bg-[var(--color-palette-f0f3f1)] px-2 py-0.5 text-[9px] font-semibold text-[var(--color-palette-748078)]"
+							class="rounded-full bg-(--color-palette-f0f3f1) px-2 py-0.5 text-[9px] font-semibold text-(--color-palette-748078)"
 						>
 							{item.topic}
 						</span>
 					</div>
 					{#if item.description}<p
-							class="mt-1.5 whitespace-pre-line text-[11px] leading-5 text-[var(--color-palette-77837c)]"
+							class="mt-1.5 whitespace-pre-line text-[11px] leading-5 text-(--color-palette-77837c)"
 						>
 							{item.description}
 						</p>{/if}
 					{#if item.googleDocUrl}
 						<a
-							href={canCreate ? item.googleDocUrl : item.googleDocUrl.replace(/\/edit(?:[?#].*)?$/, "/copy")}
+							href={canCreate
+								? item.googleDocUrl
+								: item.googleDocUrl.replace(
+										/\/edit(?:[?#].*)?$/,
+										"/copy",
+									)}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[var(--color-brand)] underline underline-offset-2"
+							class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-(--color-brand) underline underline-offset-2"
 						>
-							{canCreate ? "Open Google Doc" : "Make your own copy"}
+							{canCreate
+								? "Open Google Doc"
+								: "Make your own copy"}
 							<span aria-hidden="true">↗</span>
 						</a>
 					{/if}
 				</div>
 				<div
-					class="shrink-0 text-right text-[10px] font-medium text-[var(--color-palette-748078)]"
+					class="shrink-0 text-right text-[10px] font-medium text-(--color-palette-748078)"
 				>
 					{#if item.score !== undefined && item.score !== null}
-						<div class="font-bold text-[var(--color-brand)]">
+						<div class="font-bold text-(--color-brand)">
 							{item.score}%
 						</div>
 					{:else if item.submitted}
-						<div class="font-semibold text-[var(--color-palette-477361)]">
+						<div
+							class="font-semibold text-(--color-palette-477361)"
+						>
 							Submitted
 						</div>
 					{/if}
@@ -229,7 +241,7 @@
 				<div class="text-[13px] font-semibold text-ink">
 					No classwork yet
 				</div>
-				<p class="mt-1 text-[11px] text-[var(--color-palette-8b9690)]">
+				<p class="mt-1 text-[11px] text-(--color-palette-8b9690)">
 					Publish an assignment or add a resource for this class.
 				</p>
 			</div>

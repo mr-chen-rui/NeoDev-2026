@@ -25,7 +25,7 @@
 </script>
 
 <aside
-    class="flex w-full shrink-0 flex-col border-b border-line bg-surface lg:sticky lg:top-0 lg:h-screen lg:w-[272px] lg:border-b-0 lg:border-r"
+    class="flex w-full shrink-0 flex-col border-b border-line bg-surface lg:sticky lg:top-0 lg:h-screen lg:w-68 lg:border-b-0 lg:border-r"
 >
     <div class="flex items-center gap-3 px-5 py-5 lg:px-6 lg:py-6">
         <a
@@ -69,9 +69,12 @@
                 href={`/class/${encodeURIComponent(classroom.id)}`}
                 class={`flex min-h-11 shrink-0 items-center gap-3 px-3 text-left text-[12px] font-medium transition-colors lg:w-full ${!isHome && activeClassroomId === classroom.id ? "bg-brand-soft text-brand-ink" : "text-ink hover:bg-surface-muted"}`}
             >
-            {#if !isHome && activeClassroomId === classroom.id}
-            <span class="grid h-7 w-1 shrink-0" style={`background:${classroom.color}`} ></span>
-            {/if}
+                {#if !isHome && activeClassroomId === classroom.id}
+                    <span
+                        class="grid h-7 w-1 shrink-0"
+                        style={`background:${classroom.color}`}
+                    ></span>
+                {/if}
                 <span
                     class="grid h-7 w-7 shrink-0 rounded place-items-center text-[10px] font-bold text-white"
                     style={`background:${classroom.color}`}
@@ -87,7 +90,7 @@
 
         {#if creating && canCreate}
             <form
-                class="basis-full rounded-[12px] border border-line bg-surface-soft p-3 lg:mt-3"
+                class="basis-full rounded-xl border border-line bg-surface-soft p-3 lg:mt-3"
                 onsubmit={submit}
             >
                 <label
@@ -108,7 +111,11 @@
                     <legend class="mb-2 text-[11px] font-semibold text-ink">
                         Class color
                     </legend>
-                    <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Class color">
+                    <div
+                        class="flex flex-wrap gap-2"
+                        role="radiogroup"
+                        aria-label="Class color"
+                    >
                         {#each CLASS_COLOR_OPTIONS as option}
                             <button
                                 type="button"
@@ -116,7 +123,7 @@
                                 aria-checked={color === option.value}
                                 aria-label={option.name}
                                 title={option.name}
-                                class={`h-7 w-7 rounded-full border-2 transition-transform hover:scale-110 ${color === option.value ? "border-ink ring-2 ring-offset-1 ring-[var(--color-palette-b8c2bc)]" : "border-white shadow-[0_0_0_1px_var(--color-palette-b8c2bc)]"}`}
+                                class={`h-7 w-7 rounded-full border-2 transition-transform hover:scale-110 ${color === option.value ? "border-ink ring-2 ring-offset-1 ring-(--color-palette-b8c2bc)" : "border-white shadow-[0_0_0_1px_var(--color-palette-b8c2bc)]"}`}
                                 style={`background:${option.value}`}
                                 onclick={() => (color = option.value)}
                             ></button>
@@ -142,14 +149,16 @@
         {/if}
     </nav>
 
-    <div class="hidden border-t border-[var(--color-palette-e7ebe8)] px-4 py-4 lg:block">
+    <div
+        class="hidden border-t border-(--color-palette-e7ebe8) px-4 py-4 lg:block"
+    >
         {#if canCreate && !creating}
             <button
                 class="flex min-h-10 w-full items-center gap-3 rounded-full px-3 text-left text-[12px] font-semibold text-ink transition hover:bg-surface-muted"
                 onclick={() => (creating = true)}
             >
                 <span
-                    class="grid h-6 w-6 place-items-center rounded-full border border-[var(--color-palette-b8c2bc)] text-[16px] leading-none"
+                    class="grid h-6 w-6 place-items-center rounded-full border border-(--color-palette-b8c2bc) text-[16px] leading-none"
                 >
                     +
                 </span>

@@ -43,24 +43,37 @@
     let gradedItems = $derived(
         classrooms.flatMap((classroom) =>
             classroom.classwork
-                .filter((item) => typeof item.score === "number" && Number.isFinite(item.score))
-                .map((item) => ({ classroom, item, score: item.score as number })),
+                .filter(
+                    (item) =>
+                        typeof item.score === "number" &&
+                        Number.isFinite(item.score),
+                )
+                .map((item) => ({
+                    classroom,
+                    item,
+                    score: item.score as number,
+                })),
         ),
     );
     let overallAverage = $derived(
         gradedItems.length
-            ? gradedItems.reduce((sum, entry) => sum + entry.score, 0) / gradedItems.length
+            ? gradedItems.reduce((sum, entry) => sum + entry.score, 0) /
+                  gradedItems.length
             : null,
     );
     let courseAverages = $derived(
         classrooms.map((classroom) => {
             const scores = classroom.classwork
                 .map((item) => item.score)
-                .filter((score): score is number => typeof score === "number" && Number.isFinite(score));
+                .filter(
+                    (score): score is number =>
+                        typeof score === "number" && Number.isFinite(score),
+                );
             return {
                 classroom,
                 average: scores.length
-                    ? scores.reduce((sum, score) => sum + score, 0) / scores.length
+                    ? scores.reduce((sum, score) => sum + score, 0) /
+                      scores.length
                     : null,
                 gradedCount: scores.length,
             };
@@ -72,7 +85,13 @@
             : [],
     );
 
-    const colors = ["var(--color-palette-39796c)", "var(--color-palette-547e9a)", "var(--color-palette-a27837)", "var(--color-palette-92739c)", "var(--color-palette-638d79)"];
+    const colors = [
+        "var(--color-palette-39796c)",
+        "var(--color-palette-547e9a)",
+        "var(--color-palette-a27837)",
+        "var(--color-palette-92739c)",
+        "var(--color-palette-638d79)",
+    ];
 
     type BackendCourse = {
         id: string;
@@ -119,17 +138,18 @@
         );
         const loaded = await Promise.all(
             courses.map(async (course, index) => {
-                const [{ lessons }, { people }, { announcements }] = await Promise.all([
-                    apiRequest<{ lessons: BackendLesson[] }>(
-                        `/courses/${course.id}/lessons`,
-                    ),
-                    apiRequest<{ people: BackendPerson[] }>(
-                        `/courses/${course.id}/people`,
-                    ),
-                    apiRequest<{ announcements: BackendAnnouncement[] }>(
-                        `/courses/${course.id}/announcements`,
-                    ),
-                ]);
+                const [{ lessons }, { people }, { announcements }] =
+                    await Promise.all([
+                        apiRequest<{ lessons: BackendLesson[] }>(
+                            `/courses/${course.id}/lessons`,
+                        ),
+                        apiRequest<{ people: BackendPerson[] }>(
+                            `/courses/${course.id}/people`,
+                        ),
+                        apiRequest<{ announcements: BackendAnnouncement[] }>(
+                            `/courses/${course.id}/announcements`,
+                        ),
+                    ]);
                 const classwork = await Promise.all(
                     lessons.map(async (lesson) => {
                         let score: number | null = null;
@@ -391,33 +411,36 @@
 </svelte:head>
 
 {#if sessionState === "loading"}
-    <main class="grid min-h-screen place-items-center bg-[var(--color-canvas)]">
-        <p class="text-[13px] font-medium text-[var(--color-palette-718078)]">
+    <main class="grid min-h-screen place-items-center bg-canvas">
+        <p class="text-[13px] font-medium text-(--color-palette-718078)">
             Connecting to your classroom…
         </p>
     </main>
 {:else if sessionState === "signedOut"}
     <LoginForm onLogin={signIn} />
 {:else if sessionState === "error"}
-    <main class="grid min-h-screen place-items-center bg-[var(--color-canvas)] px-4">
+    <main class="grid min-h-screen place-items-center bg-canvas px-4">
         <section
-            class="w-full max-w-[440px] rounded-[16px] border border-[var(--color-palette-e1e7e2)] bg-white p-7 text-center shadow-sm"
+            class="w-full max-w-110 rounded-2xl border border-(--color-palette-e1e7e2) bg-white p-7 text-center shadow-sm"
         >
-            <h1 class="display-font text-[21px] font-bold text-[var(--color-ink-strong)]">
+            <h1 class="display-font text-[21px] font-bold text-ink-strong">
                 Could not load classroom data
             </h1>
-            <p class="mt-2 text-[12px] leading-5 text-[var(--color-palette-718078)]" role="alert">
+            <p
+                class="mt-2 text-[12px] leading-5 text-(--color-palette-718078)"
+                role="alert"
+            >
                 {apiError}
             </p>
             <div class="mt-5 flex justify-center gap-2">
                 <button
-                    class="rounded-full bg-[var(--color-brand)] px-5 py-2.5 text-[11px] font-bold text-white"
+                    class="rounded-full bg-brand px-5 py-2.5 text-[11px] font-bold text-white"
                     onclick={reloadClassrooms}
                 >
                     Try again
                 </button>
                 <button
-                    class="rounded-full border border-[var(--color-palette-dfe5e0)] px-5 py-2.5 text-[11px] font-semibold text-[var(--color-palette-56645d)]"
+                    class="rounded-full border border-(--color-palette-dfe5e0) px-5 py-2.5 text-[11px] font-semibold text-(--color-palette-56645d)"
                     onclick={signOut}
                 >
                     Sign out
@@ -426,7 +449,7 @@
         </section>
     </main>
 {:else}
-    <div class="min-h-screen bg-[var(--color-canvas)] lg:flex">
+    <div class="min-h-screen bg-canvas lg:flex">
         <ClassroomSidebar
             {classrooms}
             {activeClassroomId}
@@ -437,7 +460,7 @@
 
         <main class="min-w-0 flex-1">
             <div
-                class="mx-auto max-w-[1420px] px-4 pb-10 pt-5 sm:px-7 sm:pt-7 xl:px-10"
+                class="mx-auto max-w-355 px-4 pb-10 pt-5 sm:px-7 sm:pt-7 xl:px-10"
             >
                 <header
                     class="mb-7 flex min-h-10 items-center justify-between gap-4 border-b border-line pb-4"
@@ -469,7 +492,7 @@
                                 .join("")}
                         </span>
                         <button
-                            class="ml-1 rounded-full px-3 py-1.5 text-[10px] font-semibold text-[var(--color-palette-56645d)] hover:bg-[var(--color-palette-edf1ee)]"
+                            class="ml-1 rounded-full px-3 py-1.5 text-[10px] font-semibold text-(--color-palette-56645d) hover:bg-(--color-palette-edf1ee)"
                             onclick={signOut}
                         >
                             Sign out
@@ -479,7 +502,7 @@
 
                 {#if apiError}
                     <div
-                        class="mb-5 flex items-center justify-between gap-3 rounded-[10px] border border-[var(--color-palette-f0c5ba)] bg-[var(--color-palette-fff1ed)] px-4 py-3 text-[12px] text-[var(--color-palette-a94834)]"
+                        class="mb-5 flex items-center justify-between gap-3 rounded-[10px] border border-(--color-palette-f0c5ba) bg-(--color-palette-fff1ed) px-4 py-3 text-[12px] text-(--color-palette-a94834)"
                         role="alert"
                     >
                         <span>{apiError}</span>
@@ -533,10 +556,12 @@
                             </div>
                             {#if account?.role === "student"}
                                 <form
-                                    class="mb-4 flex flex-wrap items-end gap-2 rounded-[12px] border border-line bg-surface p-4"
+                                    class="mb-4 flex flex-wrap items-end gap-2 rounded-xl border border-line bg-surface p-4"
                                     onsubmit={joinClass}
                                 >
-                                    <label class="min-w-[180px] flex-1 text-[11px] font-semibold text-ink">
+                                    <label
+                                        class="min-w-45 flex-1 text-[11px] font-semibold text-ink"
+                                    >
                                         Join a class with a code
                                         <input
                                             bind:value={joinCode}
@@ -555,7 +580,12 @@
                                         {joinBusy ? "Joining…" : "Join class"}
                                     </button>
                                     {#if joinSuccess}
-                                        <p class="basis-full text-[11px] text-[var(--color-palette-39796c)]" role="status">{joinSuccess}</p>
+                                        <p
+                                            class="basis-full text-[11px] text-(--color-palette-39796c)"
+                                            role="status"
+                                        >
+                                            {joinSuccess}
+                                        </p>
                                     {/if}
                                 </form>
                             {/if}
@@ -574,14 +604,16 @@
                             </div>
                             {#if classrooms.length === 0}
                                 <div
-                                    class="rounded-[12px] border border-dashed border-line bg-surface px-6 py-14 text-center"
+                                    class="rounded-xl border border-dashed border-line bg-surface px-6 py-14 text-center"
                                 >
                                     <p
                                         class="text-[13px] font-semibold text-ink"
                                     >
                                         No classes yet
                                     </p>
-                                    <p class="mt-1 text-[11px] text-[var(--color-palette-86918b)]">
+                                    <p
+                                        class="mt-1 text-[11px] text-(--color-palette-86918b)"
+                                    >
                                         {account?.role === "student"
                                             ? "Enter a class code above to join your first class."
                                             : "Create a class from the sidebar to get started."}
@@ -591,110 +623,148 @@
                         </section>
 
                         <aside class="space-y-4">
-                    <section
-                        class="rounded-[12px] border border-[var(--color-line)] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
-                        aria-labelledby="home-average-heading"
-                    >
-                        <div class="flex items-start justify-between gap-3 border-b border-[var(--color-line-soft)] pb-3">
-                            <div>
-                                <h2 id="home-average-heading" class="text-[13px] font-semibold text-[var(--color-ink)]">Course average</h2>
-                                <p class="mt-1 text-[10px] text-[var(--color-ink-muted)]">Across graded work</p>
-                            </div>
-                            <div class="display-font text-[24px] font-bold leading-none text-[var(--color-brand)]">
-                                {overallAverage === null ? "—" : `${overallAverage.toFixed(1)}%`}
-                            </div>
-                        </div>
-                        {#if courseAverages.some((entry) => entry.gradedCount > 0)}
-                            <div class="mt-1 divide-y divide-[var(--color-line-soft)]">
-                                {#each courseAverages.filter((entry) => entry.gradedCount > 0) as entry (entry.classroom.id)}
-                                    <button
-                                        class="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-[var(--color-palette-fafbfa)]"
-                                        onclick={() => selectClassroom(entry.classroom.id)}
-                                    >
-                                        <span class="min-w-0">
-                                            <span class="block truncate text-[11px] font-semibold text-[var(--color-palette-4a5750)]">{entry.classroom.name}</span>
-                                            <span class="mt-0.5 block text-[10px] text-[var(--color-palette-89938d)]">{entry.gradedCount} graded {entry.gradedCount === 1 ? "item" : "items"}</span>
-                                        </span>
-                                        <span class="shrink-0 text-[12px] font-bold text-[var(--color-brand)]">{entry.average?.toFixed(1)}%</span>
-                                    </button>
-                                {/each}
-                            </div>
-                        {:else}
-                            <p class="py-3 text-[11px] leading-5 text-[var(--color-ink-muted)]">Grades will appear here once your work is graded.</p>
-                        {/if}
-                    </section>
-                    <section
-                            class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
-                            aria-labelledby="home-upcoming-heading"
-                        >
-                            <div
-                                class="flex items-center justify-between gap-2 border-b border-line-soft pb-3"
+                            <section
+                                class="rounded-xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+                                aria-labelledby="home-average-heading"
                             >
-                                <h2
-                                    id="home-upcoming-heading"
-                                    class="text-[13px] font-semibold text-ink"
+                                <div
+                                    class="flex items-start justify-between gap-3 border-b border-line-soft pb-3"
                                 >
-                                    Upcoming
-                                </h2>
-                                <span class="text-[10px] text-ink-muted">
-                                    Next 7 days
-                                </span>
-                            </div>
-                            {#if allUpcoming.length}
-                                <div class="divide-y divide-line-soft">
-                                    {#each allUpcoming.slice(0, 6) as row (`${row.classroom.id}-${row.item.id}`)}
-                                        <button
-                                            class="flex w-full items-start gap-3 py-3 text-left transition hover:bg-[var(--color-palette-fafbfa)]"
-                                            onclick={() =>
-                                                selectClassroom(
-                                                    row.classroom.id,
-                                                )}
+                                    <div>
+                                        <h2
+                                            id="home-average-heading"
+                                            class="text-[13px] font-semibold text-ink"
                                         >
-                                            <span
-                                                class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
-                                                style={`background:${row.classroom.color}`}
-                                            ></span>
-                                            <span class="min-w-0 flex-1">
-                                                <span
-                                                    class="block truncate text-[11px] font-semibold text-[var(--color-palette-4a5750)]"
-                                                >
-                                                    {row.item.title}
-                                                </span>
-                                                <span
-                                                    class="mt-1 block truncate text-[10px] text-[var(--color-palette-89938d)]"
-                                                >
-                                                    {row.classroom.name}
-                                                </span>
-                                            </span>
-                                            <span
-                                                class="shrink-0 text-[10px] font-medium text-[var(--color-palette-6c7972)]"
-                                            >
-                                                {row.item.dueDate
-                                                    ? new Intl.DateTimeFormat(
-                                                          "en",
-                                                          {
-                                                              month: "short",
-                                                              day: "numeric",
-                                                          },
-                                                      ).format(
-                                                          new Date(
-                                                              `${row.item.dueDate}T12:00:00`,
-                                                          ),
-                                                      )
-                                                    : ""}
-                                            </span>
-                                        </button>
-                                    {/each}
+                                            Course average
+                                        </h2>
+                                        <p
+                                            class="mt-1 text-[10px] text-ink-muted"
+                                        >
+                                            Across graded work
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="display-font text-[24px] font-bold leading-none text-brand"
+                                    >
+                                        {overallAverage === null
+                                            ? "—"
+                                            : `${overallAverage.toFixed(1)}%`}
+                                    </div>
                                 </div>
-                            {:else}
-                                <p
-                                    class="py-5 text-[11px] leading-5 text-[var(--color-ink-muted)]"
+                                {#if courseAverages.some((entry) => entry.gradedCount > 0)}
+                                    <div class="mt-1 divide-y divide-line-soft">
+                                        {#each courseAverages.filter((entry) => entry.gradedCount > 0) as entry (entry.classroom.id)}
+                                            <button
+                                                class="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-(--color-palette-fafbfa)"
+                                                onclick={() =>
+                                                    selectClassroom(
+                                                        entry.classroom.id,
+                                                    )}
+                                            >
+                                                <span class="min-w-0">
+                                                    <span
+                                                        class="block truncate text-[11px] font-semibold text-(--color-palette-4a5750)"
+                                                    >
+                                                        {entry.classroom.name}
+                                                    </span>
+                                                    <span
+                                                        class="mt-0.5 block text-[10px] text-(--color-palette-89938d)"
+                                                    >
+                                                        {entry.gradedCount} graded
+                                                        {entry.gradedCount === 1
+                                                            ? "item"
+                                                            : "items"}
+                                                    </span>
+                                                </span>
+                                                <span
+                                                    class="shrink-0 text-[12px] font-bold text-brand"
+                                                >
+                                                    {entry.average?.toFixed(1)}%
+                                                </span>
+                                            </button>
+                                        {/each}
+                                    </div>
+                                {:else}
+                                    <p
+                                        class="py-3 text-[11px] leading-5 text-(--color-ink-muted)"
+                                    >
+                                        Grades will appear here once your work
+                                        is graded.
+                                    </p>
+                                {/if}
+                            </section>
+                            <section
+                                class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+                                aria-labelledby="home-upcoming-heading"
+                            >
+                                <div
+                                    class="flex items-center justify-between gap-2 border-b border-line-soft pb-3"
                                 >
-                                    Nothing due soon. Your classes are all
-                                    caught up.
-                                </p>
-                            {/if}
-                    </section>
+                                    <h2
+                                        id="home-upcoming-heading"
+                                        class="text-[13px] font-semibold text-ink"
+                                    >
+                                        Upcoming
+                                    </h2>
+                                    <span class="text-[10px] text-ink-muted">
+                                        Next 7 days
+                                    </span>
+                                </div>
+                                {#if allUpcoming.length}
+                                    <div class="divide-y divide-line-soft">
+                                        {#each allUpcoming.slice(0, 6) as row (`${row.classroom.id}-${row.item.id}`)}
+                                            <button
+                                                class="flex w-full items-start gap-3 py-3 text-left transition hover:bg-(--color-palette-fafbfa)"
+                                                onclick={() =>
+                                                    selectClassroom(
+                                                        row.classroom.id,
+                                                    )}
+                                            >
+                                                <span
+                                                    class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                                                    style={`background:${row.classroom.color}`}
+                                                ></span>
+                                                <span class="min-w-0 flex-1">
+                                                    <span
+                                                        class="block truncate text-[11px] font-semibold text-(--color-palette-4a5750)"
+                                                    >
+                                                        {row.item.title}
+                                                    </span>
+                                                    <span
+                                                        class="mt-1 block truncate text-[10px] text-(--color-palette-89938d)"
+                                                    >
+                                                        {row.classroom.name}
+                                                    </span>
+                                                </span>
+                                                <span
+                                                    class="shrink-0 text-[10px] font-medium text-(--color-palette-6c7972)"
+                                                >
+                                                    {row.item.dueDate
+                                                        ? new Intl.DateTimeFormat(
+                                                              "en",
+                                                              {
+                                                                  month: "short",
+                                                                  day: "numeric",
+                                                              },
+                                                          ).format(
+                                                              new Date(
+                                                                  `${row.item.dueDate}T12:00:00`,
+                                                              ),
+                                                          )
+                                                        : ""}
+                                                </span>
+                                            </button>
+                                        {/each}
+                                    </div>
+                                {:else}
+                                    <p
+                                        class="py-5 text-[11px] leading-5 text-(--color-ink-muted)"
+                                    >
+                                        Nothing due soon. Your classes are all
+                                        caught up.
+                                    </p>
+                                {/if}
+                            </section>
                         </aside>
                     </div>
                 {:else if activeClassroom}
@@ -731,11 +801,17 @@
                                 </div>
                                 <div class="flex items-end gap-4">
                                     {#if activeClassroom.joinCode && account?.role !== "student"}
-                                        <div class="rounded-md bg-black/10 px-3 py-1.5">
-                                            <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-white/75">
+                                        <div
+                                            class="rounded-md bg-black/10 px-3 py-1.5"
+                                        >
+                                            <p
+                                                class="text-[9px] font-bold uppercase tracking-[0.12em] text-white/75"
+                                            >
                                                 Class code
                                             </p>
-                                            <p class="font-mono text-[14px] font-bold tracking-[0.1em] text-white">
+                                            <p
+                                                class="font-mono text-[14px] font-bold tracking-[0.1em] text-white"
+                                            >
                                                 {activeClassroom.joinCode}
                                             </p>
                                         </div>
@@ -751,12 +827,12 @@
                     </section>
 
                     <nav
-                        class="thin-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-[var(--color-line)]"
+                        class="thin-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-(--color-line)"
                         aria-label="Classroom sections"
                     >
                         {#each [{ id: "stream", label: "Stream" }, { id: "classwork", label: "Classwork" }, { id: "people", label: "People" }] as tab (tab.id)}
                             <button
-                                class={`relative shrink-0 px-4 py-3 text-[12px] font-semibold transition-colors ${activeTab === tab.id ? "text-[var(--color-brand)]" : "text-[var(--color-palette-77837c)] hover:text-[var(--color-palette-45534b)]"}`}
+                                class={`relative shrink-0 px-4 py-3 text-[12px] font-semibold transition-colors ${activeTab === tab.id ? "text-(--color-brand)" : "text-(--color-palette-77837c) hover:text-(--color-palette-45534b)"}`}
                                 aria-current={activeTab === tab.id
                                     ? "page"
                                     : undefined}
@@ -764,7 +840,7 @@
                             >
                                 {tab.label}
                                 {#if activeTab === tab.id}<span
-                                        class="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-[var(--color-palette-347b69)]"
+                                        class="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-(--color-palette-347b69)"
                                     ></span>{/if}
                             </button>
                         {/each}
@@ -796,16 +872,20 @@
                     <div
                         class="rounded-[12px] border border-dashed border-line bg-surface px-6 py-14 text-center"
                     >
-                        <p class="text-[13px] font-semibold text-[var(--color-palette-4c5a52)]">
+                        <p
+                            class="text-[13px] font-semibold text-(--color-palette-4c5a52)"
+                        >
                             Class not found
                         </p>
-                        <p class="mt-1 text-[11px] text-[var(--color-palette-86918b)]">
+                        <p
+                            class="mt-1 text-[11px] text-(--color-palette-86918b)"
+                        >
                             This class link may be incorrect or the class may
                             have been removed.
                         </p>
                         <a
                             href="/class/"
-                            class="mt-4 inline-flex rounded-full bg-brand-soft px-4 py-2 text-[11px] font-semibold text-brand-ink no-underline hover:bg-[var(--color-palette-d9efdf)]"
+                            class="mt-4 inline-flex rounded-full bg-brand-soft px-4 py-2 text-[11px] font-semibold text-brand-ink no-underline hover:bg-(--color-palette-d9efdf)"
                         >
                             Back to home
                         </a>
@@ -813,7 +893,7 @@
                 {/if}
 
                 <footer
-                    class="mt-9 border-t border-[var(--color-palette-e1e5e3)] pt-4 text-[10px] font-medium text-[var(--color-palette-9aa39e)] flex justify-between"
+                    class="mt-9 border-t border-(--color-palette-e1e5e3) pt-4 text-[10px] font-medium text-(--color-palette-9aa39e) flex justify-between"
                 >
                     NEOLEARN classroom workspace
                 </footer>

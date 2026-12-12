@@ -18,10 +18,10 @@
 
 <a
     href={`/class/${encodeURIComponent(classroom.id)}`}
-    class="group block overflow-hidden rounded-[12px] border border-line bg-surface text-left text-inherit no-underline shadow-[0_1px_2px_rgba(27,39,33,0.06)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_18px_rgba(27,39,33,0.11)]"
+    class="group block overflow-hidden rounded-xl border border-line bg-surface text-left text-inherit no-underline shadow-[0_1px_2px_rgba(27,39,33,0.06)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_18px_rgba(27,39,33,0.11)]"
 >
     <div
-        class="relative h-[120px] overflow-hidden px-5 py-4 text-white"
+        class="relative h-30 overflow-hidden px-5 py-4 text-white"
         style={`background-color:${classroom.color}`}
     >
         <div
@@ -39,15 +39,13 @@
             </div>
         </div>
         <span
-            class="absolute -bottom-4 right-5 grid h-[68px] w-[68px] place-items-center rounded-full border-[5px] border-white/15 bg-white/10 text-[22px] font-bold text-white/75"
+            class="absolute -bottom-4 right-5 grid h-17 w-17 place-items-center rounded-full border-[5px] border-white/15 bg-white/10 text-[22px] font-bold text-white/75"
         >
             {classroom.subject.slice(0, 1)}
         </span>
     </div>
-    <div class="min-h-[108px] px-5 py-4">
-        <p
-            class="line-clamp-2 min-h-[34px] text-[11px] leading-5 text-ink-muted"
-        >
+    <div class="min-h-27 px-5 py-4">
+        <p class="line-clamp-2 min-h-8.5 text-[11px] leading-5 text-ink-muted">
             {classroom.posts[0]?.body ??
                 "Your class stream is ready for updates."}
         </p>
