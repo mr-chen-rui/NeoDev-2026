@@ -98,6 +98,12 @@
         email: string;
         role: "student" | "teacher";
     };
+    type BackendAnnouncement = {
+        id: string;
+        author_id: string;
+        body: string;
+        created_at: string;
+    };
 
     function dateOnly(value: string | null) {
         return value ? value.slice(0, 10) : null;
@@ -109,12 +115,15 @@
         );
         const loaded = await Promise.all(
             courses.map(async (course, index) => {
-                const [{ lessons }, { people }] = await Promise.all([
+                const [{ lessons }, { people }, { announcements }] = await Promise.all([
                     apiRequest<{ lessons: BackendLesson[] }>(
                         `/courses/${course.id}/lessons`,
                     ),
                     apiRequest<{ people: BackendPerson[] }>(
                         `/courses/${course.id}/people`,
+                    ),
+                    apiRequest<{ announcements: BackendAnnouncement[] }>(
+                        `/courses/${course.id}/announcements`,
                     ),
                 ]);
                 const classwork = await Promise.all(
@@ -174,7 +183,12 @@
                                 ? color
                                 : colors[personIndex % colors.length],
                     })),
-                    posts: [],
+                    posts: announcements.map((announcement) => ({
+                        id: announcement.id,
+                        authorId: announcement.author_id,
+                        body: announcement.body,
+                        createdAt: announcement.created_at,
+                    })),
                     classwork,
                 } satisfies Classroom;
             }),
@@ -275,19 +289,34 @@
         }
     }
 
-    function postToClassroom(body: string) {
+    async function postToClassroom(body: string) {
         if (!activeClassroom) return;
-        const post = {
-            id: globalThis.crypto?.randomUUID?.() ?? `post-${Date.now()}`,
-            authorId: activeClassroom.teacherId,
-            body,
-            createdAt: new Date().toISOString(),
-        };
-        classrooms = classrooms.map((classroom) =>
-            classroom.id === activeClassroom.id
-                ? { ...classroom, posts: [post, ...classroom.posts] }
-                : classroom,
-        );
+        apiError = "";
+        try {
+            const { announcement } = await apiRequest<{
+                announcement: BackendAnnouncement;
+            }>(`/courses/${activeClassroom.id}/announcements`, {
+                method: "POST",
+                body: JSON.stringify({ body }),
+            });
+            const post = {
+                id: announcement.id,
+                authorId: announcement.author_id,
+                body: announcement.body,
+                createdAt: announcement.created_at,
+            };
+            classrooms = classrooms.map((classroom) =>
+                classroom.id === activeClassroom.id
+                    ? { ...classroom, posts: [post, ...classroom.posts] }
+                    : classroom,
+            );
+        } catch (error) {
+            apiError =
+                error instanceof Error
+                    ? error.message
+                    : "Could not post announcement.";
+            throw error;
+        }
     }
 
     async function publishClasswork(item: Omit<ClassworkItem, "id">) {

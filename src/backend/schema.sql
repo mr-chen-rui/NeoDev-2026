@@ -63,6 +63,14 @@ CREATE TABLE IF NOT EXISTS lessons (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS announcements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  course_id UUID NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  author_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  body TEXT NOT NULL CHECK (length(trim(body)) > 0),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 ALTER TABLE lessons ADD COLUMN IF NOT EXISTS topic TEXT;
 ALTER TABLE lessons ADD COLUMN IF NOT EXISTS google_doc_url TEXT;
 
@@ -90,5 +98,6 @@ CREATE TABLE IF NOT EXISTS attendance (
 
 CREATE INDEX IF NOT EXISTS enrollments_course_idx ON enrollments (course_id);
 CREATE INDEX IF NOT EXISTS lessons_course_idx ON lessons (course_id);
+CREATE INDEX IF NOT EXISTS announcements_course_time_idx ON announcements (course_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS submissions_lesson_idx ON submissions (lesson_id);
 CREATE INDEX IF NOT EXISTS attendance_course_time_idx ON attendance (course_id, recorded_at);

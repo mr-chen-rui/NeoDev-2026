@@ -2,8 +2,7 @@
 
 NEOLEARN combines a SvelteKit classroom frontend with an Express REST API backed
 by PostgreSQL. The frontend uses the API for authentication, courses, classwork,
-class rosters, submissions/grades, and attendance. Class stream posts remain
-local demo data.
+class rosters, announcements, submissions/grades, and attendance.
 
 ## Requirements and setup
 
@@ -65,6 +64,7 @@ and login require authentication. `/health` checks the database connection.
 | GET | `/api/courses/:courseId/people` | Course members |
 | PATCH | `/api/enrollments/:enrollmentId` | Course teacher/admin |
 | GET, POST | `/api/courses/:courseId/lessons` | GET course members; POST course teacher/admin |
+| GET, POST | `/api/courses/:courseId/announcements` | Course members |
 | POST | `/api/lessons/:lessonId/submissions` | Enrolled student; assignment or quiz |
 | GET | `/api/lessons/:lessonId/submissions` | Course teacher/admin or submitting student |
 | PATCH | `/api/submissions/:submissionId/grade` | Course teacher/admin |
@@ -79,17 +79,18 @@ Grades are numeric percentages from 0 to 100. Attendance statuses are
 `present`, `absent`, `late`, and `excused`.
 
 All SQL values are parameterized. The schema is in `src/backend/schema.sql`; the migration
-command is safe to run again and adds classwork topic and Google Docs columns to existing databases.
+command is safe to run again and adds announcements, classwork topic, and Google Docs columns to existing databases.
 
 The frontend signs in against the API, stores the short-lived bearer token in
-browser local storage, and fetches courses, classwork, grades, and class rosters
-through a same-origin SvelteKit proxy at `/api`. Teacher/admin accounts can create
+browser local storage, and fetches courses, classwork, announcements, grades, and class rosters
+through a same-origin SvelteKit proxy at `/api`. Course members can create
+announcements, which are saved in PostgreSQL and shown in the class stream.
+Teacher/admin accounts can create
 courses and assignments from the UI, including assignments linked to a Google Docs
 template. Students can open the template's Google Docs `/copy` flow to create a
 separate copy in their own Drive; the source document must be shared with the
 students (for example, with link access enabled by the teacher). Students see
-their enrolled courses and their own submission/grade status. Class stream posts
-remain in-memory demo content and are not persisted to PostgreSQL.
+their enrolled courses and their own submission/grade status.
 
 ## Example student client
 

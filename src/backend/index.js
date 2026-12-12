@@ -361,6 +361,38 @@ app.get("/api/courses/:courseId/people", asyncRoute(async (req, res) => {
   res.json({ people: result.rows });
 }));
 
+app.get("/api/courses/:courseId/announcements", asyncRoute(async (req, res) => {
+  const courseId = uuidParam(req.params.courseId, "courseId");
+  if (!(await getCourse(courseId))) return res.status(404).json({ error: "Course not found" });
+  if (!(await canReadCourse(courseId, req.auth))) {
+    return res.status(403).json({ error: "Course access required" });
+  }
+  const result = await pool.query(
+    `SELECT id, author_id, body, created_at
+     FROM announcements
+     WHERE course_id = $1
+     ORDER BY created_at DESC, id DESC`,
+    [courseId],
+  );
+  res.json({ announcements: result.rows });
+}));
+
+app.post("/api/courses/:courseId/announcements", asyncRoute(async (req, res) => {
+  const courseId = uuidParam(req.params.courseId, "courseId");
+  if (!(await getCourse(courseId))) return res.status(404).json({ error: "Course not found" });
+  if (!(await canReadCourse(courseId, req.auth))) {
+    return res.status(403).json({ error: "Course access required" });
+  }
+  const body = requiredString(req.body?.body, "body", 10000);
+  const result = await pool.query(
+    `INSERT INTO announcements (course_id, author_id, body)
+     VALUES ($1, $2, $3)
+     RETURNING id, author_id, body, created_at`,
+    [courseId, req.auth.sub, body],
+  );
+  res.status(201).json({ announcement: result.rows[0] });
+}));
+
 app.patch("/api/enrollments/:enrollmentId", asyncRoute(async (req, res) => {
   const enrollmentId = uuidParam(req.params.enrollmentId, "enrollmentId");
   const status = enumValue(req.body?.status, ["enrolled", "completed", "dropped"], "status");

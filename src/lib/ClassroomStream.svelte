@@ -9,7 +9,7 @@
     type Props = {
         classroom: Classroom;
         upcoming: ClassworkItem[];
-        onPost: (body: string) => void;
+        onPost: (body: string) => void | Promise<void>;
         onViewClasswork: () => void;
     };
 
@@ -25,11 +25,15 @@
         }).format(new Date(value));
     }
 
-    function submit(event: SubmitEvent) {
+    async function submit(event: SubmitEvent) {
         event.preventDefault();
         if (!draft.trim()) return;
-        onPost(draft.trim());
-        draft = "";
+        try {
+            await onPost(draft.trim());
+            draft = "";
+        } catch {
+            // The workspace surfaces the API error; retain the draft for retry.
+        }
     }
 
     let posts = $derived(
