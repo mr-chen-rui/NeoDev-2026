@@ -9,8 +9,8 @@
 		<hr>
 		<p class="">We made D2L and Google Classroom but <b>BETTER</b></p>
 		<div class="flex gap-8 mt-8 align-middle">
-			<a class="p-3" href="/signup">sign up!</a>
-			<a class="p-3" href="/login">log in →</a>
+			<a href="/signup">sign up!</a>
+			<a href="/login">log in →</a>
 		</div>
 	</main>
 	<div class="footer">
@@ -46,7 +46,7 @@ b{
 a{
 	color: #26342d;
 	width: fit-content;
-	transition: color 0.5s underline 0.5s;
+	transition: color 200ms, text-decoration-color 200ms;
 	text-decoration: underline rgba(0,0,0,0);
 }
 a:hover{
