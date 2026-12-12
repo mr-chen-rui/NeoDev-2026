@@ -1,5 +1,6 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "node:crypto";
 import express from "express";
 import helmet from "helmet";
 import { pool } from "./db.js";
@@ -125,6 +126,31 @@ async function getCourse(courseId) {
   return result.rows[0];
 }
 
+async function ensureCourseJoinCodes() {
+  const missingCodes = await pool.query("SELECT id FROM courses WHERE join_code IS NULL");
+  for (const { id } of missingCodes.rows) {
+    let assigned = false;
+    for (let attempt = 0; attempt < 5 && !assigned; attempt += 1) {
+      try {
+        const result = await pool.query(
+          "UPDATE courses SET join_code = $2 WHERE id = $1 AND join_code IS NULL RETURNING id",
+          [id, randomBytes(5).toString("hex").toUpperCase()],
+        );
+        assigned = result.rowCount > 0;
+        if (!assigned) {
+          const current = await pool.query("SELECT join_code FROM courses WHERE id = $1", [id]);
+          assigned = Boolean(current.rows[0]?.join_code);
+        }
+      } catch (error) {
+        if (error.code !== "23505") throw error;
+      }
+    }
+    if (!assigned) {
+      throw new Error(`Could not assign a unique class code to course ${id}`);
+    }
+  }
+}
+
 async function canReadCourse(courseId, auth) {
   if (auth.role === "admin") return Boolean(await getCourse(courseId));
   if (auth.role === "teacher") {
@@ -221,6 +247,7 @@ app.post("/api/users", requireRoles("admin"), asyncRoute(async (req, res) => {
 }));
 
 app.get("/api/courses", asyncRoute(async (req, res) => {
+  await ensureCourseJoinCodes();
   let result;
   if (req.auth.role === "admin") {
     result = await pool.query("SELECT * FROM courses ORDER BY created_at DESC");
@@ -246,7 +273,7 @@ app.get("/api/courses", asyncRoute(async (req, res) => {
 
 app.post("/api/courses", requireRoles("teacher", "admin"), asyncRoute(async (req, res) => {
   const title = requiredString(req.body?.title, "title", 300);
-  const joinCode = optionalString(req.body?.joinCode, "joinCode", 100);
+  const joinCode = randomBytes(5).toString("hex").toUpperCase();
   const termId = optionalString(req.body?.termId, "termId", 200);
   const schedule = req.body?.schedule ?? null;
   if (schedule !== null && (typeof schedule !== "object" || Array.isArray(schedule))) {
@@ -275,6 +302,25 @@ app.post("/api/courses", requireRoles("teacher", "admin"), asyncRoute(async (req
   res.status(201).json({ course: result.rows[0] });
 }));
 
+app.post("/api/courses/join", requireRoles("student"), asyncRoute(async (req, res) => {
+  const joinCode = requiredString(req.body?.joinCode, "joinCode", 100).toUpperCase();
+  const course = await pool.query(
+    "SELECT id FROM courses WHERE upper(join_code) = $1",
+    [joinCode],
+  );
+  if (!course.rows[0]) return res.status(404).json({ error: "Invalid class code" });
+
+  const result = await pool.query(
+    `INSERT INTO enrollments (student_id, course_id)
+     VALUES ($1, $2)
+     ON CONFLICT (student_id, course_id)
+     DO UPDATE SET status = 'enrolled'
+     RETURNING *`,
+    [req.auth.sub, course.rows[0].id],
+  );
+  res.status(201).json({ enrollment: result.rows[0] });
+}));
+
 app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
   const courseId = uuidParam(req.params.courseId, "courseId");
   const course = await getCourse(courseId);
@@ -293,7 +339,8 @@ app.post("/api/courses/:courseId/enroll", requireRoles("student"), asyncRoute(as
   const courseId = uuidParam(req.params.courseId, "courseId");
   const course = await getCourse(courseId);
   if (!course) return res.status(404).json({ error: "Course not found" });
-  if (course.join_code && req.body?.joinCode !== course.join_code) {
+  const joinCode = requiredString(req.body?.joinCode, "joinCode", 100).toUpperCase();
+  if (joinCode !== course.join_code) {
     return res.status(403).json({ error: "A valid joinCode is required for this course" });
   }
   const result = await pool.query(

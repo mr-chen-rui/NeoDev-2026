@@ -34,13 +34,31 @@ CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique ON users (lower(email));
 CREATE TABLE IF NOT EXISTS courses (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title TEXT NOT NULL CHECK (length(trim(title)) > 0),
-  join_code TEXT UNIQUE,
+  join_code TEXT NOT NULL UNIQUE,
   teacher_id UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
   schedule JSONB,
   term_id TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK (schedule IS NOT NULL OR term_id IS NOT NULL)
 );
+
+DO $$
+DECLARE
+  course_row RECORD;
+  generated_code TEXT;
+BEGIN
+  FOR course_row IN SELECT id FROM courses WHERE join_code IS NULL LOOP
+    LOOP
+      generated_code := upper(encode(gen_random_bytes(5), 'hex'));
+      EXIT WHEN NOT EXISTS (
+        SELECT 1 FROM courses WHERE upper(join_code) = generated_code
+      );
+    END LOOP;
+    UPDATE courses SET join_code = generated_code WHERE id = course_row.id;
+  END LOOP;
+END $$;
+
+ALTER TABLE courses ALTER COLUMN join_code SET NOT NULL;
 
 CREATE TABLE IF NOT EXISTS enrollments (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

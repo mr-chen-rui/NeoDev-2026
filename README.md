@@ -37,6 +37,11 @@ Admins can then create teacher accounts through `POST /api/users`. Passwords mus
 be at least 12 characters and no more than 72 UTF-8 bytes. Password hashes are
 never returned by the API.
 
+Every class automatically gets a unique class code when created. Teachers can
+find and share it in the class People section, and students can enter it from
+their Classes home screen to enroll. Teachers and students can complete these
+tasks in the app without manually calling API endpoints.
+
 ## Authentication
 
 Register at `POST /api/auth/register` or log in at `POST /api/auth/login`. Both
@@ -60,6 +65,7 @@ and login require authentication. `/health` checks the database connection.
 | GET, POST | `/api/courses` | GET returns visible courses; POST teacher/admin |
 | GET | `/api/courses/:courseId` | Course teacher, enrolled student, or admin |
 | POST | `/api/courses/:courseId/enroll` | Student; join code required when configured |
+| POST | `/api/courses/join` | Student; enroll using a class code |
 | GET, POST | `/api/courses/:courseId/enrollments` | Course teacher/admin |
 | GET | `/api/courses/:courseId/people` | Course members |
 | PATCH | `/api/enrollments/:enrollmentId` | Course teacher/admin |

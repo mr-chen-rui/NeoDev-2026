@@ -33,6 +33,7 @@ export type Classroom = {
 	room: string;
 	color: string;
 	teacherId: string;
+	joinCode?: string | null;
 	people: ClassroomPerson[];
 	posts: ClassroomPost[];	
 	classwork: ClassworkItem[];

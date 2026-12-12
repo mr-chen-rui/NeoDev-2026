@@ -14,3 +14,12 @@
 		</div>
 	</main>
 </div>
+
+<style scoped>
+h1{
+	 background: -webkit-linear-gradient(top left, #407260, #26342d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
+</style>

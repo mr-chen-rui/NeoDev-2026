@@ -15,7 +15,6 @@
     let creating = $state(false);
     let name = $state("");
     let color = $state<string>(CLASS_COLOR_OPTIONS[0].value);
-
     function submit(event: SubmitEvent) {
         event.preventDefault();
         if (!name.trim()) return;

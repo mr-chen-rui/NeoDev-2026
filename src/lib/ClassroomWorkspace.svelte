@@ -28,6 +28,9 @@
     let account = $state<ApiUser | null>(null);
     let sessionState = $state<SessionState>("loading");
     let apiError = $state("");
+    let joinCode = $state("");
+    let joinBusy = $state(false);
+    let joinSuccess = $state("");
     let activeClassroomId = $derived(classroomId ?? "");
     let isHome = $derived(classroomId === null);
     let activeTab = $state<ViewTab>("stream");
@@ -76,6 +79,7 @@
         title: string;
         teacher_id: string;
         term_id: string | null;
+        join_code?: string | null;
         schedule: {
             subject?: string;
             section?: string;
@@ -176,6 +180,7 @@
                     room: course.schedule?.room ?? "Room not set",
                     color,
                     teacherId: course.teacher_id,
+                    joinCode: course.join_code ?? null,
                     people: people.map((person, personIndex) => ({
                         ...person,
                         color:
@@ -286,6 +291,29 @@
                 error instanceof Error
                     ? error.message
                     : "Could not create class.";
+        }
+    }
+
+    async function joinClass(event: SubmitEvent) {
+        event.preventDefault();
+        apiError = "";
+        joinSuccess = "";
+        joinBusy = true;
+        try {
+            await apiRequest("/courses/join", {
+                method: "POST",
+                body: JSON.stringify({ joinCode: joinCode.trim() }),
+            });
+            joinCode = "";
+            await loadClassrooms();
+            joinSuccess = "You joined the class.";
+        } catch (error) {
+            apiError =
+                error instanceof Error
+                    ? error.message
+                    : "Could not join this class.";
+        } finally {
+            joinBusy = false;
         }
     }
 
@@ -503,6 +531,34 @@
                                     Enrolled classes
                                 </h2>
                             </div>
+                            {#if account?.role === "student"}
+                                <form
+                                    class="mb-4 flex flex-wrap items-end gap-2 rounded-[12px] border border-line bg-surface p-4"
+                                    onsubmit={joinClass}
+                                >
+                                    <label class="min-w-[180px] flex-1 text-[11px] font-semibold text-ink">
+                                        Join a class with a code
+                                        <input
+                                            bind:value={joinCode}
+                                            maxlength="100"
+                                            required
+                                            autocomplete="off"
+                                            placeholder="Enter class code"
+                                            class="mt-1.5 block w-full rounded-md border border-line bg-white px-3 py-2.5 font-mono text-[13px] uppercase outline-none focus:border-brand"
+                                        />
+                                    </label>
+                                    <button
+                                        type="submit"
+                                        disabled={joinBusy}
+                                        class="rounded-full bg-brand px-5 py-2.5 text-[11px] font-bold text-white hover:bg-brand-hover disabled:opacity-60"
+                                    >
+                                        {joinBusy ? "Joining…" : "Join class"}
+                                    </button>
+                                    {#if joinSuccess}
+                                        <p class="basis-full text-[11px] text-[var(--color-palette-39796c)]" role="status">{joinSuccess}</p>
+                                    {/if}
+                                </form>
+                            {/if}
                             <div
                                 class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3"
                             >
@@ -526,8 +582,9 @@
                                         No classes yet
                                     </p>
                                     <p class="mt-1 text-[11px] text-[var(--color-palette-86918b)]">
-                                        Create a class from the sidebar to get
-                                        started.
+                                        {account?.role === "student"
+                                            ? "Enter a class code above to join your first class."
+                                            : "Create a class from the sidebar to get started."}
                                     </p>
                                 </div>
                             {/if}
@@ -672,10 +729,22 @@
                                 >
                                     {activeClassroom.room}
                                 </div>
-                                <div
-                                    class="hidden text-right text-[11px] font-medium text-white/85 sm:block"
-                                >
-                                    {activeClassroom.people.length} people
+                                <div class="flex items-end gap-4">
+                                    {#if activeClassroom.joinCode && account?.role !== "student"}
+                                        <div class="rounded-md bg-black/10 px-3 py-1.5">
+                                            <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-white/75">
+                                                Class code
+                                            </p>
+                                            <p class="font-mono text-[14px] font-bold tracking-[0.1em] text-white">
+                                                {activeClassroom.joinCode}
+                                            </p>
+                                        </div>
+                                    {/if}
+                                    <div
+                                        class="hidden text-right text-[11px] font-medium text-white/85 sm:block"
+                                    >
+                                        {activeClassroom.people.length} people
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -716,7 +785,12 @@
                             onCreate={publishClasswork}
                         />
                     {:else}
-                        <PeopleRoster people={activeClassroom.people} />
+                        <PeopleRoster
+                            people={activeClassroom.people}
+                            joinCode={account?.role === "student"
+                                ? null
+                                : activeClassroom.joinCode}
+                        />
                     {/if}
                 {:else}
                     <div

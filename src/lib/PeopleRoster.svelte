@@ -3,9 +3,10 @@
 
     type Props = {
         people: ClassroomPerson[];
+        joinCode?: string | null;
     };
 
-    let { people }: Props = $props();
+    let { people, joinCode = null }: Props = $props();
     let teachers = $derived(
         people.filter((person) => person.role === "teacher"),
     );
@@ -37,6 +38,19 @@
             {students.length} students
         </span>
     </div>
+    {#if joinCode}
+        <section class="mb-6 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-surface)] p-4" aria-label="Class enrollment code">
+            <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-palette-7b8981)]">
+                Class code
+            </p>
+            <p class="mt-1 font-mono text-[20px] font-bold tracking-[0.12em] text-[var(--color-ink)]">
+                {joinCode}
+            </p>
+            <p class="mt-1 text-[11px] text-[var(--color-ink-muted)]">
+                Share this code with students so they can join this class.
+            </p>
+        </section>
+    {/if}
     {#if teachers.length}
         <section class="mb-5" aria-label="Teachers">
             <h3
