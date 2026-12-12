@@ -50,7 +50,7 @@
             <span
                 class="display-font text-[16px] font-extrabold tracking-[0.08em] text-[#24312d]"
             >
-                NEOLEARN
+                NeoLean
             </span>
         </a>
     </div>

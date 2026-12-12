@@ -24,7 +24,7 @@
 	<section class="w-full max-w-[420px] rounded-[16px] border border-[#e1e7e2] bg-white p-7 shadow-sm sm:p-9">
 		<div class="mb-7 flex items-center gap-3">
 			<img src="/icon.png" alt="" class="h-9 w-9 object-contain" />
-			<span class="display-font text-[15px] font-extrabold tracking-[0.04em] text-[#24312d]">NEOLEARN</span>
+			<span class="display-font text-[15px] font-extrabold tracking-[0.04em] text-[#24312d]">NeoLearn</span>
 		</div>
 		<p class="mb-1 text-[10px] font-bold uppercase tracking-[0.13em] text-[#78867e]">Welcome back</p>
 		<h1 class="display-font text-[27px] font-bold text-[#26342d]">Sign in to your classroom</h1>

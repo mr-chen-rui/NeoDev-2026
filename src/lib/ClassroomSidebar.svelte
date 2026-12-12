@@ -30,13 +30,13 @@
         <a
             href="/"
             class="flex items-center gap-3 no-underline"
-            aria-label="NEOLEARN home"
+            aria-label="NeoLearn Home"
         >
             <img src="/icon.png" alt="" class="h-9 w-9 object-contain" />
             <span
                 class="display-font text-[15px] font-extrabold tracking-[0.04em] text-[#24312d]"
             >
-                NEOLEARN
+                NeoLearn
             </span>
         </a>
     </div>

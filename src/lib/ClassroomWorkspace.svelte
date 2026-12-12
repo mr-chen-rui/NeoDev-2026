@@ -229,7 +229,7 @@
 </script>
 
 <svelte:head>
-    <title>NEOLEARN - Classrooms</title>
+    <title>NeoLearn - Classrooms</title>
     <meta
         name="description"
         content="A shared classroom space for class updates, materials, and assignments."
@@ -534,7 +534,7 @@
             <footer
                 class="mt-9 border-t border-[#e1e5e3] pt-4 text-[10px] font-medium text-[#9aa39e]"
             >
-                NEOLEARN classroom workspace
+                NeoLearn classroom workspace
             </footer>
         </div>
     </main>
