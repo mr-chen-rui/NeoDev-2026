@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
 
-@theme {
+:root {
 	--color-canvas: #f7f8f7;
 	--color-surface: #ffffff;
 	--color-surface-soft: #fbfcfb;
@@ -9,12 +9,13 @@
 	--color-line: #dfe4e1;
 	--color-line-soft: #edf0ed;
 	--color-ink: #34413b;
-	--color-ink-strong: #26342d;
-	--color-ink-muted: #87918b;
-	--color-brand: #286c5d;
-	--color-brand-hover: #205b4f;
-	--color-brand-soft: #e6f4ea;
-	--color-brand-ink: #1f513f;
+	--color-ink-strong: #263034;
+	--color-ink-muted: #6b736e;
+	--color-brand: #3d4473;
+	--color-brand-hover: #333961;
+	--color-brand-soft: #bbc0e0;
+	--color-brand-ink: #252b55;
+	--color-border: #b3bab6;
 }
 
 :root {
@@ -23,6 +24,15 @@
 	background: var(--color-canvas);
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
+
+	--xs: 0.9rem;
+	--sm: 1rem;
+	--base: 1.1rem;
+	--lg: 1.25rem;
+	--xl: 1.4rem;
+	--2xl: 1.65rem;
+	--3xl: 2rem;
+	--4xl: 2.5rem; 
 }
 
 body {
@@ -66,3 +76,4 @@ button {
 		transition-duration: 0.01ms !important;
 	}
 }
+

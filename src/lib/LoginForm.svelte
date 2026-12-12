@@ -26,7 +26,7 @@
 	class="grid min-h-screen place-items-center bg-[var(--color-canvas)] px-4 py-10"
 >
 	<section
-		class="w-full max-w-[420px] rounded-[16px] border border-[var(--color-palette-e1e7e2)] bg-white p-7 shadow-sm sm:p-9"
+		class="w-full max-w-[420px] rounded-[16px] border border-[var(--color-border)] bg-white p-7 shadow-sm sm:p-9"
 	>
 		<div class="mb-7 flex items-center gap-3">
 			<img src="/icon.png" alt="" class="h-9 w-9 object-contain" />
@@ -56,7 +56,7 @@
 					type="email"
 					autocomplete="username"
 					required
-					class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]"
+					class="mt-1.5 block w-full rounded-md border border-[var(--color-border)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-ink-muted)]"
 				/>
 			</label>
 			<label
@@ -68,7 +68,7 @@
 					type="password"
 					autocomplete="current-password"
 					required
-					class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]"
+					class="mt-1.5 block w-full rounded-md border border-[var(--color-border)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-ink-muted)]"
 				/>
 			</label>
 			{#if error}<p
@@ -104,7 +104,10 @@
 		font-size: 12px;
 		font-weight: 700;
 		cursor: pointer;
-		transition: background-color 1s ease, opacity 1s ease, transform 1s ease;
+		transition:
+			background-color 1s ease,
+			opacity 1s ease,
+			transform 1s ease;
 	}
 
 	.login-button:hover:not(:disabled) {
