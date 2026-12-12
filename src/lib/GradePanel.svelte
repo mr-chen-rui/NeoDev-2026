@@ -37,7 +37,7 @@
 	<div class="mt-6 flex items-center justify-between gap-4">
 		<label for="target-grade" class="text-[12px] font-semibold text-[var(--color-palette-58675f)]">Target course grade</label>
 		<div class="flex items-center rounded-[8px] border border-[var(--color-palette-dfe6e1)] bg-white px-2.5 py-1.5 focus-within:border-[var(--color-palette-57927e)]">
-			<input id="target-grade" type="number" min="0" max="100" step="1" value={target} oninput={(event) => onTargetChange(Math.min(100, Math.max(0, Number(event.currentTarget.value) || 0)))} class="w-10 bg-transparent text-right text-[13px] font-bold text-[var(--color-palette-31443b)] outline-none" />
+			<input id="target-grade" type="number" placeholder="85" min="0" max="100" step="1" value={target} oninput={(event) => onTargetChange(Math.min(100, Math.max(0, Number(event.currentTarget.value) || 0)))} class="w-10 bg-transparent text-right text-[13px] font-bold text-[var(--color-palette-31443b)] outline-none" />
 			<span class="ml-1 text-[12px] font-semibold text-[var(--color-palette-7d8983)]">%</span>
 		</div>
 	</div>

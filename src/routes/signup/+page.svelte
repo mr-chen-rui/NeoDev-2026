@@ -44,15 +44,15 @@
 		<form class="mt-6 space-y-4" onsubmit={submit}>
 			<label class="block text-[11px] font-semibold text-[var(--color-palette-56645d)]">
 				Name
-				<input bind:value={name} autocomplete="name" maxlength="200" required class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]" />
+				<input bind:value={name} placeholder="Full name" autocomplete="name" maxlength="200" required class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]" />
 			</label>
 			<label class="block text-[11px] font-semibold text-[var(--color-palette-56645d)]">
 				Email
-				<input bind:value={email} type="email" autocomplete="email" maxlength="320" required class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]" />
+				<input bind:value={email} type="email" placeholder="you@school.edu" autocomplete="email" maxlength="320" required class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]" />
 			</label>
 			<label class="block text-[11px] font-semibold text-[var(--color-palette-56645d)]">
 				Password
-				<input bind:value={password} type="password" autocomplete="new-password" minlength="12" maxlength="72" required class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]" />
+				<input bind:value={password} type="password" placeholder="At least 12 characters" autocomplete="new-password" minlength="12" maxlength="72" required class="mt-1.5 block w-full rounded-md border border-[var(--color-palette-dfe5e0)] px-3 py-2.5 text-[13px] outline-none focus:border-[var(--color-palette-57927e)]" />
 				<span class="mt-1 block font-normal text-[var(--color-ink-muted)]">At least 12 characters.</span>
 			</label>
 			{#if error}<p class="rounded-md bg-[var(--color-palette-fff1ed)] px-3 py-2 text-[12px] text-[var(--color-palette-a94834)]" role="alert">{error}</p>{/if}
