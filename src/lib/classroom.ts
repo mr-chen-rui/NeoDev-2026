@@ -19,6 +19,7 @@ export type ClassworkItem = {
 	description: string;
 	dueDate: string | null;
 	topic: string;
+	googleDocUrl?: string | null;
 	type?: 'material' | 'assignment' | 'quiz';
 	score?: number | null;
 	submitted?: boolean;

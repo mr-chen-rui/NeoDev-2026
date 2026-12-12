@@ -73,19 +73,23 @@ and login require authentication. `/health` checks the database connection.
 Course creation accepts `title`, optional `joinCode`, and at least one of
 `schedule` JSON or `termId`. Admins may also pass a teacher's `teacherId`. Lesson
 creation accepts `title`, `type` (`material`, `assignment`, or `quiz`), and
-optional `topic`, `dueDate`, and `contentOrUrl`. Submissions may be updated by resubmitting
-to the same lesson. Grades are numeric percentages from 0 to 100. Attendance
-statuses are `present`, `absent`, `late`, and `excused`.
+optional `topic`, `dueDate`, `contentOrUrl`, and `googleDocUrl` (a Google Docs
+document URL). Submissions may be updated by resubmitting to the same lesson.
+Grades are numeric percentages from 0 to 100. Attendance statuses are
+`present`, `absent`, `late`, and `excused`.
 
 All SQL values are parameterized. The schema is in `src/backend/schema.sql`; the migration
-command is safe to run again and adds the classwork topic column to existing databases.
+command is safe to run again and adds classwork topic and Google Docs columns to existing databases.
 
 The frontend signs in against the API, stores the short-lived bearer token in
 browser local storage, and fetches courses, classwork, grades, and class rosters
 through a same-origin SvelteKit proxy at `/api`. Teacher/admin accounts can create
-courses and assignments from the UI; students see their enrolled courses and their
-own submission/grade status. Class stream posts remain in-memory demo content and
-are not persisted to PostgreSQL.
+courses and assignments from the UI, including assignments linked to a Google Docs
+template. Students can open the template's Google Docs `/copy` flow to create a
+separate copy in their own Drive; the source document must be shared with the
+students (for example, with link access enabled by the teacher). Students see
+their enrolled courses and their own submission/grade status. Class stream posts
+remain in-memory demo content and are not persisted to PostgreSQL.
 
 ## Example student client
 

@@ -90,6 +90,7 @@
         topic: string | null;
         due_date: string | null;
         content_or_url: string | null;
+        google_doc_url: string | null;
     };
     type BackendPerson = {
         id: string;
@@ -140,6 +141,7 @@
                             id: lesson.id,
                             title: lesson.title,
                             description: lesson.content_or_url ?? "",
+                            googleDocUrl: lesson.google_doc_url,
                             dueDate: dateOnly(lesson.due_date),
                             topic:
                                 lesson.topic ??
@@ -301,6 +303,7 @@
                         ? `${item.dueDate}T23:59:00.000Z`
                         : null,
                     contentOrUrl: item.description,
+                    googleDocUrl: item.googleDocUrl,
                 }),
             });
             await reloadClassrooms();

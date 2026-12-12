@@ -59,10 +59,12 @@ CREATE TABLE IF NOT EXISTS lessons (
   topic TEXT,
   due_date TIMESTAMPTZ,
   content_or_url TEXT,
+  google_doc_url TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 ALTER TABLE lessons ADD COLUMN IF NOT EXISTS topic TEXT;
+ALTER TABLE lessons ADD COLUMN IF NOT EXISTS google_doc_url TEXT;
 
 CREATE TABLE IF NOT EXISTS submissions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

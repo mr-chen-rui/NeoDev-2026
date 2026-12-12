@@ -54,6 +54,27 @@ function enumValue(value, allowed, field) {
   return value;
 }
 
+function googleDocUrl(value) {
+  const url = optionalString(value, "googleDocUrl", 2000);
+  if (url === null) return null;
+
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    const error = new Error("googleDocUrl must be a Google Docs document URL");
+    error.status = 400;
+    throw error;
+  }
+  const match = parsed.pathname.match(/^\/document\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]+)(?:\/.*)?$/);
+  if (parsed.protocol !== "https:" || parsed.hostname !== "docs.google.com" || !match) {
+    const error = new Error("googleDocUrl must be a Google Docs document URL");
+    error.status = 400;
+    throw error;
+  }
+  return `https://docs.google.com/document/d/${match[1]}/edit`;
+}
+
 function safeUser(row) {
   const { password_hash: _passwordHash, ...user } = row;
   return user;
@@ -336,10 +357,11 @@ app.post("/api/courses/:courseId/lessons", asyncRoute(async (req, res) => {
     return res.status(400).json({ error: "dueDate must be a valid date" });
   }
   const contentOrUrl = optionalString(req.body?.contentOrUrl, "contentOrUrl");
+  const docUrl = googleDocUrl(req.body?.googleDocUrl);
   const result = await pool.query(
-    `INSERT INTO lessons (course_id, title, type, topic, due_date, content_or_url)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
-    [courseId, title, type, topic, dueDate, contentOrUrl],
+    `INSERT INTO lessons (course_id, title, type, topic, due_date, content_or_url, google_doc_url)
+     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+    [courseId, title, type, topic, dueDate, contentOrUrl, docUrl],
   );
   res.status(201).json({ lesson: result.rows[0] });
 }));
