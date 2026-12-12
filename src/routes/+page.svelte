@@ -6,7 +6,7 @@
 		<p class="text-(--color-brand) text-center">
 			By students. For students.
 		</p>
-		<h1 class="text-8xl font-extrabold bg-transparent my-7 text-center">
+		<h1 class="text-center">
 			Learning, <strong>reformed.</strong>
 		</h1>
 		<p class="text-center">
@@ -87,7 +87,18 @@
 	</footer>
 </div>
 
+<!--text-8xl font-extrabold bg-transparent my-7-->
+
 <style scoped>
+	h1 {
+		font-size: 5rem;
+		background: -webkit-linear-gradient(
+			var(--color-brand-ink),
+			var(--color-brand)
+		);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
 	h2 {
 		margin-top: 2rem;
 		margin-bottom: 1.5rem;
