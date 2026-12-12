@@ -42,18 +42,18 @@
 <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_290px]">
     <div class="space-y-4">
         <form
-            class="rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
+            class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
             onsubmit={submit}
         >
             <div class="flex items-center gap-3">
                 <span
-                    class="grid h-9 w-9 place-items-center rounded-full bg-[#286c5d] text-[12px] font-bold text-white"
+                    class="grid h-9 w-9 place-items-center rounded-full bg-brand text-[12px] font-bold text-white"
                 >
                     MC
                 </span>
                 <label
                     for="class-announcement"
-                    class="text-[13px] font-semibold text-[#4a5750]"
+                    class="text-[13px] font-semibold text-ink"
                 >
                     Announce something to your class
                 </label>
@@ -63,13 +63,13 @@
                 bind:value={draft}
                 rows="2"
                 placeholder="Share an update, resource, or reminder…"
-                class="mt-4 block w-full resize-y rounded-[9px] border border-[#e2e7e4] bg-[#fbfcfb] px-3.5 py-3 text-[12px] leading-5 text-[#3d4942] outline-none placeholder:text-[#9aa39e] focus:border-[#80a995]"
+                class="mt-4 block w-full resize-y rounded-[9px] border border-line bg-surface-soft px-3.5 py-3 text-[12px] leading-5 text-ink outline-none placeholder:text-ink-muted focus:border-brand"
             ></textarea>
             <div class="mt-3 flex justify-end">
                 <button
                     type="submit"
                     disabled={!draft.trim()}
-                    class="rounded-full bg-[#286c5d] px-5 py-2 text-[11px] font-bold text-white transition hover:bg-[#205b4f] disabled:cursor-not-allowed disabled:opacity-40"
+                    class="rounded-full bg-brand px-5 py-2 text-[11px] font-bold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Post
                 </button>
@@ -79,7 +79,7 @@
         {#each posts as post (post.id)}
             {@const author = personById(classroom, post.authorId)}
             <article
-                class="rounded-[12px] border border-[#dfe4e1] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:px-5 sm:py-5"
+                class="rounded-[12px] border border-line bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:px-5 sm:py-5"
             >
                 <header class="flex items-center gap-3">
                     <span
@@ -94,11 +94,11 @@
                     </span>
                     <div class="min-w-0 flex-1">
                         <div
-                            class="truncate text-[12px] font-semibold text-[#34413b]"
+                            class="truncate text-[12px] font-semibold text-ink"
                         >
                             {author?.name ?? classroom.name}
                         </div>
-                        <div class="mt-0.5 text-[10px] text-[#87918b]">
+                        <div class="mt-0.5 text-[10px] text-ink-muted">
                             {author?.role === "teacher" ? "Teacher" : "Student"}
                             · {formatDate(post.createdAt)}
                         </div>
@@ -111,16 +111,16 @@
                     </span>
                 </header>
                 <p
-                    class="mt-4 whitespace-pre-line text-[12px] leading-[1.8] text-[#4e5b54]"
+                    class="mt-4 whitespace-pre-line text-[12px] leading-[1.8] text-ink"
                 >
                     {post.body}
                 </p>
             </article>
         {:else}
             <div
-                class="rounded-[12px] border border-dashed border-[#d7dfda] bg-white px-5 py-10 text-center"
+                class="rounded-[12px] border border-dashed border-line bg-surface px-5 py-10 text-center"
             >
-                <div class="text-[13px] font-semibold text-[#526159]">
+                <div class="text-[13px] font-semibold text-ink">
                     Your class stream is quiet
                 </div>
                 <p class="mt-1 text-[11px] text-[#8b9690]">
@@ -131,7 +131,7 @@
     </div>
 
     <aside
-        class="rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+        class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
         aria-labelledby="upcoming-title"
     >
         <div class="flex items-center justify-between gap-2">
@@ -142,7 +142,7 @@
                 Upcoming
             </h2>
             <button
-                class="text-[10px] font-semibold text-[#477361] hover:underline"
+                class="text-[10px] font-semibold text-brand hover:underline"
                 onclick={onViewClasswork}
             >
                 View all

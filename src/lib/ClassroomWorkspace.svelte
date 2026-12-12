@@ -7,7 +7,13 @@
     import ClassroomStream from "./ClassroomStream.svelte";
     import ClassworkBoard from "./ClassworkBoard.svelte";
     import PeopleRoster from "./PeopleRoster.svelte";
-    import { apiRequest, clearToken, getToken, saveToken, type ApiUser } from "./backend-api";
+    import {
+        apiRequest,
+        clearToken,
+        getToken,
+        saveToken,
+        type ApiUser,
+    } from "./backend-api";
     import {
         upcomingClasswork,
         type Classroom,
@@ -70,7 +76,12 @@
         title: string;
         teacher_id: string;
         term_id: string | null;
-        schedule: { subject?: string; section?: string; room?: string; color?: string } | null;
+        schedule: {
+            subject?: string;
+            section?: string;
+            room?: string;
+            color?: string;
+        } | null;
     };
     type BackendLesson = {
         id: string;
@@ -80,58 +91,92 @@
         due_date: string | null;
         content_or_url: string | null;
     };
-    type BackendPerson = { id: string; name: string; email: string; role: "student" | "teacher" };
+    type BackendPerson = {
+        id: string;
+        name: string;
+        email: string;
+        role: "student" | "teacher";
+    };
 
     function dateOnly(value: string | null) {
         return value ? value.slice(0, 10) : null;
     }
 
     async function loadClassrooms() {
-        const { courses } = await apiRequest<{ courses: BackendCourse[] }>("/courses");
-        const loaded = await Promise.all(courses.map(async (course, index) => {
-            const [{ lessons }, { people }] = await Promise.all([
-                apiRequest<{ lessons: BackendLesson[] }>(`/courses/${course.id}/lessons`),
-                apiRequest<{ people: BackendPerson[] }>(`/courses/${course.id}/people`),
-            ]);
-            const classwork = await Promise.all(lessons.map(async (lesson) => {
-                let score: number | null = null;
-                let submitted = false;
-                if (account?.role === "student" && lesson.type !== "material") {
-                    const { submissions } = await apiRequest<{
-                        submissions: Array<{ score: string | number | null }>;
-                    }>(`/lessons/${lesson.id}/submissions`);
-                    submitted = submissions.length > 0;
-                    const value = submissions[0]?.score;
-                    score = value === null || value === undefined ? null : Number(value);
-                }
+        const { courses } = await apiRequest<{ courses: BackendCourse[] }>(
+            "/courses",
+        );
+        const loaded = await Promise.all(
+            courses.map(async (course, index) => {
+                const [{ lessons }, { people }] = await Promise.all([
+                    apiRequest<{ lessons: BackendLesson[] }>(
+                        `/courses/${course.id}/lessons`,
+                    ),
+                    apiRequest<{ people: BackendPerson[] }>(
+                        `/courses/${course.id}/people`,
+                    ),
+                ]);
+                const classwork = await Promise.all(
+                    lessons.map(async (lesson) => {
+                        let score: number | null = null;
+                        let submitted = false;
+                        if (
+                            account?.role === "student" &&
+                            lesson.type !== "material"
+                        ) {
+                            const { submissions } = await apiRequest<{
+                                submissions: Array<{
+                                    score: string | number | null;
+                                }>;
+                            }>(`/lessons/${lesson.id}/submissions`);
+                            submitted = submissions.length > 0;
+                            const value = submissions[0]?.score;
+                            score =
+                                value === null || value === undefined
+                                    ? null
+                                    : Number(value);
+                        }
+                        return {
+                            id: lesson.id,
+                            title: lesson.title,
+                            description: lesson.content_or_url ?? "",
+                            dueDate: dateOnly(lesson.due_date),
+                            topic:
+                                lesson.topic ??
+                                lesson.type[0].toUpperCase() +
+                                    lesson.type.slice(1),
+                            type: lesson.type,
+                            score,
+                            submitted,
+                        } satisfies ClassworkItem;
+                    }),
+                );
+                const color =
+                    course.schedule?.color ?? colors[index % colors.length];
                 return {
-                    id: lesson.id,
-                    title: lesson.title,
-                    description: lesson.content_or_url ?? "",
-                    dueDate: dateOnly(lesson.due_date),
-                    topic: lesson.topic ?? lesson.type[0].toUpperCase() + lesson.type.slice(1),
-                    type: lesson.type,
-                    score,
-                    submitted,
-                } satisfies ClassworkItem;
-            }));
-            const color = course.schedule?.color ?? colors[index % colors.length];
-            return {
-                id: course.id,
-                name: course.title,
-                subject: course.schedule?.subject ?? course.title.split(/\s+/)[0] ?? "Class",
-                section: course.schedule?.section ?? course.term_id ?? "Class",
-                room: course.schedule?.room ?? "Room not set",
-                color,
-                teacherId: course.teacher_id,
-                people: people.map((person, personIndex) => ({
-                    ...person,
-                    color: person.role === "teacher" ? color : colors[personIndex % colors.length],
-                })),
-                posts: [],
-                classwork,
-            } satisfies Classroom;
-        }));
+                    id: course.id,
+                    name: course.title,
+                    subject:
+                        course.schedule?.subject ??
+                        course.title.split(/\s+/)[0] ??
+                        "Class",
+                    section:
+                        course.schedule?.section ?? course.term_id ?? "Class",
+                    room: course.schedule?.room ?? "Room not set",
+                    color,
+                    teacherId: course.teacher_id,
+                    people: people.map((person, personIndex) => ({
+                        ...person,
+                        color:
+                            person.role === "teacher"
+                                ? color
+                                : colors[personIndex % colors.length],
+                    })),
+                    posts: [],
+                    classwork,
+                } satisfies Classroom;
+            }),
+        );
         classrooms = loaded;
     }
 
@@ -148,7 +193,10 @@
             apiError = "";
             sessionState = "ready";
         } catch (error) {
-            apiError = error instanceof Error ? error.message : "Could not load classroom data.";
+            apiError =
+                error instanceof Error
+                    ? error.message
+                    : "Could not load classroom data.";
             sessionState = "error";
         }
     }
@@ -158,7 +206,10 @@
     });
 
     async function signIn(email: string, password: string) {
-        const { user, token } = await apiRequest<{ user: ApiUser; token: string }>(
+        const { user, token } = await apiRequest<{
+            user: ApiUser;
+            token: string;
+        }>(
             "/auth/login",
             { method: "POST", body: JSON.stringify({ email, password }) },
             null,
@@ -176,7 +227,10 @@
             await loadClassrooms();
             sessionState = "ready";
         } catch (error) {
-            apiError = error instanceof Error ? error.message : "Could not load classroom data.";
+            apiError =
+                error instanceof Error
+                    ? error.message
+                    : "Could not load classroom data.";
             sessionState = "error";
         }
     }
@@ -195,18 +249,27 @@
 
     async function createClass(name: string, color: string) {
         try {
-            const { course } = await apiRequest<{ course: BackendCourse }>("/courses", {
-                method: "POST",
-                body: JSON.stringify({
-                    title: name,
-                    termId: "Current term",
-                    schedule: { subject: name.split(/\s+/)[0] || "Class", color },
-                }),
-            });
+            const { course } = await apiRequest<{ course: BackendCourse }>(
+                "/courses",
+                {
+                    method: "POST",
+                    body: JSON.stringify({
+                        title: name,
+                        termId: "Current term",
+                        schedule: {
+                            subject: name.split(/\s+/)[0] || "Class",
+                            color,
+                        },
+                    }),
+                },
+            );
             await loadClassrooms();
             selectClassroom(course.id);
         } catch (error) {
-            apiError = error instanceof Error ? error.message : "Could not create class.";
+            apiError =
+                error instanceof Error
+                    ? error.message
+                    : "Could not create class.";
         }
     }
 
@@ -234,13 +297,18 @@
                     title: item.title,
                     type: "assignment",
                     topic: item.topic,
-                    dueDate: item.dueDate ? `${item.dueDate}T23:59:00.000Z` : null,
+                    dueDate: item.dueDate
+                        ? `${item.dueDate}T23:59:00.000Z`
+                        : null,
                     contentOrUrl: item.description,
                 }),
             });
             await reloadClassrooms();
         } catch (error) {
-            apiError = error instanceof Error ? error.message : "Could not publish classwork.";
+            apiError =
+                error instanceof Error
+                    ? error.message
+                    : "Could not publish classwork.";
             throw error;
         }
     }
@@ -264,134 +332,176 @@
 
 {#if sessionState === "loading"}
     <main class="grid min-h-screen place-items-center bg-[#f7f8f7]">
-        <p class="text-[13px] font-medium text-[#718078]">Connecting to your classroom…</p>
+        <p class="text-[13px] font-medium text-[#718078]">
+            Connecting to your classroom…
+        </p>
     </main>
 {:else if sessionState === "signedOut"}
     <LoginForm onLogin={signIn} />
 {:else if sessionState === "error"}
     <main class="grid min-h-screen place-items-center bg-[#f7f8f7] px-4">
-        <section class="w-full max-w-[440px] rounded-[16px] border border-[#e1e7e2] bg-white p-7 text-center shadow-sm">
-            <h1 class="display-font text-[21px] font-bold text-[#26342d]">Could not load classroom data</h1>
-            <p class="mt-2 text-[12px] leading-5 text-[#718078]" role="alert">{apiError}</p>
+        <section
+            class="w-full max-w-[440px] rounded-[16px] border border-[#e1e7e2] bg-white p-7 text-center shadow-sm"
+        >
+            <h1 class="display-font text-[21px] font-bold text-[#26342d]">
+                Could not load classroom data
+            </h1>
+            <p class="mt-2 text-[12px] leading-5 text-[#718078]" role="alert">
+                {apiError}
+            </p>
             <div class="mt-5 flex justify-center gap-2">
-                <button class="rounded-full bg-[#286c5d] px-5 py-2.5 text-[11px] font-bold text-white" onclick={reloadClassrooms}>Try again</button>
-                <button class="rounded-full border border-[#dfe5e0] px-5 py-2.5 text-[11px] font-semibold text-[#56645d]" onclick={signOut}>Sign out</button>
+                <button
+                    class="rounded-full bg-[#286c5d] px-5 py-2.5 text-[11px] font-bold text-white"
+                    onclick={reloadClassrooms}
+                >
+                    Try again
+                </button>
+                <button
+                    class="rounded-full border border-[#dfe5e0] px-5 py-2.5 text-[11px] font-semibold text-[#56645d]"
+                    onclick={signOut}
+                >
+                    Sign out
+                </button>
             </div>
         </section>
     </main>
 {:else}
-<div class="min-h-screen bg-[#f7f8f7] lg:flex">
-    <ClassroomSidebar
-        {classrooms}
-        {activeClassroomId}
-        {isHome}
-        canCreate={account?.role === "teacher" || account?.role === "admin"}
-        onCreate={createClass}
-    />
+    <div class="min-h-screen bg-[#f7f8f7] lg:flex">
+        <ClassroomSidebar
+            {classrooms}
+            {activeClassroomId}
+            {isHome}
+            canCreate={account?.role === "teacher" || account?.role === "admin"}
+            onCreate={createClass}
+        />
 
-    <main class="min-w-0 flex-1">
-        <div
-            class="mx-auto max-w-[1420px] px-4 pb-10 pt-5 sm:px-7 sm:pt-7 xl:px-10"
-        >
-            <header
-                class="mb-7 flex min-h-10 items-center justify-between gap-4 border-b border-[#e1e5e3] pb-4"
+        <main class="min-w-0 flex-1">
+            <div
+                class="mx-auto max-w-[1420px] px-4 pb-10 pt-5 sm:px-7 sm:pt-7 xl:px-10"
             >
-                <div
-                    class="flex items-center gap-2 text-[11px] font-medium text-[#75817a]"
+                <header
+                    class="mb-7 flex min-h-10 items-center justify-between gap-4 border-b border-line pb-4"
                 >
-                    <span>Classes</span><span class="text-[#bbc3be]">/</span>
-                    <span class="font-semibold text-[#35433c]">
-                        {isHome ? "Home" : activeClassroom?.name}
-                    </span>
-                </div>
-                <div
-                    class="flex items-center gap-2 text-[11px] font-medium text-[#7b8780]"
-                >
-                    <span class="hidden sm:inline">{account?.name} · {account?.role}</span>
-                    <span
-                        class="grid h-8 w-8 place-items-center rounded-full bg-[#dce9e1] text-[10px] font-bold text-[#3d6854]"
-                        aria-label="Classroom account"
+                    <div
+                        class="flex items-center gap-2 text-[11px] font-medium text-ink-muted"
                     >
-                        {account?.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}
-                    </span>
-                    <button class="ml-1 rounded-full px-3 py-1.5 text-[10px] font-semibold text-[#56645d] hover:bg-[#edf1ee]" onclick={signOut}>Sign out</button>
-                </div>
-            </header>
-
-            {#if apiError}
-                <div class="mb-5 flex items-center justify-between gap-3 rounded-[10px] border border-[#f0c5ba] bg-[#fff1ed] px-4 py-3 text-[12px] text-[#a94834]" role="alert">
-                    <span>{apiError}</span>
-                    <button class="shrink-0 font-bold underline" onclick={() => (apiError = "")}>Dismiss</button>
-                </div>
-            {/if}
-
-            {#if isHome}
-                <div
-                    class="mb-6 flex flex-wrap items-end justify-between gap-3"
-                >
-                    <div>
-                        <p
-                            class="mb-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-[#78867e]"
-                        >
-                            Your learning space
-                        </p>
-                        <h1
-                            class="display-font text-[27px] font-bold leading-tight text-[#26342d] sm:text-[31px]"
-                        >
-                            Classes
-                        </h1>
-                        <p class="mt-1.5 text-[12px] text-[#7b8780]">
-                            Pick up where your classes are happening.
-                        </p>
+                        <span>Classes</span><span class="text-ink-muted">
+                            /
+                        </span>
+                        <span class="font-semibold text-ink">
+                            {isHome ? "Home" : activeClassroom?.name}
+                        </span>
                     </div>
-                    <div class="text-[11px] font-medium text-[#87918b]">
-                        {classrooms.length} enrolled {classrooms.length === 1
-                            ? "class"
-                            : "classes"}
+                    <div
+                        class="flex items-center gap-2 text-[11px] font-medium text-ink-muted"
+                    >
+                        <span class="hidden sm:inline">
+                            {account?.name} · {account?.role}
+                        </span>
+                        <span
+                            class="grid h-8 w-8 place-items-center rounded-full bg-brand-soft text-[10px] font-bold text-brand-ink"
+                            aria-label="Classroom account"
+                        >
+                            {account?.name
+                                .split(/\s+/)
+                                .map((part) => part[0])
+                                .slice(0, 2)
+                                .join("")}
+                        </span>
+                        <button
+                            class="ml-1 rounded-full px-3 py-1.5 text-[10px] font-semibold text-[#56645d] hover:bg-[#edf1ee]"
+                            onclick={signOut}
+                        >
+                            Sign out
+                        </button>
                     </div>
-                </div>
+                </header>
 
-                <div
-                    class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_290px]"
-                >
-                    <section aria-labelledby="your-classes-heading">
-                        <div class="mb-3 flex items-center justify-between">
-                            <h2
-                                id="your-classes-heading"
-                                class="text-[13px] font-semibold text-[#46544c]"
+                {#if apiError}
+                    <div
+                        class="mb-5 flex items-center justify-between gap-3 rounded-[10px] border border-[#f0c5ba] bg-[#fff1ed] px-4 py-3 text-[12px] text-[#a94834]"
+                        role="alert"
+                    >
+                        <span>{apiError}</span>
+                        <button
+                            class="shrink-0 font-bold underline"
+                            onclick={() => (apiError = "")}
+                        >
+                            Dismiss
+                        </button>
+                    </div>
+                {/if}
+
+                {#if isHome}
+                    <div
+                        class="mb-6 flex flex-wrap items-end justify-between gap-3"
+                    >
+                        <div>
+                            <p
+                                class="mb-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-ink-muted"
                             >
-                                Enrolled classes
-                            </h2>
-                        </div>
-                        <div class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
-                            {#each classrooms as classroom (classroom.id)}
-                                {@const nextItem =
-                                    allUpcoming.find(
-                                        (row) =>
-                                            row.classroom.id === classroom.id,
-                                    )?.item ?? null}
-                                <ClassroomCard {classroom} {nextItem} />
-                            {/each}
-                        </div>
-                        {#if classrooms.length === 0}
-                            <div
-                                class="rounded-[12px] border border-dashed border-[#d6ded9] bg-white px-6 py-14 text-center"
+                                Your learning space
+                            </p>
+                            <h1
+                                class="display-font text-[27px] font-bold leading-tight text-ink-strong sm:text-[31px]"
                             >
-                                <p
-                                    class="text-[13px] font-semibold text-[#4c5a52]"
+                                Classes
+                            </h1>
+                            <p class="mt-1.5 text-[12px] text-ink-muted">
+                                Pick up where your classes are happening.
+                            </p>
+                        </div>
+                        <div class="text-[11px] font-medium text-ink-muted">
+                            {classrooms.length} enrolled {classrooms.length ===
+                            1
+                                ? "class"
+                                : "classes"}
+                        </div>
+                    </div>
+
+                    <div
+                        class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_290px]"
+                    >
+                        <section aria-labelledby="your-classes-heading">
+                            <div class="mb-3 flex items-center justify-between">
+                                <h2
+                                    id="your-classes-heading"
+                                    class="text-[13px] font-semibold text-ink"
                                 >
-                                    No classes yet
-                                </p>
-                                <p class="mt-1 text-[11px] text-[#86918b]">
-                                    {account?.role === "teacher" || account?.role === "admin"
-                                        ? "Create a class from the sidebar to get started."
-                                        : "Ask a teacher to enroll you in a class to get started."}
-                                </p>
+                                    Enrolled classes
+                                </h2>
                             </div>
-                        {/if}
-                    </section>
+                            <div
+                                class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3"
+                            >
+                                {#each classrooms as classroom (classroom.id)}
+                                    {@const nextItem =
+                                        allUpcoming.find(
+                                            (row) =>
+                                                row.classroom.id ===
+                                                classroom.id,
+                                        )?.item ?? null}
+                                    <ClassroomCard {classroom} {nextItem} />
+                                {/each}
+                            </div>
+                            {#if classrooms.length === 0}
+                                <div
+                                    class="rounded-[12px] border border-dashed border-line bg-surface px-6 py-14 text-center"
+                                >
+                                    <p
+                                        class="text-[13px] font-semibold text-ink"
+                                    >
+                                        No classes yet
+                                    </p>
+                                    <p class="mt-1 text-[11px] text-[#86918b]">
+                                        Create a class from the sidebar to get
+                                        started.
+                                    </p>
+                                </div>
+                            {/if}
+                        </section>
 
-                    <aside class="space-y-4">
+                        <aside class="space-y-4">
                     <section
                         class="rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
                         aria-labelledby="home-average-heading"
@@ -425,178 +535,183 @@
                         {/if}
                     </section>
                     <section
-                        class="rounded-[12px] border border-[#dfe4e1] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
-                        aria-labelledby="home-upcoming-heading"
-                    >
-                        <div
-                            class="flex items-center justify-between gap-2 border-b border-[#edf0ed] pb-3"
+                            class="rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+                            aria-labelledby="home-upcoming-heading"
                         >
-                            <h2
-                                id="home-upcoming-heading"
-                                class="text-[13px] font-semibold text-[#34413b]"
+                            <div
+                                class="flex items-center justify-between gap-2 border-b border-line-soft pb-3"
                             >
-                                Upcoming
-                            </h2>
-                            <span class="text-[10px] text-[#87918b]">
-                                Next 7 days
-                            </span>
-                        </div>
-                        {#if allUpcoming.length}
-                            <div class="divide-y divide-[#edf0ed]">
-                                {#each allUpcoming.slice(0, 6) as row (`${row.classroom.id}-${row.item.id}`)}
-                                    <button
-                                        class="flex w-full items-start gap-3 py-3 text-left transition hover:bg-[#fafbfa]"
-                                        onclick={() =>
-                                            selectClassroom(row.classroom.id)}
-                                    >
-                                        <span
-                                            class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
-                                            style={`background:${row.classroom.color}`}
-                                        ></span>
-                                        <span class="min-w-0 flex-1">
-                                            <span
-                                                class="block truncate text-[11px] font-semibold text-[#4a5750]"
-                                            >
-                                                {row.item.title}
-                                            </span>
-                                            <span
-                                                class="mt-1 block truncate text-[10px] text-[#89938d]"
-                                            >
-                                                {row.classroom.name}
-                                            </span>
-                                        </span>
-                                        <span
-                                            class="shrink-0 text-[10px] font-medium text-[#6c7972]"
-                                        >
-                                            {row.item.dueDate
-                                                ? new Intl.DateTimeFormat(
-                                                      "en",
-                                                      {
-                                                          month: "short",
-                                                          day: "numeric",
-                                                      },
-                                                  ).format(
-                                                      new Date(
-                                                          `${row.item.dueDate}T12:00:00`,
-                                                      ),
-                                                  )
-                                                : ""}
-                                        </span>
-                                    </button>
-                                {/each}
+                                <h2
+                                    id="home-upcoming-heading"
+                                    class="text-[13px] font-semibold text-ink"
+                                >
+                                    Upcoming
+                                </h2>
+                                <span class="text-[10px] text-ink-muted">
+                                    Next 7 days
+                                </span>
                             </div>
-                        {:else}
-                            <p
-                                class="py-5 text-[11px] leading-5 text-[#87918b]"
-                            >
-                                Nothing due soon. Your classes are all caught
-                                up.
-                            </p>
-                        {/if}
+                            {#if allUpcoming.length}
+                                <div class="divide-y divide-line-soft">
+                                    {#each allUpcoming.slice(0, 6) as row (`${row.classroom.id}-${row.item.id}`)}
+                                        <button
+                                            class="flex w-full items-start gap-3 py-3 text-left transition hover:bg-[#fafbfa]"
+                                            onclick={() =>
+                                                selectClassroom(
+                                                    row.classroom.id,
+                                                )}
+                                        >
+                                            <span
+                                                class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                                                style={`background:${row.classroom.color}`}
+                                            ></span>
+                                            <span class="min-w-0 flex-1">
+                                                <span
+                                                    class="block truncate text-[11px] font-semibold text-[#4a5750]"
+                                                >
+                                                    {row.item.title}
+                                                </span>
+                                                <span
+                                                    class="mt-1 block truncate text-[10px] text-[#89938d]"
+                                                >
+                                                    {row.classroom.name}
+                                                </span>
+                                            </span>
+                                            <span
+                                                class="shrink-0 text-[10px] font-medium text-[#6c7972]"
+                                            >
+                                                {row.item.dueDate
+                                                    ? new Intl.DateTimeFormat(
+                                                          "en",
+                                                          {
+                                                              month: "short",
+                                                              day: "numeric",
+                                                          },
+                                                      ).format(
+                                                          new Date(
+                                                              `${row.item.dueDate}T12:00:00`,
+                                                          ),
+                                                      )
+                                                    : ""}
+                                            </span>
+                                        </button>
+                                    {/each}
+                                </div>
+                            {:else}
+                                <p
+                                    class="py-5 text-[11px] leading-5 text-[#87918b]"
+                                >
+                                    Nothing due soon. Your classes are all
+                                    caught up.
+                                </p>
+                            {/if}
                     </section>
-                    </aside>
-                </div>
-            {:else if activeClassroom}
-                <section
-                    class="relative mb-5 min-h-[190px] overflow-hidden rounded-[12px] px-5 py-5 text-white sm:px-8 sm:py-7"
-                    style={`background-color:${activeClassroom.color}`}
-                >
-                    <div
-                        class="absolute inset-0 opacity-[0.11]"
-                        style="background-image:repeating-linear-gradient(135deg, transparent 0 18px, #fff 18px 19px, transparent 19px 37px)"
-                    ></div>
-                    <div
-                        class="relative flex min-h-[145px] flex-col justify-between"
+                        </aside>
+                    </div>
+                {:else if activeClassroom}
+                    <section
+                        class="relative mb-5 min-h-[190px] overflow-hidden rounded-[12px] px-5 py-5 text-white sm:px-8 sm:py-7"
+                        style={`background-color:${activeClassroom.color}`}
                     >
-                        <div>
-                            <p
-                                class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80"
-                            >
-                                {activeClassroom.subject} · {activeClassroom.section}
-                            </p>
-                            <h1
-                                class="display-font mt-2 max-w-[85%] text-[27px] font-bold leading-tight sm:text-[34px]"
-                            >
-                                {activeClassroom.name}
-                            </h1>
-                        </div>
                         <div
-                            class="flex flex-wrap items-end justify-between gap-3"
+                            class="absolute inset-0 opacity-[0.11]"
+                            style="background-image:repeating-linear-gradient(135deg, transparent 0 18px, #fff 18px 19px, transparent 19px 37px)"
+                        ></div>
+                        <div
+                            class="relative flex min-h-[145px] flex-col justify-between"
                         >
-                            <div class="text-[11px] font-medium text-white/85">
-                                {activeClassroom.room}
+                            <div>
+                                <p
+                                    class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80"
+                                >
+                                    {activeClassroom.subject} · {activeClassroom.section}
+                                </p>
+                                <h1
+                                    class="display-font mt-2 max-w-[85%] text-[27px] font-bold leading-tight sm:text-[34px]"
+                                >
+                                    {activeClassroom.name}
+                                </h1>
                             </div>
                             <div
-                                class="hidden text-right text-[11px] font-medium text-white/85 sm:block"
+                                class="flex flex-wrap items-end justify-between gap-3"
                             >
-                                {activeClassroom.people.length} people
+                                <div
+                                    class="text-[11px] font-medium text-white/85"
+                                >
+                                    {activeClassroom.room}
+                                </div>
+                                <div
+                                    class="hidden text-right text-[11px] font-medium text-white/85 sm:block"
+                                >
+                                    {activeClassroom.people.length} people
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
 
-                <nav
-                    class="thin-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-[#dfe4e1]"
-                    aria-label="Classroom sections"
-                >
-                    {#each [{ id: "stream", label: "Stream" }, { id: "classwork", label: "Classwork" }, { id: "people", label: "People" }] as tab (tab.id)}
-                        <button
-                            class={`relative shrink-0 px-4 py-3 text-[12px] font-semibold transition-colors ${activeTab === tab.id ? "text-[#286c5d]" : "text-[#77837c] hover:text-[#45534b]"}`}
-                            aria-current={activeTab === tab.id
-                                ? "page"
-                                : undefined}
-                            onclick={() => (activeTab = tab.id as ViewTab)}
-                        >
-                            {tab.label}
-                            {#if activeTab === tab.id}<span
-                                    class="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-[#347b69]"
-                                ></span>{/if}
-                        </button>
-                    {/each}
-                </nav>
-
-                {#if activeTab === "stream"}
-                    <ClassroomStream
-                        classroom={activeClassroom}
-                        upcoming={currentUpcoming}
-                        onPost={postToClassroom}
-                        onViewClasswork={() => (activeTab = "classwork")}
-                    />
-                {:else if activeTab === "classwork"}
-                    <ClassworkBoard
-                        items={itemsFor(activeClassroom)}
-                        canCreate={account?.role === "teacher" || account?.role === "admin"}
-                        onCreate={publishClasswork}
-                    />
-                {:else}
-                    <PeopleRoster people={activeClassroom.people} />
-                {/if}
-            {:else}
-                <div
-                    class="rounded-[12px] border border-dashed border-[#d6ded9] bg-white px-6 py-14 text-center"
-                >
-                    <p class="text-[13px] font-semibold text-[#4c5a52]">
-                        Class not found
-                    </p>
-                    <p class="mt-1 text-[11px] text-[#86918b]">
-                        This class link may be incorrect or the class may have
-                        been removed.
-                    </p>
-                    <a
-                        href="/"
-                        class="mt-4 inline-flex rounded-full bg-[#e6f4ea] px-4 py-2 text-[11px] font-semibold text-[#1f513f] no-underline hover:bg-[#d9efdf]"
+                    <nav
+                        class="thin-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-[#dfe4e1]"
+                        aria-label="Classroom sections"
                     >
-                        Back to home
-                    </a>
-                </div>
-            {/if}
+                        {#each [{ id: "stream", label: "Stream" }, { id: "classwork", label: "Classwork" }, { id: "people", label: "People" }] as tab (tab.id)}
+                            <button
+                                class={`relative shrink-0 px-4 py-3 text-[12px] font-semibold transition-colors ${activeTab === tab.id ? "text-[#286c5d]" : "text-[#77837c] hover:text-[#45534b]"}`}
+                                aria-current={activeTab === tab.id
+                                    ? "page"
+                                    : undefined}
+                                onclick={() => (activeTab = tab.id as ViewTab)}
+                            >
+                                {tab.label}
+                                {#if activeTab === tab.id}<span
+                                        class="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-[#347b69]"
+                                    ></span>{/if}
+                            </button>
+                        {/each}
+                    </nav>
 
-            <footer
-                class="mt-9 border-t border-[#e1e5e3] pt-4 text-[10px] font-medium text-[#9aa39e]"
-            >
-                NeoLearn classroom workspace
-            </footer>
-        </div>
-    </main>
-</div>
+                    {#if activeTab === "stream"}
+                        <ClassroomStream
+                            classroom={activeClassroom}
+                            upcoming={currentUpcoming}
+                            onPost={postToClassroom}
+                            onViewClasswork={() => (activeTab = "classwork")}
+                        />
+                    {:else if activeTab === "classwork"}
+                        <ClassworkBoard
+                            items={itemsFor(activeClassroom)}
+                            canCreate={account?.role === "teacher" ||
+                                account?.role === "admin"}
+                            onCreate={publishClasswork}
+                        />
+                    {:else}
+                        <PeopleRoster people={activeClassroom.people} />
+                    {/if}
+                {:else}
+                    <div
+                        class="rounded-[12px] border border-dashed border-line bg-surface px-6 py-14 text-center"
+                    >
+                        <p class="text-[13px] font-semibold text-[#4c5a52]">
+                            Class not found
+                        </p>
+                        <p class="mt-1 text-[11px] text-[#86918b]">
+                            This class link may be incorrect or the class may
+                            have been removed.
+                        </p>
+                        <a
+                            href="/class/"
+                            class="mt-4 inline-flex rounded-full bg-brand-soft px-4 py-2 text-[11px] font-semibold text-brand-ink no-underline hover:bg-[#d9efdf]"
+                        >
+                            Back to home
+                        </a>
+                    </div>
+                {/if}
+
+                <footer
+                    class="mt-9 border-t border-[#e1e5e3] pt-4 text-[10px] font-medium text-[#9aa39e] flex justify-between"
+                >
+                    NEOLEARN classroom workspace
+                </footer>
+            </div>
+        </main>
+    </div>
 {/if}

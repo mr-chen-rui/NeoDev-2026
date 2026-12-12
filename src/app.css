@@ -1,10 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
 
+@theme {
+	--color-canvas: #f7f8f7;
+	--color-surface: #ffffff;
+	--color-surface-soft: #fbfcfb;
+	--color-surface-muted: #f1f3f2;
+	--color-line: #dfe4e1;
+	--color-line-soft: #edf0ed;
+	--color-ink: #34413b;
+	--color-ink-strong: #26342d;
+	--color-ink-muted: #87918b;
+	--color-brand: #286c5d;
+	--color-brand-hover: #205b4f;
+	--color-brand-soft: #e6f4ea;
+	--color-brand-ink: #1f513f;
+}
+
 :root {
 	font-family: 'DM Sans', sans-serif;
-	color: #202a28;
-	background: #f3f5f2;
+	color: var(--color-ink-strong);
+	background: var(--color-canvas);
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 }
@@ -28,7 +44,7 @@ button {
 
 ::selection {
 	color: #fff;
-	background: #347b69;
+	background: var(--color-brand);
 }
 
 .display-font {
