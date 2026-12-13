@@ -16,7 +16,15 @@
         accountRole: "student" | "teacher" | "admin";
     };
 
-    let { classroom, upcoming, onPost, onToggleStudentPosting, onViewClasswork, canManagePosting, accountRole }: Props = $props();
+    let {
+        classroom,
+        upcoming,
+        onPost,
+        onToggleStudentPosting,
+        onViewClasswork,
+        canManagePosting,
+        accountRole,
+    }: Props = $props();
     let draft = $state("");
 
     function formatDate(value: string) {
@@ -50,7 +58,7 @@
     <div class="space-y-4">
         {#if accountRole !== "student" || classroom.studentsCanPost !== false}
             <form
-                class="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
+                class="rounded-xl border border-(--color-border) bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
                 onsubmit={submit}
             >
                 <div class="flex items-center justify-between gap-3">
@@ -70,13 +78,18 @@
                         </label>
                     </div>
                     {#if canManagePosting}
-                        <label class="flex shrink-0 cursor-pointer items-center gap-2 text-[10px] font-semibold text-ink-muted">
+                        <label
+                            class="flex shrink-0 cursor-pointer items-center gap-2 text-[10px] font-semibold text-ink-muted"
+                        >
                             <span>Students can post</span>
                             <input
                                 type="checkbox"
                                 class="h-4 w-8 accent-(--color-brand)"
                                 checked={classroom.studentsCanPost !== false}
-                                onchange={(event) => onToggleStudentPosting(event.currentTarget.checked)}
+                                onchange={(event) =>
+                                    onToggleStudentPosting(
+                                        event.currentTarget.checked,
+                                    )}
                             />
                         </label>
                     {/if}
@@ -86,7 +99,7 @@
                     bind:value={draft}
                     rows="2"
                     placeholder="Share an update, resource, or reminder…"
-                    class="mt-4 block w-full resize-y rounded-[9px] border border-line bg-surface-soft px-3.5 py-3 text-[12px] leading-5 text-ink outline-none placeholder:text-ink-muted focus:border-brand"
+                    class="mt-4 block w-full resize-y rounded-[9px] border border-(--color-border) bg-surface-soft px-3.5 py-3 text-[12px] leading-5 text-ink outline-none placeholder:text-ink-muted focus:border-brand"
                 ></textarea>
                 <div class="mt-3 flex justify-end">
                     <button
@@ -99,16 +112,22 @@
                 </div>
             </form>
         {:else}
-            <div class="rounded-xl border border-line bg-surface px-5 py-4 text-center shadow-[0_1px_2px_rgba(27,39,33,0.05)]">
-                <div class="text-[12px] font-semibold text-ink">Student posting is turned off</div>
-                <p class="mt-1 text-[10px] text-ink-muted">Your teacher has disabled new student posts in this class.</p>
+            <div
+                class="rounded-xl border border-(--color-border) bg-surface px-5 py-4 text-center shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+            >
+                <div class="text-[12px] font-semibold text-ink">
+                    Student posting is turned off
+                </div>
+                <p class="mt-1 text-[10px] text-ink-muted">
+                    Your teacher has disabled new student posts in this class.
+                </p>
             </div>
         {/if}
 
         {#each posts as post (post.id)}
             {@const author = personById(classroom, post.authorId)}
             <article
-                class="rounded-xl border border-line bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:px-5 sm:py-5"
+                class="rounded-xl border border-(--color-border) bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:px-5 sm:py-5"
             >
                 <header class="flex items-center gap-3">
                     <span
@@ -147,7 +166,7 @@
             </article>
         {:else}
             <div
-                class="rounded-xl border border-dashed border-line bg-surface px-5 py-10 text-center"
+                class="rounded-xl border border-dashed border-(--color-border) bg-surface px-5 py-10 text-center"
             >
                 <div class="text-[13px] font-semibold text-ink">
                     Your class stream is quiet
@@ -160,7 +179,7 @@
     </div>
 
     <aside
-        class="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+        class="rounded-xl border border-(--color-border) bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
         aria-labelledby="upcoming-title"
     >
         <div class="flex items-center justify-between gap-2">
@@ -199,7 +218,7 @@
             </p>
         {/if}
         <div
-            class="mt-3 border-t border-line-soft pt-3 text-[10px] text-(--color-palette-8b9690)"
+            class="mt-3 border-t border-(--color-border) pt-3 text-[10px] text-(--color-palette-8b9690)"
         >
             {classroom.people.length} people in this class
         </div>

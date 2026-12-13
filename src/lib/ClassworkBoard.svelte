@@ -82,7 +82,7 @@
 
 	{#if creating}
 		<form
-			class="mb-4 rounded-[12px] border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
+			class="mb-4 rounded-[12px] border border-(--color-border) bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)] sm:p-5"
 			onsubmit={submit}
 		>
 			{#if submitError}<p
@@ -100,7 +100,7 @@
 						required
 						maxlength="90"
 						placeholder="Name this assignment or resource"
-						class="mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
+						class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					/>
 				</label>
 				<label
@@ -110,7 +110,7 @@
 						bind:value={topic}
 						maxlength="40"
 						placeholder="e.g. Week 4"
-						class="mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
+						class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					/>
 				</label>
 				<label
@@ -120,7 +120,7 @@
 						bind:value={dueDate}
 						type="date"
 						placeholder="Select due date"
-						class="mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
+						class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					/>
 				</label>
 				<label
@@ -130,7 +130,7 @@
 						bind:value={description}
 						rows="3"
 						placeholder="Add details for your class…"
-						class="mt-1.5 block w-full resize-y rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
+						class="mt-1.5 block w-full resize-y rounded-md border border-(--color-border) bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					></textarea>
 				</label>
 				<label
@@ -140,7 +140,7 @@
 						bind:value={googleDocUrl}
 						type="url"
 						placeholder="https://docs.google.com/document/d/…"
-						class="mt-1.5 block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
+						class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-surface px-3 py-2.5 text-[12px] font-medium normal-case tracking-normal text-ink outline-none focus:border-brand"
 					/>
 					<span
 						class="mt-1 block text-[10px] font-medium normal-case tracking-normal text-ink-muted"
@@ -171,7 +171,7 @@
 	<div class="space-y-2">
 		{#each items as item (item.id)}
 			<article
-				class="flex items-start gap-3 rounded-[11px] border border-line bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.04)] sm:items-center"
+				class="flex items-start gap-3 rounded-[11px] border border-(--color-border) bg-surface px-4 py-4 shadow-[0_1px_2px_rgba(27,39,33,0.04)] sm:items-center"
 			>
 				<span
 					class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-(--color-palette-e8f1ed) text-[16px] text-(--color-palette-347360)"
@@ -237,7 +237,7 @@
 			</article>
 		{:else}
 			<div
-				class="rounded-[12px] border border-dashed border-line bg-surface px-5 py-12 text-center"
+				class="rounded-[12px] border border-dashed border-(--color-border) bg-surface px-5 py-12 text-center"
 			>
 				<div class="text-[13px] font-semibold text-ink">
 					No classwork yet

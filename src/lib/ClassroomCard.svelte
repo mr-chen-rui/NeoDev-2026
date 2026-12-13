@@ -25,7 +25,7 @@
 
 <a
     href={`/class/${encodeURIComponent(classroom.id)}`}
-    class="group block overflow-hidden rounded-xl border border-line bg-surface text-left text-inherit no-underline shadow-[0_1px_2px_rgba(27,39,33,0.06)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_18px_rgba(27,39,33,0.11)]"
+    class="group block overflow-hidden rounded-xl border border-(--color-border) bg-surface text-left text-inherit no-underline shadow-[0_1px_2px_rgba(27,39,33,0.06)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_18px_rgba(27,39,33,0.11)]"
 >
     <div
         class="relative h-30 overflow-hidden px-5 py-4 text-white"
@@ -57,13 +57,17 @@
                 "Your class stream is ready for updates."}
         </p>
         <div
-            class="mt-3 flex items-center justify-between border-t border-line-soft pt-3 text-[10px] font-semibold text-ink-muted"
+            class="mt-3 flex items-center justify-between border-t border-(--color-border) pt-3 text-[10px] font-semibold text-ink-muted"
         >
             <span>
                 {#if average !== null}
-                    Course average <span class="ml-1 text-brand">{average.toFixed(1)}%</span>
+                    Course average <span class="ml-1 text-brand">
+                        {average.toFixed(1)}%
+                    </span>
                 {:else}
-                    {gradedCount === 0 ? "No grades yet" : `${gradedCount} graded`}
+                    {gradedCount === 0
+                        ? "No grades yet"
+                        : `${gradedCount} graded`}
                 {/if}
             </span>
             {#if nextItem?.dueDate}

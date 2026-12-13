@@ -60,11 +60,11 @@
 </script>
 
 <section
-	class="overflow-hidden rounded-[14px] border border-(--color-palette-e4e9e5) bg-white"
+	class="overflow-hidden rounded-[14px] border border-(--color-border) bg-white"
 	aria-labelledby="assignment-heading"
 >
 	<div
-		class="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-5 py-4 sm:px-6"
+		class="flex flex-wrap items-center justify-between gap-3 border-b border-(--color-border) px-5 py-4 sm:px-6"
 	>
 		<div>
 			<h2
@@ -87,7 +87,7 @@
 			</span>
 		{:else}
 			<button
-				class="inline-flex items-center gap-1.5 rounded-lg border border-(--color-palette-dce5df) px-3 py-2 text-[11px] font-bold text-(--color-palette-477361) transition hover:border-(--color-palette-9db9aa) hover:bg-(--color-palette-f5f8f5)"
+				class="inline-flex items-center gap-1.5 rounded-lg border border-(--color-border) px-3 py-2 text-[11px] font-bold text-(--color-palette-477361) transition hover:border-brand hover:bg-(--color-palette-f5f8f5)"
 				onclick={() => (adding = !adding)}
 			>
 				<span class="text-base leading-none" aria-hidden="true">+</span>
@@ -98,7 +98,7 @@
 
 	{#if adding && showCourse}
 		<form
-			class="grid gap-3 border-b border-line-soft bg-(--color-palette-f8faf8) px-5 py-4 sm:grid-cols-[1.4fr_1fr_1fr_0.7fr_auto] sm:items-end sm:px-6"
+			class="grid gap-3 border-b border-(--color-border) bg-(--color-palette-f8faf8) px-5 py-4 sm:grid-cols-[1.4fr_1fr_1fr_0.7fr_auto] sm:items-end sm:px-6"
 			onsubmit={submitAssignment}
 		>
 			<label
@@ -108,7 +108,7 @@
 					bind:value={title}
 					required
 					placeholder="Assessment name"
-					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
+					class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-brand"
 				/>
 			</label>
 			<label
@@ -119,7 +119,7 @@
 					type="date"
 					placeholder="Select due date"
 					required
-					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
+					class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-brand"
 				/>
 			</label>
 			<label
@@ -128,7 +128,7 @@
 				Category<select
 					value={selectedCategory}
 					onchange={(event) => (category = event.currentTarget.value)}
-					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
+					class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-brand"
 				>
 					{#each categories as option}<option value={option}>
 							{option}
@@ -144,7 +144,7 @@
 					placeholder="0"
 					min="0"
 					max="1000"
-					class="mt-1.5 block w-full rounded-md border border-(--color-palette-dfe5e0) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-(--color-palette-57927e)"
+					class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-white px-2.5 py-2 text-xs font-medium normal-case tracking-normal text-(--color-palette-34433c) outline-none focus:border-brand"
 				/>
 			</label>
 			<button
@@ -213,7 +213,7 @@
 						</td>
 						<td class="px-5 py-3.5 text-right sm:px-6">
 							<div
-								class="inline-flex items-center gap-1 rounded-[7px] border border-(--color-palette-e4e9e5) bg-white px-2 py-1 focus-within:border-(--color-palette-57927e)"
+								class="inline-flex items-center gap-1 rounded-[7px] border border-(--color-border) bg-white px-2 py-1 focus-within:border-brand"
 							>
 								<input
 									aria-label={`Score for ${row.assignment.title}`}

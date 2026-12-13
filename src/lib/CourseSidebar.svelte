@@ -33,7 +33,7 @@
 </script>
 
 <aside
-    class="flex w-full shrink-0 flex-col border-b border-[var(--color-palette-e6eae6)] bg-white lg:min-h-screen lg:w-[250px] lg:border-b-0 lg:border-r"
+    class="flex w-full shrink-0 flex-col border-b border-[var(--color-border)] bg-white lg:min-h-screen lg:w-[250px] lg:border-b-0 lg:border-r"
 >
     <div
         class="flex items-center justify-between px-5 py-5 lg:px-6 lg:pb-7 lg:pt-7"
@@ -107,7 +107,7 @@
 
         {#if adding}
             <form
-                class="basis-full rounded-[12px] border border-[var(--color-palette-e4e9e5)] bg-[var(--color-palette-fafbf9)] p-3 shadow-sm lg:mt-2"
+                class="basis-full rounded-[12px] border border-[var(--color-border)] bg-[var(--color-palette-fafbf9)] p-3 shadow-sm lg:mt-2"
                 onsubmit={submitCourse}
             >
                 <label
@@ -121,13 +121,19 @@
                     bind:value={name}
                     maxlength="40"
                     placeholder="e.g. Chemistry 101"
-                    class="w-full rounded-md border border-[var(--color-palette-dfe5e0)] bg-white px-2.5 py-2 text-xs outline-none focus:border-[var(--color-palette-57927e)]"
+                    class="w-full rounded-md border border-[var(--color-border)] bg-white px-2.5 py-2 text-xs outline-none focus:border-[var(--color-brand)]"
                 />
                 <fieldset class="mt-3">
-                    <legend class="mb-2 text-[11px] font-semibold text-[var(--color-palette-66736d)]">
+                    <legend
+                        class="mb-2 text-[11px] font-semibold text-[var(--color-palette-66736d)]"
+                    >
                         Color tag
                     </legend>
-                    <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Course color">
+                    <div
+                        class="flex flex-wrap gap-2"
+                        role="radiogroup"
+                        aria-label="Course color"
+                    >
                         {#each CLASS_COLOR_OPTIONS as option}
                             <button
                                 type="button"
@@ -135,7 +141,7 @@
                                 aria-checked={color === option.value}
                                 aria-label={option.name}
                                 title={option.name}
-                                class={`h-7 w-7 rounded-full border-2 ${color === option.value ? "border-[var(--color-palette-34433c)] ring-2 ring-offset-1 ring-[var(--color-palette-b8c2bc)]" : "border-white shadow-[0_0_0_1px_var(--color-palette-b8c2bc)]"}`}
+                                class={`h-7 w-7 rounded-full border-2 ${color === option.value ? "border-[var(--color-border)] ring-2 ring-offset-1 ring-[var(--color-palette-b8c2bc)]" : "border-white shadow-[0_0_0_1px_var(--color-palette-b8c2bc)]"}`}
                                 style={`background:${option.value}`}
                                 onclick={() => (color = option.value)}
                             ></button>

@@ -7,11 +7,7 @@
         showClassCode?: boolean;
     };
 
-    let {
-        people,
-        joinCode = null,
-        showClassCode = false,
-    }: Props = $props();
+    let { people, joinCode = null, showClassCode = false }: Props = $props();
     let teachers = $derived(
         people.filter((person) => person.role === "teacher"),
     );
@@ -24,7 +20,7 @@
 
 <section class="mx-auto max-w-[760px]" aria-labelledby="people-heading">
     <div
-        class="mb-5 flex items-end justify-between border-b border-[var(--color-line)] pb-4"
+        class="mb-5 flex items-end justify-between border-b border-[var(--color-border)] pb-4"
     >
         <div>
             <p
@@ -39,17 +35,26 @@
                 People
             </h2>
         </div>
-        <span class="text-[11px] font-medium text-[var(--color-palette-7f8a84)]">
+        <span
+            class="text-[11px] font-medium text-[var(--color-palette-7f8a84)]"
+        >
             {students.length} students
         </span>
     </div>
     {#if joinCode}
-        <section class="mb-6 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-surface)] p-4" aria-label="Class enrollment code">
-            <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-palette-7b8981)]">
+        <section
+            class="mb-6 rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
+            aria-label="Class enrollment code"
+        >
+            <p
+                class="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-palette-7b8981)]"
+            >
                 Class code
             </p>
             {#if showClassCode}
-                <p class="mt-1 font-mono text-[20px] font-bold tracking-[0.12em] text-[var(--color-ink)]">
+                <p
+                    class="mt-1 font-mono text-[20px] font-bold tracking-[0.12em] text-[var(--color-ink)]"
+                >
                     {joinCode}
                 </p>
             {/if}
@@ -69,7 +74,7 @@
             </h3>
             {#each teachers as person (person.id)}
                 <div
-                    class="flex items-center gap-3 border-b border-[var(--color-line-soft)] py-3"
+                    class="flex items-center gap-3 border-b border-[var(--color-border)] py-3"
                 >
                     <span
                         class="grid h-9 w-9 place-items-center rounded-full text-[11px] font-bold text-white"
@@ -82,14 +87,20 @@
                             .join("")}
                     </span>
                     <div class="min-w-0 flex-1">
-                        <div class="text-[12px] font-semibold text-[var(--color-ink)]">
+                        <div
+                            class="text-[12px] font-semibold text-[var(--color-ink)]"
+                        >
                             {person.name}
                         </div>
-                        <div class="mt-0.5 text-[10px] text-[var(--color-ink-muted)]">
+                        <div
+                            class="mt-0.5 text-[10px] text-[var(--color-ink-muted)]"
+                        >
                             {person.email}
                         </div>
                     </div>
-                    <span class="text-[10px] font-medium text-[var(--color-ink-muted)]">
+                    <span
+                        class="text-[10px] font-medium text-[var(--color-ink-muted)]"
+                    >
                         Teacher
                     </span>
                 </div>
@@ -103,7 +114,9 @@
             Classmates
         </h3>
         {#each students as person (person.id)}
-            <div class="flex items-center gap-3 border-b border-[var(--color-line-soft)] py-3">
+            <div
+                class="flex items-center gap-3 border-b border-[var(--color-border)] py-3"
+            >
                 <span
                     class="grid h-9 w-9 place-items-center rounded-full text-[11px] font-bold text-white"
                     style={`background:${person.color}`}
@@ -115,10 +128,14 @@
                         .join("")}
                 </span>
                 <div class="min-w-0 flex-1">
-                    <div class="text-[12px] font-semibold text-[var(--color-ink)]">
+                    <div
+                        class="text-[12px] font-semibold text-[var(--color-ink)]"
+                    >
                         {person.name}
                     </div>
-                    <div class="mt-0.5 text-[10px] text-[var(--color-ink-muted)]">
+                    <div
+                        class="mt-0.5 text-[10px] text-[var(--color-ink-muted)]"
+                    >
                         {person.email}
                     </div>
                 </div>

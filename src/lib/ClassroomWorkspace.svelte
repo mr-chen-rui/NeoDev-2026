@@ -342,7 +342,10 @@
             });
             classrooms = classrooms.map((classroom) =>
                 classroom.id === activeClassroom.id
-                    ? { ...classroom, studentsCanPost: course.students_can_post ?? enabled }
+                    ? {
+                          ...classroom,
+                          studentsCanPost: course.students_can_post ?? enabled,
+                      }
                     : classroom,
             );
         } catch (error) {
@@ -438,7 +441,7 @@
 {:else if sessionState === "error"}
     <main class="grid min-h-screen place-items-center bg-canvas px-4">
         <section
-            class="w-full max-w-110 rounded-2xl border border-(--color-palette-e1e7e2) bg-white p-7 text-center shadow-sm"
+            class="w-full max-w-110 rounded-2xl border border-(--color-border) bg-white p-7 text-center shadow-sm"
         >
             <h1 class="display-font text-[21px] font-bold text-ink-strong">
                 Could not load classroom data
@@ -457,7 +460,7 @@
                     Try again
                 </button>
                 <button
-                    class="rounded-full border border-(--color-palette-dfe5e0) px-5 py-2.5 text-[11px] font-semibold text-(--color-palette-56645d)"
+                    class="rounded-full border border-(--color-border) px-5 py-2.5 text-[11px] font-semibold text-(--color-palette-56645d)"
                     onclick={signOut}
                 >
                     Sign out
@@ -480,7 +483,7 @@
                 class="mx-auto max-w-355 px-4 pb-10 pt-5 sm:px-7 sm:pt-7 xl:px-10"
             >
                 <header
-                    class="mb-7 flex min-h-10 items-center justify-between gap-4 border-b border-line pb-4"
+                    class="mb-7 flex min-h-10 items-center justify-between gap-4 border-b border-(--color-border) pb-4"
                 >
                     <div
                         class="flex items-center gap-2 text-[11px] font-medium text-ink-muted"
@@ -573,7 +576,7 @@
                             </div>
                             {#if account?.role === "student"}
                                 <form
-                                    class="mb-4 flex flex-wrap items-end gap-2 rounded-xl border border-line bg-surface p-4"
+                                    class="mb-4 flex flex-wrap items-end gap-2 rounded-xl border border-(--color-border) bg-surface p-4"
                                     onsubmit={joinClass}
                                 >
                                     <label
@@ -586,13 +589,10 @@
                                             required
                                             autocomplete="off"
                                             placeholder="Enter class code"
-                                            class="mt-1.5 block w-full rounded-md border border-line bg-white px-3 py-2.5 font-mono text-[13px] uppercase outline-none focus:border-brand"
+                                            class="mt-1.5 block w-full rounded-md border border-(--color-border) bg-white px-3 py-2.5 font-mono text-[13px] uppercase outline-none focus:border-brand"
                                         />
                                     </label>
-                                    <button
-                                        type="submit"
-                                        disabled={joinBusy}
-                                    >
+                                    <button type="submit" disabled={joinBusy}>
                                         {joinBusy ? "Joining…" : "Join class"}
                                     </button>
                                     {#if joinSuccess}
@@ -615,23 +615,22 @@
                                                 row.classroom.id ===
                                                 classroom.id,
                                         )?.item ?? null}
-                                    {@const courseAverage =
-                                        courseAverages.find(
-                                            (entry) =>
-                                                entry.classroom.id ===
-                                                classroom.id,
-                                        )}
+                                    {@const courseAverage = courseAverages.find(
+                                        (entry) =>
+                                            entry.classroom.id === classroom.id,
+                                    )}
                                     <ClassroomCard
                                         {classroom}
                                         {nextItem}
                                         average={courseAverage?.average ?? null}
-                                        gradedCount={courseAverage?.gradedCount ?? 0}
+                                        gradedCount={courseAverage?.gradedCount ??
+                                            0}
                                     />
                                 {/each}
                             </div>
                             {#if classrooms.length === 0}
                                 <div
-                                    class="rounded-xl border border-dashed border-line bg-surface px-6 py-14 text-center"
+                                    class="rounded-xl border border-dashed border-(--color-border) bg-surface px-6 py-14 text-center"
                                 >
                                     <p
                                         class="text-[13px] font-semibold text-ink"
@@ -651,11 +650,11 @@
 
                         <aside class="space-y-4">
                             <section
-                                class="rounded-xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+                                class="rounded-xl border border-(--color-border) bg-white p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
                                 aria-labelledby="home-average-heading"
                             >
                                 <div
-                                    class="flex items-start justify-between gap-3 border-b border-line-soft pb-3"
+                                    class="flex items-start justify-between gap-3 border-b border-(--color-border) pb-3"
                                 >
                                     <div>
                                         <h2
@@ -714,11 +713,11 @@
                                 {/if}
                             </section>
                             <section
-                                class="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
+                                class="rounded-xl border border-(--color-border) bg-surface p-4 shadow-[0_1px_2px_rgba(27,39,33,0.05)]"
                                 aria-labelledby="home-upcoming-heading"
                             >
                                 <div
-                                    class="flex items-center justify-between gap-2 border-b border-line-soft pb-3"
+                                    class="flex items-center justify-between gap-2 border-b border-(--color-border) pb-3"
                                 >
                                     <h2
                                         id="home-upcoming-heading"
@@ -821,12 +820,20 @@
                                 </div>
                                 <div class="flex items-end gap-4">
                                     {#if activeCourseAverage?.average !== null && activeCourseAverage?.average !== undefined}
-                                        <div class="rounded-md bg-black/10 px-3 py-1.5 text-right">
-                                            <span class="block text-[9px] font-bold uppercase tracking-[0.12em] text-white/75">
+                                        <div
+                                            class="rounded-md bg-black/10 px-3 py-1.5 text-right"
+                                        >
+                                            <span
+                                                class="block text-[9px] font-bold uppercase tracking-[0.12em] text-white/75"
+                                            >
                                                 Course average
                                             </span>
-                                            <span class="font-mono text-[14px] font-bold text-white">
-                                                {activeCourseAverage.average.toFixed(1)}%
+                                            <span
+                                                class="font-mono text-[14px] font-bold text-white"
+                                            >
+                                                {activeCourseAverage.average.toFixed(
+                                                    1,
+                                                )}%
                                             </span>
                                         </div>
                                     {/if}
@@ -840,7 +847,8 @@
                                             aria-pressed={showClassCode}
                                             aria-controls={`class-code-${activeClassroom.id}`}
                                             onclick={() =>
-                                                (showClassCode = !showClassCode)}
+                                                (showClassCode =
+                                                    !showClassCode)}
                                         >
                                             <span
                                                 class="text-[9px] font-bold uppercase tracking-[0.12em] text-white/75"
@@ -870,7 +878,7 @@
                     </section>
 
                     <nav
-                        class="thin-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-line"
+                        class="thin-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-(--color-border)"
                         aria-label="Classroom sections"
                     >
                         {#each [{ id: "stream", label: "Stream" }, { id: "classwork", label: "Classwork" }, { id: "people", label: "People" }] as tab (tab.id)}
@@ -896,7 +904,8 @@
                             onPost={postToClassroom}
                             onToggleStudentPosting={toggleStudentPosting}
                             onViewClasswork={() => (activeTab = "classwork")}
-                            canManagePosting={account?.role === "teacher" || account?.role === "admin"}
+                            canManagePosting={account?.role === "teacher" ||
+                                account?.role === "admin"}
                             accountRole={account?.role ?? "student"}
                         />
                     {:else if activeTab === "classwork"}
@@ -912,12 +921,12 @@
                             joinCode={account?.role === "student"
                                 ? null
                                 : activeClassroom.joinCode}
-                            showClassCode={showClassCode}
+                            {showClassCode}
                         />
                     {/if}
                 {:else}
                     <div
-                        class="rounded-xl border border-dashed border-line bg-surface px-6 py-14 text-center"
+                        class="rounded-xl border border-dashed border-(--color-border) bg-surface px-6 py-14 text-center"
                     >
                         <p
                             class="text-[13px] font-semibold text-(--color-palette-4c5a52)"
@@ -940,7 +949,7 @@
                 {/if}
 
                 <footer
-                    class="mt-9 border-t border-(--color-palette-e1e5e3) pt-4 text-[10px] font-medium text-(--color-palette-9aa39e) flex justify-between"
+                    class="mt-9 border-t border-(--color-border) pt-4 text-[10px] font-medium text-(--color-palette-9aa39e) flex justify-between"
                 >
                     NEOLEARN classroom workspace
                 </footer>
@@ -960,9 +969,8 @@
     }
     button:not(.assignments):not(.classroom-tab):hover {
         background-color: var(--color-brand-hover);
-
     }
-    .assignments{
+    .assignments {
         all: revert;
         display: flex;
         width: 100%;
@@ -975,7 +983,7 @@
         border: none;
         transition: background-color 200ms;
     }
-    .assignments:hover{
+    .assignments:hover {
         background-color: #fcfdfc;
     }
 </style>

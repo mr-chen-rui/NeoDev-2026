@@ -25,7 +25,7 @@
 </script>
 
 <aside
-    class="flex w-full shrink-0 flex-col border-b border-line bg-surface lg:sticky lg:top-0 lg:h-screen lg:w-68 lg:border-b-0 lg:border-r"
+    class="flex w-full shrink-0 flex-col border-b border-(--color-border) bg-surface lg:sticky lg:top-0 lg:h-screen lg:w-68 lg:border-b-0 lg:border-r"
 >
     <div class="flex items-center gap-3 px-5 py-5 lg:px-6 lg:py-6">
         <a
@@ -90,7 +90,7 @@
 
         {#if creating && canCreate}
             <form
-                class="basis-full rounded-xl border border-line bg-surface-soft p-3 lg:mt-3"
+                class="basis-full rounded-xl border border-(--color-border) bg-surface-soft p-3 lg:mt-3"
                 onsubmit={submit}
             >
                 <label
@@ -105,7 +105,7 @@
                     maxlength="40"
                     required
                     placeholder="e.g. Chemistry 101"
-                    class="w-full rounded-md border border-line bg-surface px-2.5 py-2 text-xs outline-none focus:border-brand"
+                    class="w-full rounded-md border border-(--color-border) bg-surface px-2.5 py-2 text-xs outline-none focus:border-brand"
                 />
                 <fieldset class="mt-3">
                     <legend class="mb-2 text-[11px] font-semibold text-ink">
@@ -149,16 +149,14 @@
         {/if}
     </nav>
 
-    <div
-        class="hidden border-t border-(--color-palette-e7ebe8) px-4 py-4 lg:block"
-    >
+    <div class="hidden border-t border-(--color-border) px-4 py-4 lg:block">
         {#if canCreate && !creating}
             <button
                 class="flex min-h-10 w-full items-center gap-3 rounded-full px-3 text-left text-[12px] font-semibold text-ink transition hover:bg-surface-muted"
                 onclick={() => (creating = true)}
             >
                 <span
-                    class="grid h-6 w-6 place-items-center rounded-full border border-(--color-palette-b8c2bc) text-[16px] leading-none"
+                    class="grid h-6 w-6 place-items-center rounded-full border border-(--color-border) text-[16px] leading-none"
                 >
                     +
                 </span>
